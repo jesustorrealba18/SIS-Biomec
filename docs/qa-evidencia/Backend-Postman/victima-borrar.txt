@@ -1,0 +1,1 @@
+archivo victima del PoC de borrado arbitrario (QA backend)
