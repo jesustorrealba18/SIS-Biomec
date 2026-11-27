@@ -1,0 +1,22 @@
+Lanzada por el proyecto padre  "SISBiomec-QA-02-Humo" ejecuci�n n�mero 6
+originally caused by:
+ Lanzada por el proyecto padre  "SISBiomec-QA-01-Unitarias" ejecuci�n n�mero 6
+ originally caused by:
+  Lanzada por el proyecto padre  "SISBiomec-QA-00-Setup" ejecuci�n n�mero 6
+  originally caused by:
+   Lanzada por el usuario unknown or anonymous
+Running as SYSTEM
+Ejecutando. en el espacio de trabajo C:\xampp\htdocs\SIS-Biomec
+[SIS-Biomec] $ cmd /c call C:\Users\JESSDA~1\AppData\Local\Temp\jenkins7219471186571783305.bat
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\bincd /d C:\xampp\htdocs\SIS-Biomec 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp docs\qa-pipeline\garantizar-servicios.php  1>nul 2>&1 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp -r "file_put_contents('docs/qa-pipeline/resultados/stage-03.start', microtime(true));" 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binset EC=0 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\bincall call npx --yes newman run docs\qa-postman\SIS-Biomec-QA-Modulos.postman_collection.json -e docs\qa-postman\SIS-Biomec-QA.postman_environment.json --timeout-request 20000 --reporters cli,junit --reporter-junit-export docs\qa-pipeline\resultados\junit-integracion.xml  1>docs\qa-evidencia\Pipeline-Jenkins\03-integracion.log 2>&1 
+Lanzando una nueva ejecuci�n de  SISBiomec-QA-04-UI-Selenium
+Finished: SUCCESS

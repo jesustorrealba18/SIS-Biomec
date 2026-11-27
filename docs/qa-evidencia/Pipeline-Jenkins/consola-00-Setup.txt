@@ -1,0 +1,36 @@
+Lanzada por el usuario unknown or anonymous
+Running as SYSTEM
+Ejecutando. en el espacio de trabajo C:\xampp\htdocs\SIS-Biomec
+[SIS-Biomec] $ cmd /c call C:\Users\JESSDA~1\AppData\Local\Temp\jenkins13432412619112964359.bat
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\bincd /d C:\xampp\htdocs\SIS-Biomec 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binif not exist docs\qa-evidencia\Pipeline-Jenkins mkdir docs\qa-evidencia\Pipeline-Jenkins 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binif not exist docs\qa-pipeline\resultados mkdir docs\qa-pipeline\resultados 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\bindel /q docs\qa-pipeline\resultados\junit-*.xml docs\qa-pipeline\resultados\pipeline-resultado.xml docs\qa-pipeline\resultados\informe-pipeline.md docs\qa-pipeline\resultados\stage-*.* docs\qa-evidencia\Interfaz-Selenium\resultados-ui.json  2>nul 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp -r "file_put_contents('docs/qa-pipeline/resultados/stage-00.start', microtime(true));" 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binset EC=0 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp docs\qa-pipeline\garantizar-servicios.php  1>docs\qa-evidencia\Pipeline-Jenkins\00-setup.log 2>&1 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binif errorlevel 1 set EC=1 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp docs\qa-postman\setup-qa-usuarios.php  1>>docs\qa-evidencia\Pipeline-Jenkins\00-setup.log 2>&1 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binif errorlevel 1 set EC=1 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp docs\qa-postman\setup-qa-backend.php  1>>docs\qa-evidencia\Pipeline-Jenkins\00-setup.log 2>&1 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binif errorlevel 1 set EC=1 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binecho EXITCODE=0  1>docs\qa-pipeline\resultados\stage-00.exit 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp -r "file_put_contents('docs/qa-pipeline/resultados/stage-00.end', microtime(true));" 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binexit /b 0 
+Lanzando una nueva ejecuci�n de  SISBiomec-QA-01-Unitarias
+Finished: SUCCESS

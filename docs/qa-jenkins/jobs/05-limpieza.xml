@@ -1,0 +1,44 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <description>SIS-Biomec QA - Stage 05 LIMPIEZA: elimina datos de prueba (qapm/QABE/QASE...) y verifica 0 residuos en la BD.</description>
+  <keepDependencies>false</keepDependencies>
+  <properties/>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <customWorkspace>C:\xampp\htdocs\SIS-Biomec</customWorkspace>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.BatchFile>
+      <command>cd /d C:\xampp\htdocs\SIS-Biomec
+php -r "file_put_contents('docs/qa-pipeline/resultados/stage-05.start', microtime(true));"
+set EC=0
+php docs\qa-postman\limpieza-qa.php &gt; docs\qa-evidencia\Pipeline-Jenkins\05-limpieza.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+php docs\qa-postman\limpieza-qa-backend.php &gt;&gt; docs\qa-evidencia\Pipeline-Jenkins\05-limpieza.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+php docs\qa-selenium\limpieza-qa-selenium.php &gt;&gt; docs\qa-evidencia\Pipeline-Jenkins\05-limpieza.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+php docs\qa-pipeline\verificar-residuos.php &gt;&gt; docs\qa-evidencia\Pipeline-Jenkins\05-limpieza.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+echo EXITCODE=%EC% &gt; docs\qa-pipeline\resultados\stage-05.exit
+php -r "file_put_contents('docs/qa-pipeline/resultados/stage-05.end', microtime(true));"
+exit /b 0</command>
+    </hudson.tasks.BatchFile>
+  </builders>
+  <publishers>
+    <hudson.tasks.BuildTrigger>
+      <childProjects>SISBiomec-QA-06-Reporte</childProjects>
+      <threshold>
+        <name>FAILURE</name>
+        <ordinal>2</ordinal>
+        <color>RED</color>
+        <completeBuild>true</completeBuild>
+      </threshold>
+    </hudson.tasks.BuildTrigger>
+  </publishers>
+  <buildWrappers/>
+</project>

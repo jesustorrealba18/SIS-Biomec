@@ -1,0 +1,744 @@
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFFFFError en Atleta::actualizarAtleta(): SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`sis_natacion`.`atleta_datos_medicos`, CONSTRAINT `fk_dm_atleta` FOREIGN KEY (`id_atleta`) REFERENCES `atletas` (`id_atleta`) ON DELETE CASCADE)
+FFFFFFFF.                                                    14 / 14 (100%)
+
+Time: 00:00.287, Memory: 8.00 MB
+
+There were 13 failures:
+
+1) Tests\Unit\AtletaCasosEsquinaQATest::testGuardarSinSetDatosNoDebeEmitirWarningNiIntentarInsertar
+BUG-01: guardar() sin setDatos() previo revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "token_asistencia"
+Failed asserting that PHPUnit\Framework\Error\Warning Object &000000003813afec000000006dea5b34 (
+    'serializableTrace' => Array &0 (
+        0 => Array &1 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+            'line' => 192
+            'function' => '__invoke'
+            'class' => 'PHPUnit\Util\ErrorHandler'
+            'type' => '->'
+        )
+        1 => Array &2 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+            'line' => 166
+            'function' => 'guardarAtleta'
+            'class' => 'GrupoProyecto\SisBiomec\modelo\Atleta'
+            'type' => '->'
+        )
+        2 => Array &3 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php'
+            'line' => 142
+            'function' => 'guardar'
+            'class' => 'GrupoProyecto\SisBiomec\modelo\Atleta'
+            'type' => '->'
+        )
+        3 => Array &4 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 1617
+            'function' => 'testGuardarSinSetDatosNoDebeEmitirWarningNiIntentarInsertar'
+            'class' => 'Tests\Unit\AtletaCasosEsquinaQATest'
+            'type' => '->'
+        )
+        4 => Array &5 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 1223
+            'function' => 'runTest'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        5 => Array &6 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestResult.php'
+            'line' => 729
+            'function' => 'runBare'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        6 => Array &7 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 973
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestResult'
+            'type' => '->'
+        )
+        7 => Array &8 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' => 685
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        8 => Array &9 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\TestRunner.php'
+            'line' => 651
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestSuite'
+            'type' => '->'
+        )
+        9 => Array &10 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' => 146
+            'function' => 'run'
+            'class' => 'PHPUnit\TextUI\TestRunner'
+            'type' => '->'
+        )
+        10 => Array &11 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' => 99
+            'function' => 'run'
+            'class' => 'PHPUnit\TextUI\Command'
+            'type' => '->'
+        )
+        11 => Array &12 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\phpunit'
+            'line' => 107
+            'function' => 'main'
+            'class' => 'PHPUnit\TextUI\Command'
+            'type' => '::'
+        )
+        12 => Array &13 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\bin\phpunit'
+            'line' => 122
+            'function' => 'include'
+        )
+    )
+    'message' => 'Undefined array key "token_asistencia"'
+    'string' => ''
+    'code' => 2
+    'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+    'line' => 192
+    'previous' => null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:149
+
+2) Tests\Unit\AtletaCasosEsquinaQATest::testGuardarNoDebePersistirUnAtletaConTelefonoInvalido
+BUG-02: guardar() retorno true con errores de validacion activos y persistio un telefono invalido en la BD.
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:170
+
+3) Tests\Unit\AtletaCasosEsquinaQATest::testSetCampoNoDebePermitirAlmacenarXssEnTelefono
+BUG-03: XSS ALMACENADO — la BD guarda "<b>HACK</b>123" (HTML crudo inyectado via setCampo()+guardar()).
+Failed asserting that '<b>HACK</b>123' does not contain "<b>".
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:197
+
+4) Tests\Unit\AtletaCasosEsquinaQATest::testSetDatosConArrayEnCedulaDebeRegistrarErrorNoLanzarTypeError
+BUG-04: setDatos() crashea con input de tipo array: [TypeError] GrupoProyecto\SisBiomec\modelo\Atleta::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php on line 76
+Failed asserting that TypeError Object &000000003813af38000000006dea5b34 (
+    'message' => 'GrupoProyecto\SisBiomec\modelo\Atleta::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php on line 76'
+    'string' => ''
+    'code' => 0
+    'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\ValidacionesTrait.php'
+    'line' => 22
+    'previous' => null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:221
+
+5) Tests\Unit\AtletaCasosEsquinaQATest::testIdCategoriaNoNumericoDebeGenerarErrorDeValidacion
+BUG-05: id_categoria="abc" pasa la validacion sin ser numerico.
+Failed asserting that an array has the key 'id_categoria'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:240
+
+6) Tests\Unit\AtletaCasosEsquinaQATest::testActualizarConIdDesbordadoDebeRegistrarErrorExplicativo
+BUG-06: fallo de actualizar() por id desbordado no deja ningun error registrado (fallo silencioso).
+Failed asserting that an array is not empty.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:264
+
+7) Tests\Unit\AtletaCasosEsquinaQATest::testEliminarIdInexistenteNoDebeReportarExito
+BUG-07: eliminar(999999999) retorno true sin haber desactivado ninguna fila (falso exito).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:280
+
+8) Tests\Unit\AtletaCasosEsquinaQATest::testProcesarFotoConArrayVacioNoDebeEmitirWarnings
+BUG-08: procesarFoto([]) revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "error"
+Failed asserting that PHPUnit\Framework\Error\Warning Object &000000003813af2b000000006dea5b34 (
+    'serializableTrace' => Array &0 (
+        0 => Array &1 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+            'line' => 557
+            'function' => '__invoke'
+            'class' => 'PHPUnit\Util\ErrorHandler'
+            'type' => '->'
+        )
+        1 => Array &2 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php'
+            'line' => 295
+            'function' => 'procesarFoto'
+            'class' => 'GrupoProyecto\SisBiomec\modelo\Atleta'
+            'type' => '->'
+        )
+        2 => Array &3 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 1617
+            'function' => 'testProcesarFotoConArrayVacioNoDebeEmitirWarnings'
+            'class' => 'Tests\Unit\AtletaCasosEsquinaQATest'
+            'type' => '->'
+        )
+        3 => Array &4 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 1223
+            'function' => 'runTest'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        4 => Array &5 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestResult.php'
+            'line' => 729
+            'function' => 'runBare'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        5 => Array &6 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 973
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestResult'
+            'type' => '->'
+        )
+        6 => Array &7 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' => 685
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        7 => Array &8 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\TestRunner.php'
+            'line' => 651
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestSuite'
+            'type' => '->'
+        )
+        8 => Array &9 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' => 146
+            'function' => 'run'
+            'class' => 'PHPUnit\TextUI\TestRunner'
+            'type' => '->'
+        )
+        9 => Array &10 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' => 99
+            'function' => 'run'
+            'class' => 'PHPUnit\TextUI\Command'
+            'type' => '->'
+        )
+        10 => Array &11 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\phpunit'
+            'line' => 107
+            'function' => 'main'
+            'class' => 'PHPUnit\TextUI\Command'
+            'type' => '::'
+        )
+        11 => Array &12 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\bin\phpunit'
+            'line' => 122
+            'function' => 'include'
+        )
+    )
+    'message' => 'Undefined array key "error"'
+    'string' => ''
+    'code' => 2
+    'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+    'line' => 557
+    'previous' => null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:301
+
+9) Tests\Unit\AtletaCasosEsquinaQATest::testProcesarFotoSinClaveSizeNoDebeEmitirWarnings
+BUG-09: procesarFoto() sin clave "size" revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "size"
+Failed asserting that PHPUnit\Framework\Error\Warning Object &000000003813af2e000000006dea5b34 (
+    'serializableTrace' => Array &0 (
+        0 => Array &1 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+            'line' => 572
+            'function' => '__invoke'
+            'class' => 'PHPUnit\Util\ErrorHandler'
+            'type' => '->'
+        )
+        1 => Array &2 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php'
+            'line' => 320
+            'function' => 'procesarFoto'
+            'class' => 'GrupoProyecto\SisBiomec\modelo\Atleta'
+            'type' => '->'
+        )
+        2 => Array &3 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 1617
+            'function' => 'testProcesarFotoSinClaveSizeNoDebeEmitirWarnings'
+            'class' => 'Tests\Unit\AtletaCasosEsquinaQATest'
+            'type' => '->'
+        )
+        3 => Array &4 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 1223
+            'function' => 'runTest'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        4 => Array &5 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestResult.php'
+            'line' => 729
+            'function' => 'runBare'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        5 => Array &6 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 973
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestResult'
+            'type' => '->'
+        )
+        6 => Array &7 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' => 685
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        7 => Array &8 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\TestRunner.php'
+            'line' => 651
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestSuite'
+            'type' => '->'
+        )
+        8 => Array &9 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' => 146
+            'function' => 'run'
+            'class' => 'PHPUnit\TextUI\TestRunner'
+            'type' => '->'
+        )
+        9 => Array &10 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' => 99
+            'function' => 'run'
+            'class' => 'PHPUnit\TextUI\Command'
+            'type' => '->'
+        )
+        10 => Array &11 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\phpunit'
+            'line' => 107
+            'function' => 'main'
+            'class' => 'PHPUnit\TextUI\Command'
+            'type' => '::'
+        )
+        11 => Array &12 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\bin\phpunit'
+            'line' => 122
+            'function' => 'include'
+        )
+    )
+    'message' => 'Undefined array key "size"'
+    'string' => ''
+    'code' => 2
+    'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+    'line' => 572
+    'previous' => null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:328
+
+10) Tests\Unit\AtletaCasosEsquinaQATest::testProcesarFotoNoDebeBorrarArchivosFueraDelDirectorioDeFotos
+BUG-10: procesarFoto() BORRO un archivo fuera de assets/uploads/fotos/ (unlink sin validar ruta; con "../" permite borrado arbitrario en el servidor).
+Failed asserting that file "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Atleta/tmp-victima-unlink.txt" exists.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:359
+
+11) Tests\Unit\AtletaCasosEsquinaQATest::testTelefonoCompuestoSoloDeSimbolosDebeSerRechazado
+BUG-11: telefono="+++++++" (sin un solo digito) pasa la validacion.
+Failed asserting that an array has the key 'telefono'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:376
+
+12) Tests\Unit\AtletaCasosEsquinaQATest::testFechaNacimientoAnio1900DebeSerRechazadaPorEdadImposible
+BUG-12: fecha_nacimiento=1900-01-01 (126 anos) pasa la validacion; la regla edadMaxima() existe en el trait pero jamas se invoca.
+Failed asserting that an array has the key 'fecha_nacimiento'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:394
+
+13) Tests\Unit\AtletaCasosEsquinaQATest::testFechaRegistroClubAnteriorAlNacimientoDebeSerRechazada
+BUG-14: registro en el club (1901) anterior al nacimiento (2010) pasa la validacion.
+Failed asserting that an array has the key 'fecha_registro_club'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:422
+
+FAILURES!
+Tests: 14, Assertions: 19, Failures: 13.
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FError en registrarTestBD: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'fecha' cannot be null
+FFFFFFFF.                                                        10 / 10 (100%)
+
+Time: 00:00.226, Memory: 6.00 MB
+
+There were 9 failures:
+
+1) Tests\Unit\TestFisicoCasosEsquinaQATest::testEstadoComoArrayDebeRegistrarErrorNoLanzarTypeError
+BUG-TF-01: getRegistrarTest() con estado tipo array crashea: [TypeError] GrupoProyecto\SisBiomec\modelo\TestFisico::enEnum(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php on line 53
+Failed asserting that TypeError Object &0000000068481a99000000004a5dffcf (
+    'message' => 'GrupoProyecto\SisBiomec\modelo\TestFisico::enEnum(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php on line 53'
+    'string' => ''
+    'code' => 0
+    'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\ValidacionesTrait.php'
+    'line' => 120
+    'previous' => null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:97
+
+2) Tests\Unit\TestFisicoCasosEsquinaQATest::testRegistroSinFechaDebeGenerarErrorDeValidacionExplicito
+BUG-TF-02: sin fecha el fallo se reporta solo como error generico de BD: {"bd":"Error interno al registrar el test."}
+Failed asserting that an array has the key 'fecha'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:118
+
+3) Tests\Unit\TestFisicoCasosEsquinaQATest::testValorNoNumericoNoDebeRegistrarseComoCero
+BUG-TF-03: getRegistrarTest() retorno true y la BD guardo la medicion "'0.00'" (coercion silenciosa (float)"no-es-un-numero" = 0.0).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:145
+
+4) Tests\Unit\TestFisicoCasosEsquinaQATest::testIdAtletaInexistenteNoDebePermitirRegistroHuerfano
+BUG-TF-04: getRegistrarTest() retorno true para id_atleta=99999999 (inexistente): registro huerfano persistido (sin FK que lo impida).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:164
+
+5) Tests\Unit\TestFisicoCasosEsquinaQATest::testActualizacionSinCambiosNoDebeReportarRegistroInexistente
+BUG-TF-05: actualizar el registro existente #278 con los mismos valores retorno false con error "No se encontro el registro a actualizar." — rowCount()=0 se confunde con inexistencia.
+Failed asserting that false is true.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:193
+
+6) Tests\Unit\TestFisicoCasosEsquinaQATest::testReferenciaMinMayorQueMaxDebeSerRechazada
+BUG-TF-06: crearTipoPredefinido() acepto valor_referencia_min=100 > valor_referencia_max=10 y creo el tipo de test.
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:216
+
+7) Tests\Unit\TestFisicoCasosEsquinaQATest::testNombreVariableComoArrayDebeRegistrarErrorNoLanzarTypeError
+BUG-TF-07: crearTipoPredefinido() con nombre_variable tipo array crashea: [TypeError] trim(): Argument #1 ($string) must be of type string, array given
+Failed asserting that TypeError Object &0000000068481b81000000004a5dffcf (
+    'message' => 'trim(): Argument #1 ($string) must be of type string, array given'
+    'string' => ''
+    'code' => 0
+    'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php'
+    'line' => 477
+    'previous' => null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:240
+
+8) Tests\Unit\TestFisicoCasosEsquinaQATest::testCrearTestPersonalizadoSinCreadorNoDebeEmitirWarningNiAceptarCero
+BUG-TF-08: crearTestPersonalizado() sin id_usuario_creador revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "id_usuario_creador"
+Failed asserting that PHPUnit\Framework\Error\Warning Object &0000000068481b8f000000004a5dffcf (
+    'serializableTrace' => Array &0 (
+        0 => Array &1 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php'
+            'line' => 724
+            'function' => '__invoke'
+            'class' => 'PHPUnit\Util\ErrorHandler'
+            'type' => '->'
+        )
+        1 => Array &2 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php'
+            'line' => 258
+            'function' => 'crearTestPersonalizado'
+            'class' => 'GrupoProyecto\SisBiomec\modelo\TestFisico'
+            'type' => '->'
+        )
+        2 => Array &3 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 1617
+            'function' => 'testCrearTestPersonalizadoSinCreadorNoDebeEmitirWarningNiAceptarCero'
+            'class' => 'Tests\Unit\TestFisicoCasosEsquinaQATest'
+            'type' => '->'
+        )
+        3 => Array &4 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 1223
+            'function' => 'runTest'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        4 => Array &5 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestResult.php'
+            'line' => 729
+            'function' => 'runBare'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        5 => Array &6 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 973
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestResult'
+            'type' => '->'
+        )
+        6 => Array &7 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' => 685
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        7 => Array &8 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\TestRunner.php'
+            'line' => 651
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestSuite'
+            'type' => '->'
+        )
+        8 => Array &9 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' => 146
+            'function' => 'run'
+            'class' => 'PHPUnit\TextUI\TestRunner'
+            'type' => '->'
+        )
+        9 => Array &10 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' => 99
+            'function' => 'run'
+            'class' => 'PHPUnit\TextUI\Command'
+            'type' => '->'
+        )
+        10 => Array &11 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\phpunit'
+            'line' => 107
+            'function' => 'main'
+            'class' => 'PHPUnit\TextUI\Command'
+            'type' => '::'
+        )
+        11 => Array &12 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\bin\phpunit'
+            'line' => 122
+            'function' => 'include'
+        )
+    )
+    'message' => 'Undefined array key "id_usuario_creador"'
+    'string' => ''
+    'code' => 2
+    'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php'
+    'line' => 724
+    'previous' => null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:265
+
+9) Tests\Unit\TestFisicoCasosEsquinaQATest::testNombreDeTipoDeTestDuplicadoDebeSerRechazado
+BUG-TF-09: crearTipoPredefinido() creo un duplicado exacto del tipo "Lactato 4x200 Acum" (sin unique ni validacion de nombre).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:297
+
+FAILURES!
+Tests: 10, Assertions: 12, Failures: 9.
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFError en registrarObservacionBD: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'id_usuario' cannot be null
+FFFF.                                                             7 / 7 (100%)
+
+Time: 00:00.159, Memory: 6.00 MB
+
+There were 6 failures:
+
+1) Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testTextoComoArrayDebeRegistrarErrorNoLanzarTypeError
+BUG-OT-01: getRegistrarObservacion() con observacion_texto tipo array crashea: [TypeError] GrupoProyecto\SisBiomec\modelo\ObservacionTecnica::longitud(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\ObservacionTecnica.php on line 61
+Failed asserting that TypeError Object &000000006886146200000000570c6020 (
+    'message' => 'GrupoProyecto\SisBiomec\modelo\ObservacionTecnica::longitud(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\ObservacionTecnica.php on line 61'
+    'string' => ''
+    'code' => 0
+    'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\ValidacionesTrait.php'
+    'line' => 30
+    'previous' => null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:74
+
+2) Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testTextoConHtmlNoDebeAlmacenarseCrudo
+BUG-OT-02: XSS ALMACENADO — la BD guarda "<b>HACK</b> QAOT-XSS-bf1c8414" (HTML crudo sin saneamiento).
+Failed asserting that '<b>HACK</b> QAOT-XSS-bf1c8414' does not contain "<b>".
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:103
+
+3) Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testRegistroSinIdUsuarioDebeGenerarErrorDeValidacionExplicito
+BUG-OT-03: el fallo se reporta solo como error generico de BD: {"bd":"Error interno al registrar la observacion."}
+Failed asserting that an array has the key 'id_usuario'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:122
+
+4) Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testActualizacionSinCambiosNoDebeReportarObservacionInexistente
+BUG-OT-04: actualizar la observacion existente #217 con los mismos valores retorno false con error "No se encontro la observacion a actualizar." — rowCount()=0 se confunde con inexistencia.
+Failed asserting that false is true.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:148
+
+5) Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testIdAtletaInexistenteNoDebePermitirObservacionHuerfana
+BUG-OT-05: getRegistrarObservacion() retorno true para id_atleta=99999999 (inexistente): observacion huerfana persistida.
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:166
+
+6) Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testCalificacionCeroDebeSerRechazada
+BUG-OT-06: getRegistrarObservacion() retorno true con calificacion=0 y la BD guarda calificacion='0' (fuera de la escala 1-5).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:192
+
+FAILURES!
+Tests: 7, Assertions: 9, Failures: 6.
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFFFFF..                                                            8 / 8 (100%)
+
+Time: 00:00.134, Memory: 6.00 MB
+
+There were 6 failures:
+
+1) Tests\Unit\PeriodizacionCasosEsquinaQATest::testValidarConIdTemporadaArrayDebeRegistrarErrorNoLanzarTypeError
+BUG-PER-01: validarDatosMacrociclo() con id_temporada tipo array crashea: [TypeError] GrupoProyecto\SisBiomec\modelo\Periodizacion::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php on line 44
+Failed asserting that TypeError Object &0000000071e10388000000002cc6a073 (
+    'message' => 'GrupoProyecto\SisBiomec\modelo\Periodizacion::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php on line 44'
+    'string' => ''
+    'code' => 0
+    'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\ValidacionesTrait.php'
+    'line' => 22
+    'previous' => null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:84
+
+2) Tests\Unit\PeriodizacionCasosEsquinaQATest::testMacrocicloDeMilAnosDebeSerRechazado
+BUG-PER-02: un macrociclo 2026-01-01 a 2999-12-31 (973 anos) pasa la validacion sin errores.
+Failed asserting that an array has the key 'fecha_fin'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:106
+
+3) Tests\Unit\PeriodizacionCasosEsquinaQATest::testRegistrarMacrocicloConDatosIncompletosDebeValidarYSinWarnings
+BUG-PER-03: registrarMacrociclo() con datos incompletos revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "fecha_inicio"
+Failed asserting that PHPUnit\Framework\Error\Warning Object &0000000071e10251000000002cc6a073 (
+    'serializableTrace' => Array &0 (
+        0 => Array &1 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php'
+            'line' => 141
+            'function' => '__invoke'
+            'class' => 'PHPUnit\Util\ErrorHandler'
+            'type' => '->'
+        )
+        1 => Array &2 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php'
+            'line' => 124
+            'function' => 'registrarMacrociclo'
+            'class' => 'GrupoProyecto\SisBiomec\modelo\Periodizacion'
+            'type' => '->'
+        )
+        2 => Array &3 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 1617
+            'function' => 'testRegistrarMacrocicloConDatosIncompletosDebeValidarYSinWarnings'
+            'class' => 'Tests\Unit\PeriodizacionCasosEsquinaQATest'
+            'type' => '->'
+        )
+        3 => Array &4 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 1223
+            'function' => 'runTest'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        4 => Array &5 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestResult.php'
+            'line' => 729
+            'function' => 'runBare'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        5 => Array &6 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' => 973
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestResult'
+            'type' => '->'
+        )
+        6 => Array &7 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' => 685
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestCase'
+            'type' => '->'
+        )
+        7 => Array &8 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\TestRunner.php'
+            'line' => 651
+            'function' => 'run'
+            'class' => 'PHPUnit\Framework\TestSuite'
+            'type' => '->'
+        )
+        8 => Array &9 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' => 146
+            'function' => 'run'
+            'class' => 'PHPUnit\TextUI\TestRunner'
+            'type' => '->'
+        )
+        9 => Array &10 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' => 99
+            'function' => 'run'
+            'class' => 'PHPUnit\TextUI\Command'
+            'type' => '->'
+        )
+        10 => Array &11 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\phpunit'
+            'line' => 107
+            'function' => 'main'
+            'class' => 'PHPUnit\TextUI\Command'
+            'type' => '::'
+        )
+        11 => Array &12 (
+            'file' => 'C:\xampp\htdocs\SIS-Biomec\vendor\bin\phpunit'
+            'line' => 122
+            'function' => 'include'
+        )
+    )
+    'message' => 'Undefined array key "fecha_inicio"'
+    'string' => ''
+    'code' => 2
+    'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php'
+    'line' => 141
+    'previous' => null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:133
+
+4) Tests\Unit\PeriodizacionCasosEsquinaQATest::testEliminarMesocicloInexistenteNoDebeReportarExito
+BUG-PER-04: eliminarMesociclo(999999999) retorno true sin haber eliminado ninguna fila (falso exito).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:151
+
+5) Tests\Unit\PeriodizacionCasosEsquinaQATest::testConfigConPorcentajesImposiblesDebeSerRechazada
+BUG-PER-05: generarPlanPeriodizacion() acepto pct_realizacion=101 (55+28+101=184%) y genero un plan: {"acumulacion_generado":7.7,"transmutacion_generado":30.8,"realizacion_generado":100,"deload_generado":0}
+Failed asserting that true is identical to false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:178
+
+6) Tests\Unit\PeriodizacionCasosEsquinaQATest::testReglasDeDuracionMinimaDebenSerConsistentes
+BUG-PER-06: inconsistencia de reglas — validarDatosMacrociclo() acepta 21 dias (3 semanas) pero generarPlanPeriodizacion() lo rechaza: "Minimo 4 semanas requeridas para periodizacion."
+Failed asserting that false is identical to true.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:208
+
+FAILURES!
+Tests: 8, Assertions: 11, Failures: 6.

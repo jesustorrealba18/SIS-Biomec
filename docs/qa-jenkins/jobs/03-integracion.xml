@@ -1,0 +1,45 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <description>SIS-Biomec QA - Stage 03 INTEGRACION: 2 colecciones Postman via Newman (integracion de modulos + backend estricto) con reporte JUnit.</description>
+  <keepDependencies>false</keepDependencies>
+  <properties/>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <customWorkspace>C:\xampp\htdocs\SIS-Biomec</customWorkspace>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.BatchFile>
+      <command>cd /d C:\xampp\htdocs\SIS-Biomec
+php docs\qa-pipeline\garantizar-servicios.php &gt;nul 2&gt;&amp;1
+php -r "file_put_contents('docs/qa-pipeline/resultados/stage-03.start', microtime(true));"
+set EC=0
+call call npx --yes newman run docs\qa-postman\SIS-Biomec-QA-Modulos.postman_collection.json -e docs\qa-postman\SIS-Biomec-QA.postman_environment.json --timeout-request 20000 --reporters cli,junit --reporter-junit-export docs\qa-pipeline\resultados\junit-integracion.xml &gt; docs\qa-evidencia\Pipeline-Jenkins\03-integracion.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+call call npx --yes newman run docs\qa-postman\SIS-Biomec-QA-Backend-Estricto.postman_collection.json -e docs\qa-postman\SIS-Biomec-QA-Backend.postman_environment.json --timeout-request 20000 --reporters cli,junit --reporter-junit-export docs\qa-pipeline\resultados\junit-backend.xml &gt;&gt; docs\qa-evidencia\Pipeline-Jenkins\03-integracion.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+echo EXITCODE=%EC% &gt; docs\qa-pipeline\resultados\stage-03.exit
+php -r "file_put_contents('docs/qa-pipeline/resultados/stage-03.end', microtime(true));"
+exit /b 0</command>
+    </hudson.tasks.BatchFile>
+  </builders>
+  <publishers>
+    <hudson.tasks.junit.JUnitResultPublisher>
+      <testResults>docs/qa-pipeline/resultados/junit-integracion.xml,docs/qa-pipeline/resultados/junit-backend.xml</testResults>
+      <keepLongStdio>false</keepLongStdio>
+    </hudson.tasks.junit.JUnitResultPublisher>
+    <hudson.tasks.BuildTrigger>
+      <childProjects>SISBiomec-QA-04-UI-Selenium</childProjects>
+      <threshold>
+        <name>FAILURE</name>
+        <ordinal>2</ordinal>
+        <color>RED</color>
+        <completeBuild>true</completeBuild>
+      </threshold>
+    </hudson.tasks.BuildTrigger>
+  </publishers>
+  <buildWrappers/>
+</project>

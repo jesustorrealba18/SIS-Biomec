@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline nombre="SIS-Biomec-QA" fecha="2026-11-27T03:40:22+01:00" motor="Jenkins (jobs freestyle XML)" politica="reportar-todo" duracion_total_seg="110.3" resultado="INESTABLE_DEFECTOS_DOCUMENTADOS">
+  <entorno apache="http://localhost/SIS-Biomec" php="8.0.30" motor_bd="MariaDB" jenkins="local"/>
+  <stages>
+    <stage id="00" nombre="Setup" estado="SUCCESS" duracion_seg="0.4" exit_code="EXITCODE=0" descripcion="garantizar-servicios + setup usuarios QA"/>
+    <stage id="01" nombre="Unitarias" estado="WITH_FINDINGS" duracion_seg="1.5" exit_code="EXITCODE=1" descripcion="4 suites PHPUnit adversariales"/>
+    <stage id="02" nombre="Humo" estado="SUCCESS" duracion_seg="1.5" exit_code="EXITCODE=0" descripcion="SmokeModulosQATest (HTTP real)"/>
+    <stage id="03" nombre="Integracion" estado="WITH_FINDINGS" duracion_seg="20.4" exit_code="EXITCODE=1" descripcion="Newman x2 (modulos + backend estricto)"/>
+    <stage id="04" nombre="UI" estado="SUCCESS" duracion_seg="31" exit_code="EXITCODE=0" descripcion="Selenium Chrome headless + capturas"/>
+    <stage id="05" nombre="Limpieza" estado="SUCCESS" duracion_seg="0.3" exit_code="EXITCODE=0" descripcion="limpieza de datos + gate 0 residuos"/>
+    <stage id="06" nombre="Reporte" estado="SUCCESS" duracion_seg="0.5" exit_code="EXITCODE=0" descripcion="consolidacion XML"/>
+  </stages>
+  <suites>
+    <suite stage="01" nombre="unitarias-atleta" archivo="junit-unitarias-atleta.xml" pruebas="14" fallos="13" errores="0" omitidos="0"/>
+    <suite stage="01" nombre="unitarias-testfisico" archivo="junit-unitarias-testfisico.xml" pruebas="10" fallos="9" errores="0" omitidos="0"/>
+    <suite stage="01" nombre="unitarias-observaciones" archivo="junit-unitarias-observaciones.xml" pruebas="7" fallos="6" errores="0" omitidos="0"/>
+    <suite stage="01" nombre="unitarias-periodizacion" archivo="junit-unitarias-periodizacion.xml" pruebas="8" fallos="6" errores="0" omitidos="0"/>
+    <suite stage="02" nombre="humo" archivo="junit-humo.xml" pruebas="8" fallos="0" errores="0" omitidos="0"/>
+    <suite stage="03" nombre="integracion-postman" archivo="junit-integracion.xml" pruebas="50" fallos="13" errores="0" omitidos="0"/>
+    <suite stage="03" nombre="backend-estricto-postman" archivo="junit-backend.xml" pruebas="43" fallos="13" errores="0" omitidos="0"/>
+    <suite stage="04" nombre="ui-selenium" archivo="junit-ui.xml" pruebas="17" fallos="0" errores="0" omitidos="0"/>
+  </suites>
+  <resumen pruebas_totales="157" fallos_totales="60" errores_totales="0" omitidos_totales="0"/>
+</pipeline>

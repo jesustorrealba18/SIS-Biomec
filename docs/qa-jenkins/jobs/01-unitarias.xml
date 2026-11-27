@@ -1,0 +1,49 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <description>SIS-Biomec QA - Stage 01 UNITARIAS: 4 suites PHPUnit adversariales (Atleta, TestFisico, ObservacionTecnica, Periodizacion) con --log-junit. Politica: reportar todo (exit /b 0 + archivos .exit).</description>
+  <keepDependencies>false</keepDependencies>
+  <properties/>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <customWorkspace>C:\xampp\htdocs\SIS-Biomec</customWorkspace>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.BatchFile>
+      <command>cd /d C:\xampp\htdocs\SIS-Biomec
+php docs\qa-pipeline\garantizar-servicios.php &gt;nul 2&gt;&amp;1
+php -r "file_put_contents('docs/qa-pipeline/resultados/stage-01.start', microtime(true));"
+set EC=0
+call call vendor\bin\phpunit tests\Unit\AtletaCasosEsquinaQATest.php --log-junit docs\qa-pipeline\resultados\junit-unitarias-atleta.xml &gt; docs\qa-evidencia\Pipeline-Jenkins\01-unitarias.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+call call vendor\bin\phpunit tests\Unit\TestFisicoCasosEsquinaQATest.php --log-junit docs\qa-pipeline\resultados\junit-unitarias-testfisico.xml &gt;&gt; docs\qa-evidencia\Pipeline-Jenkins\01-unitarias.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+call call vendor\bin\phpunit tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php --log-junit docs\qa-pipeline\resultados\junit-unitarias-observaciones.xml &gt;&gt; docs\qa-evidencia\Pipeline-Jenkins\01-unitarias.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+call call vendor\bin\phpunit tests\Unit\PeriodizacionCasosEsquinaQATest.php --log-junit docs\qa-pipeline\resultados\junit-unitarias-periodizacion.xml &gt;&gt; docs\qa-evidencia\Pipeline-Jenkins\01-unitarias.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+echo EXITCODE=%EC% &gt; docs\qa-pipeline\resultados\stage-01.exit
+php -r "file_put_contents('docs/qa-pipeline/resultados/stage-01.end', microtime(true));"
+exit /b 0</command>
+    </hudson.tasks.BatchFile>
+  </builders>
+  <publishers>
+    <hudson.tasks.junit.JUnitResultPublisher>
+      <testResults>docs/qa-pipeline/resultados/junit-unitarias-*.xml</testResults>
+      <keepLongStdio>false</keepLongStdio>
+    </hudson.tasks.junit.JUnitResultPublisher>
+    <hudson.tasks.BuildTrigger>
+      <childProjects>SISBiomec-QA-02-Humo</childProjects>
+      <threshold>
+        <name>FAILURE</name>
+        <ordinal>2</ordinal>
+        <color>RED</color>
+        <completeBuild>true</completeBuild>
+      </threshold>
+    </hudson.tasks.BuildTrigger>
+  </publishers>
+  <buildWrappers/>
+</project>

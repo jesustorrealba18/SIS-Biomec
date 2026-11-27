@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="SISBiomec-UI-Selenium" tests="17" failures="0" errors="0" time="0">
+  <testsuite name="InterfazSelenium" tests="17" failures="0" errors="0" skipped="0">
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-01] Acceso sin sesion redirige al login" time="0">
+      <system-out>OK: URL final: http://localhost/SIS-Biomec/index.php?p=login | Evidencia: 01-sin-sesion-redirige-login.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-02] Login con password invalida muestra error" time="0">
+      <system-out>OK: Mensaje de credenciales incorrectas visible | Evidencia: 02-login-invalido-mensaje.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-03] Login admin QA entra al inicio" time="0">
+      <system-out>OK: URL: http://localhost/SIS-Biomec/index.php?p=inicio | Evidencia: 03-login-admin-inicio.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-04] Atleta: listado carga con datos" time="0">
+      <system-out>OK: Filas en tabla: 10 | 39 Registrados | Evidencia: 04-atleta-listado.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-05] Atleta: envio vacio dispara validacion visible" time="0">
+      <system-out>OK: Swal: &apos;Datos Incompletos o Inválidos&apos; - El campo Cédula es obligatorio.
+- El campo Nombres es obligatorio.
+- El campo  | Evidencia: 06-atleta-validacion-vacio.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-06] Atleta: registro completo via interfaz" time="0">
+      <system-out>OK: Swal: &apos;Transacción Exitosa&apos; Atleta registrado correctamente. | Evidencia: 08-atleta-registro-exitoso.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-07] Atleta: el nuevo atleta aparece en el listado" time="0">
+      <system-out>OK: Cedula V-76962502 visible en tabla | Evidencia: 09-atleta-fila-en-tabla.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-08] TestFisico: pagina y tabla cargan" time="0">
+      <system-out>OK: Tabla #tablaTests presente | Evidencia: 10-testfisico-pagina.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-09] TestFisico: envio vacio dispara validacion" time="0">
+      <system-out>OK: Swal: &apos;Datos Incompletos&apos; Corrige lo siguiente:
+
+- El campo Atleta Seleccionado es obligatorio. | Evidencia: 11-testfisico-validacion-vacio.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-10] TestFisico: registro valido via interfaz" time="0">
+      <system-out>OK: Swal: &apos;Operacion Exitosa&apos; Test registrado correctamente. | Evidencia: 13-testfisico-registro-exitoso.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-11] ObservacionTecnica: pagina carga" time="0">
+      <system-out>OK: Formulario #formObservacion presente | Evidencia: 14-observaciones-pagina.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-12] ObservacionTecnica: envio vacio dispara validacion" time="0">
+      <system-out>OK: Swal: &apos;Datos Incompletos&apos; Corrige lo siguiente:
+
+- El campo Atleta Seleccionado es obligatorio.
+- El campo | Evidencia: 15-observaciones-validacion-vacio.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-13] ObservacionTecnica: registro valido via interfaz" time="0">
+      <system-out>OK: Swal: &apos;Operacion Exitosa&apos; Observacion registrada correctamente. | Evidencia: 17-observaciones-registro-exitoso.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-14] Periodizacion: pagina carga" time="0">
+      <system-out>OK: Formulario #formMacro presente | Evidencia: 18-periodizacion-pagina.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-15] Periodizacion: envio vacio dispara validacion" time="0">
+      <system-out>OK: Swal: &apos;Datos Incompletos o Inválidos&apos; - El campo Nombre del macrociclo es obligatorio.
+- El campo Temporada es obligat | Evidencia: 19-periodizacion-validacion-vacio.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-16] Periodizacion: macrociclo valido via interfaz" time="0">
+      <system-out>OK: Swal: &apos;Macrociclo Registrado&apos; Macrociclo registrado exitosamente. | Evidencia: 21-periodizacion-registro-exitoso.png</system-out>
+    </testcase>
+    <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-17] RBAC: usuario sin permisos ve bloqueo 403 en la interfaz" time="0">
+      <system-out>OK: Acceso denegado  No tienes permisos para acceder a esta sección. Si crees que es un error, | Evidencia: 22-rbac-403-sin-permisos.png</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

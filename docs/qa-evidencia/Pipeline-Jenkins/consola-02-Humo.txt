@@ -1,0 +1,20 @@
+Lanzada por el proyecto padre  "SISBiomec-QA-01-Unitarias" ejecuci�n n�mero 6
+originally caused by:
+ Lanzada por el proyecto padre  "SISBiomec-QA-00-Setup" ejecuci�n n�mero 6
+ originally caused by:
+  Lanzada por el usuario unknown or anonymous
+Running as SYSTEM
+Ejecutando. en el espacio de trabajo C:\xampp\htdocs\SIS-Biomec
+[SIS-Biomec] $ cmd /c call C:\Users\JESSDA~1\AppData\Local\Temp\jenkins16621462849853726392.bat
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\bincd /d C:\xampp\htdocs\SIS-Biomec 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp docs\qa-pipeline\garantizar-servicios.php  1>nul 2>&1 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp -r "file_put_contents('docs/qa-pipeline/resultados/stage-02.start', microtime(true));" 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binset EC=0 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\bincall call vendor\bin\phpunit tests\Feature\SmokeModulosQATest.php --log-junit docs\qa-pipeline\resultados\junit-humo.xml  1>docs\qa-evidencia\Pipeline-Jenkins\02-humo.log 2>&1 
+Lanzando una nueva ejecuci�n de  SISBiomec-QA-03-Integracion
+Finished: SUCCESS

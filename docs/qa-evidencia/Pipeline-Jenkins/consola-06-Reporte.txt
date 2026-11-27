@@ -1,0 +1,34 @@
+Lanzada por el proyecto padre  "SISBiomec-QA-05-Limpieza" ejecuci�n n�mero 6
+originally caused by:
+ Lanzada por el proyecto padre  "SISBiomec-QA-04-UI-Selenium" ejecuci�n n�mero 6
+ originally caused by:
+  Lanzada por el proyecto padre  "SISBiomec-QA-03-Integracion" ejecuci�n n�mero 6
+  originally caused by:
+   Lanzada por el proyecto padre  "SISBiomec-QA-02-Humo" ejecuci�n n�mero 6
+   originally caused by:
+    Lanzada por el proyecto padre  "SISBiomec-QA-01-Unitarias" ejecuci�n n�mero 6
+    originally caused by:
+     Lanzada por el proyecto padre  "SISBiomec-QA-00-Setup" ejecuci�n n�mero 6
+     originally caused by:
+      Lanzada por el usuario unknown or anonymous
+Running as SYSTEM
+Ejecutando. en el espacio de trabajo C:\xampp\htdocs\SIS-Biomec
+[SIS-Biomec] $ cmd /c call C:\Users\JESSDA~1\AppData\Local\Temp\jenkins7815284962081741593.bat
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\bincd /d C:\xampp\htdocs\SIS-Biomec 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp -r "file_put_contents('docs/qa-pipeline/resultados/stage-06.start', microtime(true));" 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binset EC=0 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp docs\qa-pipeline\consolidar-resultado.php  1>docs\qa-evidencia\Pipeline-Jenkins\06-reporte.log 2>&1 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binif errorlevel 1 set EC=1 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binecho EXITCODE=0  1>docs\qa-pipeline\resultados\stage-06.exit 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binphp -r "file_put_contents('docs/qa-pipeline/resultados/stage-06.end', microtime(true));" 
+
+C:\xampp\htdocs\SIS-BiomecC:\msys64\ucrt64\binexit /b 0 
+Guardando archivos
+Finished: SUCCESS

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\SmokeModulosQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Feature\SmokeModulosQATest.php" tests="8" assertions="83" errors="0" warnings="0" failures="0" skipped="0" time="1.260824">
+    <testcase name="testLoginQaEstableceSesion" class="Tests\Feature\SmokeModulosQATest" classname="Tests.Feature.SmokeModulosQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Feature\SmokeModulosQATest.php" line="88" assertions="5" time="0.133821"/>
+    <testcase name="testLoginIncorrectoNoEstableceSesion" class="Tests\Feature\SmokeModulosQATest" classname="Tests.Feature.SmokeModulosQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Feature\SmokeModulosQATest.php" line="96" assertions="4" time="0.106442"/>
+    <testcase name="testAtletaListarSinSesionRedirige" class="Tests\Feature\SmokeModulosQATest" classname="Tests.Feature.SmokeModulosQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Feature\SmokeModulosQATest.php" line="112" assertions="2" time="0.025635"/>
+    <testcase name="testAtletaEndpointsJsonConSesion" class="Tests\Feature\SmokeModulosQATest" classname="Tests.Feature.SmokeModulosQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Feature\SmokeModulosQATest.php" line="119" assertions="15" time="0.226334"/>
+    <testcase name="testTestFisicoEndpointsJsonConSesion" class="Tests\Feature\SmokeModulosQATest" classname="Tests.Feature.SmokeModulosQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Feature\SmokeModulosQATest.php" line="136" assertions="19" time="0.238504"/>
+    <testcase name="testObservacionesEndpointsJsonConSesion" class="Tests\Feature\SmokeModulosQATest" classname="Tests.Feature.SmokeModulosQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Feature\SmokeModulosQATest.php" line="152" assertions="15" time="0.184675"/>
+    <testcase name="testPeriodizacionEndpointsJsonConSesion" class="Tests\Feature\SmokeModulosQATest" classname="Tests.Feature.SmokeModulosQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Feature\SmokeModulosQATest.php" line="167" assertions="19" time="0.236296"/>
+    <testcase name="testModuloPrivadoSinPermisosResponde403" class="Tests\Feature\SmokeModulosQATest" classname="Tests.Feature.SmokeModulosQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Feature\SmokeModulosQATest.php" line="179" assertions="4" time="0.109117"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,14 @@
+Limpieza Postman completada
+Limpieza backend completada
+atletas qase: 0
+registros QASE: 0
+obs QASE: 0
+macros QASE: 0
+Limpieza interfaz completada
+atletas QA          : 0
+registros_test QA   : 0
+observaciones QA    : 0
+macrociclos QA      : 0
+valores huerfanos   : 0
+victima restaurada  : SI
+GATE LIMPIEZA: APROBADO (0 residuos)

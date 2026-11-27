@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Pipeline de pruebas QA de SIS-Biomec (Jenkins, 7 jobs freestyle encadenados).
+  Fuente de verdad: docs/qa-jenkins/jobs/*.xml (config de cada job, importable en Jenkins).
+  Resultados reales de la ultima corrida: docs/qa-pipeline/resultados/pipeline-resultado.xml.
+-->
+<pipeline nombre="SIS-Biomec-QA" tipo="Jenkins-Freestyle" archivo="docs/qa-jenkins/jobs" rama="qa/pruebas-iteracion-1b">
+
+  <descripcion>
+    Pipeline local que ejecuta toda la campana de pruebas del proyecto:
+    unitarias adversariales, humo HTTP, integracion con Postman (Newman)
+    e interfaz con Selenium. Politica "reportar todo": un stage con defectos
+    NO detiene la cadena; el fallo queda documentado en el XML consolidado.
+  </descripcion>
+
+  <infraestructura>
+    <servidor detalle="Jenkins LTS 2.479.3 corriendo local con Java 17 (java -jar jenkins.war --httpPort=8888)"/>
+    <workspace ruta="C:\xampp\htdocs\SIS-Biomec" detalle="los jobs trabajan directamente sobre el proyecto (customWorkspace)"/>
+    <dependencias detalle="Apache + MariaDB (XAMPP), PHP 8.0, Node/npx (Newman), Python 3 + Selenium + Chrome"/>
+  </infraestructura>
+
+  <disparadores>
+    <disparador tipo="manual" nombre="Build Now sobre SISBiomec-QA-00-Setup (o REST POST /job/.../build)"/>
+  </disparadores>
+
+  <politica_fallo>
+    Los 7 jobs se encadenan con trigger "incluso en FAILURE" (politica reportar-todo):
+    la cadena siempre llega al reporte final. Los fallos son DEFECTOS YA
+    DOCUMENTADOS de la iteracion QA, no errores del pipeline.
+  </politica_fallo>
+
+  <etapas>
+
+    <etapa id="0" nombre="Setup" bloqueante="true">
+      <accion>php docs\qa-pipeline\garantizar-servicios.php + setup-qa-usuarios.php + setup-qa-backend.php</accion>
+      <detalle>levanta Apache/MySQL si estan caidos (desacoplados con BUILD_ID=dontKillQA para que Jenkins no los mate al cerrar el build) y crea los usuarios de prueba (admin, sin permisos, solo lectura)</detalle>
+    </etapa>
+
+    <etapa id="1" nombre="Pruebas unitarias" bloqueante="false">
+      <accion>phpunit --log-junit sobre las 4 suites adversariales (Atleta, TestFisico, ObservacionTecnica, Periodizacion)</accion>
+      <artefacto>junit-unitarias-*.xml (4 archivos)</artefacto>
+    </etapa>
+
+    <etapa id="2" nombre="Pruebas de humo" bloqueante="false">
+      <accion>phpunit SmokeModulosQATest --log-junit (HTTP real contra Apache con sesion PHP y RBAC)</accion>
+      <artefacto>junit-humo.xml</artefacto>
+    </etapa>
+
+    <etapa id="3" nombre="Pruebas de integracion" bloqueante="false">
+      <accion>newman run (2 colecciones Postman: modulos + backend estricto) --reporters junit</accion>
+      <artefacto>junit-integracion.xml, junit-backend.xml</artefacto>
+    </etapa>
+
+    <etapa id="4" nombre="Pruebas de interfaz" bloqueante="false">
+      <accion>python selenium_ui_tests.py (Chrome headless) + conversion del JSON de resultados a JUnit</accion>
+      <artefacto>junit-ui.xml + 23 capturas PNG</artefacto>
+    </etapa>
+
+    <etapa id="5" nombre="Limpieza" bloqueante="false">
+      <accion>limpieza-qa.php + limpieza-qa-backend.php + limpieza-qa-selenium.php + verificar-residuos.php</accion>
+      <detalle>elimina los datos de prueba (prefijos qaatleta/QAPM/QABE/QASE...) y verifica 0 residuos en la BD</detalle>
+    </etapa>
+
+    <etapa id="6" nombre="Reporte" bloqueante="false">
+      <accion>php consolidar-resultado.php</accion>
+      <artefacto>pipeline-resultado.xml (consolidado) + informe-pipeline.md</artefacto>
+    </etapa>
+
+  </etapas>
+
+  <resultado_ultima_corrida fecha="2026-11-27" duracion_seg="100.5">
+    <stage id="0" estado="SUCCESS"/>
+    <stage id="1" estado="WITH_FINDINGS (34 defectos documentados: 13+9+6+6)"/>
+    <stage id="2" estado="SUCCESS (8/8)"/>
+    <stage id="3" estado="WITH_FINDINGS (25 aserciones fallidas = 12 defectos INT + 10 BCK)"/>
+    <stage id="4" estado="SUCCESS (17/17)"/>
+    <stage id="5" estado="SUCCESS (0 residuos)"/>
+    <stage id="6" estado="SUCCESS"/>
+    <resumen pruebas="157" fallos="60" errores="0"
+             detalle="los 60 fallos son los defectos conocidos y documentados de la iteracion QA (docs/qa-evidencia/)"/>
+  </resultado_ultima_corrida>
+
+  <restricciones_notables>
+    <nota>Jenkins corre local sin autenticacion (solo localhost): no exponer fuera de la maquina.</nota>
+    <nota>Apache y MySQL se inician/deten con el pipeline pero viven en el XAMPP del host, no en contenedores.</nota>
+    <nota>Los .bat de phpunit/npx se invocan con CALL dentro de los jobs (sino el batch muere tras el primer comando).</nota>
+  </restricciones_notables>
+
+</pipeline>

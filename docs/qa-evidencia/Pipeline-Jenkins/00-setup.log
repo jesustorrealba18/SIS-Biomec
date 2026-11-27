@@ -1,0 +1,9 @@
+Estado inicial -> Apache(80): OK | MySQL(3306): OK
+Estado final   -> Apache(80): OK | MySQL(3306): OK
+BD sis_natacion accesible: 1
+App HTTP respondiendo: OK
+admin id=337 (rol 1), noperm id=338 (sin roles)
+rol 1 posee todos los permisos requeridos
+fixture shell.png creado
+usuario lectura id=339 con rol 12 (atletas.ver=1 unicamente)
+fixtures valid.png y victima-borrar.txt listos

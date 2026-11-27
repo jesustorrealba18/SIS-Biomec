@@ -1,0 +1,45 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <description>SIS-Biomec QA - Stage 00 SETUP: verifica/levanta Apache+MySQL y crea usuarios QA (admin, sin permisos, solo lectura) + fixtures.</description>
+  <keepDependencies>false</keepDependencies>
+  <properties/>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <customWorkspace>C:\xampp\htdocs\SIS-Biomec</customWorkspace>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.BatchFile>
+      <command>cd /d C:\xampp\htdocs\SIS-Biomec
+if not exist docs\qa-evidencia\Pipeline-Jenkins mkdir docs\qa-evidencia\Pipeline-Jenkins
+if not exist docs\qa-pipeline\resultados mkdir docs\qa-pipeline\resultados
+del /q docs\qa-pipeline\resultados\junit-*.xml docs\qa-pipeline\resultados\pipeline-resultado.xml docs\qa-pipeline\resultados\informe-pipeline.md docs\qa-pipeline\resultados\stage-*.* docs\qa-evidencia\Interfaz-Selenium\resultados-ui.json 2&gt;nul
+php -r "file_put_contents('docs/qa-pipeline/resultados/stage-00.start', microtime(true));"
+set EC=0
+php docs\qa-pipeline\garantizar-servicios.php &gt; docs\qa-evidencia\Pipeline-Jenkins\00-setup.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+php docs\qa-postman\setup-qa-usuarios.php &gt;&gt; docs\qa-evidencia\Pipeline-Jenkins\00-setup.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+php docs\qa-postman\setup-qa-backend.php &gt;&gt; docs\qa-evidencia\Pipeline-Jenkins\00-setup.log 2&gt;&amp;1
+if errorlevel 1 set EC=1
+echo EXITCODE=%EC% &gt; docs\qa-pipeline\resultados\stage-00.exit
+php -r "file_put_contents('docs/qa-pipeline/resultados/stage-00.end', microtime(true));"
+exit /b 0</command>
+    </hudson.tasks.BatchFile>
+  </builders>
+  <publishers>
+    <hudson.tasks.BuildTrigger>
+      <childProjects>SISBiomec-QA-01-Unitarias</childProjects>
+      <threshold>
+        <name>FAILURE</name>
+        <ordinal>2</ordinal>
+        <color>RED</color>
+        <completeBuild>true</completeBuild>
+      </threshold>
+    </hudson.tasks.BuildTrigger>
+  </publishers>
+  <buildWrappers/>
+</project>
