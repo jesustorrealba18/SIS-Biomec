@@ -1,0 +1,126 @@
+{
+  "ts": "1795746942550",
+  "cedula": "V-76962502",
+  "correo": "qase1795746942550@qa.test",
+  "resultados": [
+    {
+      "id": "UI-01",
+      "prueba": "Acceso sin sesion redirige al login",
+      "resultado": "APROBADO",
+      "detalle": "URL final: http://localhost/SIS-Biomec/index.php?p=login",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/01-sin-sesion-redirige-login.png"
+    },
+    {
+      "id": "UI-02",
+      "prueba": "Login con password invalida muestra error",
+      "resultado": "APROBADO",
+      "detalle": "Mensaje de credenciales incorrectas visible",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/02-login-invalido-mensaje.png"
+    },
+    {
+      "id": "UI-03",
+      "prueba": "Login admin QA entra al inicio",
+      "resultado": "APROBADO",
+      "detalle": "URL: http://localhost/SIS-Biomec/index.php?p=inicio",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/03-login-admin-inicio.png"
+    },
+    {
+      "id": "UI-04",
+      "prueba": "Atleta: listado carga con datos",
+      "resultado": "APROBADO",
+      "detalle": "Filas en tabla: 10 | 39 Registrados",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/04-atleta-listado.png"
+    },
+    {
+      "id": "UI-05",
+      "prueba": "Atleta: envio vacio dispara validacion visible",
+      "resultado": "APROBADO",
+      "detalle": "Swal: 'Datos Incompletos o Inválidos' - El campo Cédula es obligatorio.\n- El campo Nombres es obligatorio.\n- El campo ",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/06-atleta-validacion-vacio.png"
+    },
+    {
+      "id": "UI-06",
+      "prueba": "Atleta: registro completo via interfaz",
+      "resultado": "APROBADO",
+      "detalle": "Swal: 'Transacción Exitosa' Atleta registrado correctamente.",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/08-atleta-registro-exitoso.png"
+    },
+    {
+      "id": "UI-07",
+      "prueba": "Atleta: el nuevo atleta aparece en el listado",
+      "resultado": "APROBADO",
+      "detalle": "Cedula V-76962502 visible en tabla",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/09-atleta-fila-en-tabla.png"
+    },
+    {
+      "id": "UI-08",
+      "prueba": "TestFisico: pagina y tabla cargan",
+      "resultado": "APROBADO",
+      "detalle": "Tabla #tablaTests presente",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/10-testfisico-pagina.png"
+    },
+    {
+      "id": "UI-09",
+      "prueba": "TestFisico: envio vacio dispara validacion",
+      "resultado": "APROBADO",
+      "detalle": "Swal: 'Datos Incompletos' Corrige lo siguiente:\n\n- El campo Atleta Seleccionado es obligatorio.",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/11-testfisico-validacion-vacio.png"
+    },
+    {
+      "id": "UI-10",
+      "prueba": "TestFisico: registro valido via interfaz",
+      "resultado": "APROBADO",
+      "detalle": "Swal: 'Operacion Exitosa' Test registrado correctamente.",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/13-testfisico-registro-exitoso.png"
+    },
+    {
+      "id": "UI-11",
+      "prueba": "ObservacionTecnica: pagina carga",
+      "resultado": "APROBADO",
+      "detalle": "Formulario #formObservacion presente",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/14-observaciones-pagina.png"
+    },
+    {
+      "id": "UI-12",
+      "prueba": "ObservacionTecnica: envio vacio dispara validacion",
+      "resultado": "APROBADO",
+      "detalle": "Swal: 'Datos Incompletos' Corrige lo siguiente:\n\n- El campo Atleta Seleccionado es obligatorio.\n- El campo",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/15-observaciones-validacion-vacio.png"
+    },
+    {
+      "id": "UI-13",
+      "prueba": "ObservacionTecnica: registro valido via interfaz",
+      "resultado": "APROBADO",
+      "detalle": "Swal: 'Operacion Exitosa' Observacion registrada correctamente.",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/17-observaciones-registro-exitoso.png"
+    },
+    {
+      "id": "UI-14",
+      "prueba": "Periodizacion: pagina carga",
+      "resultado": "APROBADO",
+      "detalle": "Formulario #formMacro presente",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/18-periodizacion-pagina.png"
+    },
+    {
+      "id": "UI-15",
+      "prueba": "Periodizacion: envio vacio dispara validacion",
+      "resultado": "APROBADO",
+      "detalle": "Swal: 'Datos Incompletos o Inválidos' - El campo Nombre del macrociclo es obligatorio.\n- El campo Temporada es obligat",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/19-periodizacion-validacion-vacio.png"
+    },
+    {
+      "id": "UI-16",
+      "prueba": "Periodizacion: macrociclo valido via interfaz",
+      "resultado": "APROBADO",
+      "detalle": "Swal: 'Macrociclo Registrado' Macrociclo registrado exitosamente.",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/21-periodizacion-registro-exitoso.png"
+    },
+    {
+      "id": "UI-17",
+      "prueba": "RBAC: usuario sin permisos ve bloqueo 403 en la interfaz",
+      "resultado": "APROBADO",
+      "detalle": "Acceso denegado  No tienes permisos para acceder a esta sección. Si crees que es un error,",
+      "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/22-rbac-403-sin-permisos.png"
+    }
+  ]
+}

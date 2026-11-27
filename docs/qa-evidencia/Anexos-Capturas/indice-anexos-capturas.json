@@ -1,0 +1,32 @@
+[
+  {
+    "archivo": "01-unitarias-atleta-testdox.png",
+    "suite": "vendor\\bin\\phpunit tests\\Unit\\AtletaCasosEsquinaQATest.php --testdox",
+    "titulo_ventana": "QA-EV-UNIT-ATLETA",
+    "pid": 18928
+  },
+  {
+    "archivo": "02-unitarias-testfisico-testdox.png",
+    "suite": "vendor\\bin\\phpunit tests\\Unit\\TestFisicoCasosEsquinaQATest.php --testdox",
+    "titulo_ventana": "QA-EV-UNIT-TESTFISICO",
+    "pid": 16200
+  },
+  {
+    "archivo": "03-unitarias-observaciones-testdox.png",
+    "suite": "vendor\\bin\\phpunit tests\\Unit\\ObservacionTecnicaCasosEsquinaQATest.php --testdox",
+    "titulo_ventana": "QA-EV-UNIT-OBS",
+    "pid": 2092
+  },
+  {
+    "archivo": "04-unitarias-periodizacion-testdox.png",
+    "suite": "vendor\\bin\\phpunit tests\\Unit\\PeriodizacionCasosEsquinaQATest.php --testdox",
+    "titulo_ventana": "QA-EV-UNIT-PER",
+    "pid": 13964
+  },
+  {
+    "archivo": "05-humo-modulos-http.png",
+    "suite": "vendor\\bin\\phpunit tests\\Feature\\SmokeModulosQATest.php --testdox",
+    "titulo_ventana": "QA-EV-HUMO",
+    "pid": 16580
+  }
+]
