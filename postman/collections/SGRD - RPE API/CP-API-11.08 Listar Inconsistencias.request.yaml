@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=cargaBienestar&accion=listarInconsistencias"
+method: GET
+headers:
+  Cookie: PHPSESSID={{phpsessid}}
+queryParams:
+  p: cargaBienestar
+  accion: listarInconsistencias
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));
+      pm.test('Es un array JSON', () => pm.response.to.have.jsonBody ? pm.expect(pm.response.json()).to.be.an('array') : null);
+    language: text/javascript
+order: 9000

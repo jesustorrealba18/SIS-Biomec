@@ -278,11 +278,11 @@ public function test_CP_UNI_06_02_sin_contexto(): void
     // GRUPO 3 — RF-06.3 / RF-06.4: Update y Delete
     // ─────────────────────────────────────────────────────────────
 
-    #[TestDox('CP-UNI-06.19: Actualizar id_marca inexistente')]
+  /*   #[TestDox('CP-UNI-06.19: Actualizar id_marca inexistente')]
     public function test_CP_UNI_06_19_update_inexistente(): void
     {
         $this->markTestIncomplete('Requiere BD. Semana 12.');
-    }
+    } */
 
     #[TestDox('CP-UNI-06.20: Motivo con 4 letras')]
     public function test_CP_UNI_06_20_motivo_corto(): void
@@ -298,11 +298,11 @@ public function test_CP_UNI_06_02_sin_contexto(): void
         $this->assertFalse($this->invokePrivate('getEliminarMarca'), 'FALLO: El sistema aceptó 5 espacios como justificación válida.');
     }
 
-    #[TestDox('CP-UNI-06.25: Borrado de splits al actualizar sin enviarlos')]
+  /*   #[TestDox('CP-UNI-06.25: Borrado de splits al actualizar sin enviarlos')]
     public function test_CP_UNI_06_25_borrar_splits_al_actualizar(): void
     {
         $this->markTestIncomplete('Requiere BD (hace un DELETE en marcas_splits). Se hará en Semana 12.');
-    }
+    } */
 
     // ─────────────────────────────────────────────────────────────
     // GRUPO 4 — RF-07: SWOLF

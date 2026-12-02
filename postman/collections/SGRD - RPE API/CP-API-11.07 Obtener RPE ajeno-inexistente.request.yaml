@@ -1,0 +1,17 @@
+$kind: http-request
+name: CP-API-11.07 Obtener RPE ajeno/inexistente
+url: "{{base_url}}/index.php?p=cargaBienestar&accion=obtenerRPE&id=999999"
+method: GET
+headers:
+  Cookie: PHPSESSID={{phpsessid}}
+queryParams:
+  p: cargaBienestar
+  accion: obtenerRPE
+  id: "999999"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 403 Forbidden', () => pm.response.to.have.status(403));
+      pm.test('Mensaje no autorizado o no existe', () => pm.test('Mensaje no autorizado', () => pm.expect(pm.response.json().message.toLowerCase()).to.include('no autorizado')));
+    language: text/javascript
+order: 8000

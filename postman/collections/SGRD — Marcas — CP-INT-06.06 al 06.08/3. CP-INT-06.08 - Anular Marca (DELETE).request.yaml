@@ -1,0 +1,29 @@
+$kind: http-request
+url: http://localhost/GrupoProyecto/SIS-Biomec/index.php?p=marcas
+method: POST
+headers:
+  Cookie: PHPSESSID=ao80had6brt4o7r8tnlgqfg2gq
+queryParams:
+  p: marcas
+body:
+  type: formdata
+  content:
+    - type: text
+      key: accion
+      value: eliminar
+    - type: text
+      key: id_marca
+      value: "{{id_marca_creada}}"
+    - type: text
+      key: motivo_eliminacion
+      value: Error de cronometraje detectado
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      pm.test('Respuesta exitosa', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.status).to.eql('success');
+      });
+    language: text/javascript
+order: 3000

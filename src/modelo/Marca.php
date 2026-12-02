@@ -294,8 +294,10 @@ class Marca extends Conexion {
         // Regla 1: Validar la regla XOR Estricta
         if (!empty($id_sesion) && !empty($id_evento)) {
             $this->agregarError('contexto', 'Una marca no puede pertenecer a un entrenamiento y competencia a la vez.');
+        return false;
         } elseif (empty($id_sesion) && empty($id_evento)) {
             $this->agregarError('contexto', 'Debe especificar si la marca se registró durante una sesión de entrenamiento o un evento competitivo.');
+        return false;
         }
 
         // Reglas 2 y 4 FUSIONADAS: Integridad de Asistencia y Cronológica (Sesión)
@@ -401,6 +403,13 @@ class Marca extends Conexion {
         // FIX DE SEGURIDAD (Detección de Tampering): CP-SEC-06.05 — Tampering de id_atleta
         // Buscamos el id_atleta real en la BD
         $infoMarca = $this->obtenerInfoBasicaMarca($id);
+        // FIX CP-UNI-06.19: Validar existencia previa del id_marca.
+    // Sin esta guarda, el UPDATE afecta 0 filas y retorna true silenciosamente,
+    // permitiendo que un cliente manipule IDs inexistentes sin error.
+    if (empty($infoMarca)) {
+        $this->agregarError('id_marca', 'El registro que intenta modificar no existe (Posible manipulación de origen).');
+        return false;
+    }
         
         if (!empty($infoMarca) && isset($infoMarca['id_atleta'])) {
             $id_real = (int)$infoMarca['id_atleta'];

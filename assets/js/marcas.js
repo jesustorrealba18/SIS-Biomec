@@ -785,7 +785,7 @@ const inputTiempoHumano = document.getElementById('tiempo_final_humano');
 const inputTiempoSegundos = document.getElementById('tiempo_final_seg');
 const alertaCoherencia = document.getElementById('alertaCoherencia');
 
-function validarCoherenciaMatematica() {
+/* function validarCoherenciaMatematica() {
     
     const tiempoFinalSegundos = convertirTiempoASegundos(inputTiempoHumano.value);
     
@@ -854,7 +854,81 @@ function validarCoherenciaMatematica() {
     contenedorSplits.classList.add('border-gray-700');
 
     return true; 
-} 
+}  */
+
+    function validarCoherenciaMatematica() {
+    
+    const tiempoFinalSegundos = convertirTiempoASegundos(inputTiempoHumano.value);
+    
+    // Guardamos ese valor en el input oculto para enviarlo limpio a la Base de Datos
+    inputTiempoSegundos.value = tiempoFinalSegundos.toFixed(2);
+
+    // 2. Buscamos todas las cajitas de splits que generamos dinámicamente
+    const cajasSplits = document.querySelectorAll('.split-input');
+    
+    // Si no hay cajas (porque no han seleccionado distancia), salimos
+    if (cajasSplits.length === 0) return true; 
+
+    // 3. Sumamos el valor de todos los splits
+    let sumaParciales = 0;
+    cajasSplits.forEach(caja => {
+        sumaParciales += convertirTiempoASegundos(caja.value);
+    });
+
+    // 4. Calculamos la diferencia matemática absoluta
+    const diferencia = Math.abs(tiempoFinalSegundos - sumaParciales);
+
+    // 5. Evaluamos el Criterio CA-06.2 (Tolerancia estricta de 0.01s)
+    if (tiempoFinalSegundos > 0 && sumaParciales > 0) {
+        if (diferencia > 0.015) {
+            // ==========================================
+            // ESTADO DE ERROR: Encendemos los bordes rojos
+            // ==========================================
+            alertaCoherencia.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: Los parciales suman <b>${sumaParciales.toFixed(2)}s</b> y el final es <b>${tiempoFinalSegundos.toFixed(2)}s</b>.`;
+            alertaCoherencia.classList.replace('text-emerald-400', 'text-red-500');
+            
+            // Limpiamos el style.borderColor verde de Validador para que domine border-red-500
+            inputTiempoHumano.style.borderColor = '';
+            inputTiempoHumano.classList.remove('border-indigo-500', 'focus:ring-indigo-500');
+            inputTiempoHumano.classList.add('border-red-500', 'ring-2', 'ring-red-500');
+            
+            // Pintamos el contenedor de splits de rojo
+            contenedorSplits.classList.remove('border-gray-700');
+            contenedorSplits.classList.add('border-red-500', 'bg-red-900/10');
+            
+            return false; // Bloquea el envío
+        } else {
+            // ==========================================
+            // ESTADO CORRECTO: Restauramos colores originales
+            // ==========================================
+            alertaCoherencia.innerHTML = `<i class="fas fa-check-circle"></i> Tiempos coherentes. (Suma: ${sumaParciales.toFixed(2)}s)`;
+            alertaCoherencia.classList.replace('text-red-500', 'text-emerald-400');
+            
+            // Restauramos el input final y devolvemos el control visual a Validador
+            inputTiempoHumano.classList.remove('border-red-500', 'ring-2', 'ring-red-500');
+            inputTiempoHumano.classList.add('border-indigo-500', 'focus:ring-indigo-500');
+            if (typeof Validador !== 'undefined') Validador.validarCampo(inputTiempoHumano);
+            
+            // Restauramos el contenedor de splits
+            contenedorSplits.classList.remove('border-red-500', 'bg-red-900/10');
+            contenedorSplits.classList.add('border-gray-700');
+            
+            return true; // Permite el envío
+        }
+    }
+    
+    // Estado neutral (aún no terminan de escribir)
+    alertaCoherencia.innerHTML = '';
+    
+    // Por si borran todo, limpiamos posibles estilos de error residuales
+    inputTiempoHumano.classList.remove('border-red-500', 'ring-2', 'ring-red-500');
+    inputTiempoHumano.classList.add('border-indigo-500');
+    if (typeof Validador !== 'undefined') Validador.validarCampo(inputTiempoHumano);
+    contenedorSplits.classList.remove('border-red-500', 'bg-red-900/10');
+    contenedorSplits.classList.add('border-gray-700');
+
+    return true; 
+}
 
 // Ponemos a escuchar al input del tiempo final para que valide al instante
 inputTiempoHumano.addEventListener('input', validarCoherenciaMatematica);
@@ -894,7 +968,14 @@ formMarca.addEventListener('submit', async (e) => {
     const accionActual = document.getElementById('accion_form') ? document.getElementById('accion_form').value : 'registrar';
     datosFormulario.set('accion', accionActual);
 
-     for (let [key, value] of datosFormulario.entries()) {
+     /* for (let [key, value] of datosFormulario.entries()) {
+        if ((key.startsWith('splits[') || key.startsWith('virajes[')) && value.trim() === '') {
+            datosFormulario.delete(key);
+        }
+    } */
+
+    // 1. Depurar splits y virajes vacíos usando copia estática de entradas
+    for (const [key, value] of [...datosFormulario.entries()]) {
         if ((key.startsWith('splits[') || key.startsWith('virajes[')) && value.trim() === '') {
             datosFormulario.delete(key);
         }
@@ -2076,7 +2157,26 @@ window.iniciarRegistroMarca = function() {
     const modalTitulo = document.getElementById('modalTitulo');
 
     // 4. Adaptar la interfaz dinámicamente
+    const inputTiempo = document.getElementById('tiempo_final_humano');
+
     if (modoCrono === 'live') {
+        contenedorManual.classList.add('hidden');
+        btnGuardar.classList.add('hidden');
+        btnIrCrono.classList.remove('hidden');
+
+        modalTitulo.innerHTML = '<i class="fas fa-bolt text-amber-500"></i> Configurar Prueba en Vivo';
+        inputTiempo.required = false;
+        inputTiempo.removeAttribute('data-validar');
+    } else {
+        contenedorManual.classList.remove('hidden');
+        btnGuardar.classList.remove('hidden');
+        btnIrCrono.classList.add('hidden');
+
+        modalTitulo.innerHTML = '<i class="fas fa-stopwatch text-emerald-400"></i> Registrar Control de Tiempo';
+        inputTiempo.required = true;
+        inputTiempo.setAttribute('data-validar', 'requerido|tiempo');
+    }
+    /* if (modoCrono === 'live') {
         contenedorManual.classList.add('hidden');
         btnGuardar.classList.add('hidden');
         btnIrCrono.classList.remove('hidden');
@@ -2090,7 +2190,7 @@ window.iniciarRegistroMarca = function() {
         
         modalTitulo.innerHTML = '<i class="fas fa-stopwatch text-emerald-400"></i> Registrar Control de Tiempo';
         document.getElementById('tiempo_final_humano').required = true;
-    }
+    } */
 };
 
 function cerrarModalVer() {

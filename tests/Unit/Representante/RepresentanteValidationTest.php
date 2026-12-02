@@ -234,7 +234,7 @@ class RepresentanteValidationTest extends TestCase
     // GRUPO 5 — Reglas de Negocio (Requieren BD)
     // ─────────────────────────────────────────────────────────────
 
-    #[TestDox('CP-UNI-18.17: Atleta mayor de edad no puede ser vinculado')]
+  /*  #[TestDox('CP-UNI-18.17: Atleta mayor de edad no puede ser vinculado')]
     public function test_CP_UNI_18_17_atleta_mayor_edad(): void
     {
         $this->markTestIncomplete('Requiere BD (usa validarReglasDeNegocio). Se hará en Semana 12.');
@@ -244,5 +244,5 @@ class RepresentanteValidationTest extends TestCase
     public function test_CP_UNI_18_21_autorizacion_id_fantasma(): void
     {
         $this->markTestIncomplete('Requiere BD (verifica array_diff contra atletas_ids). Se hará en Semana 12.');
-    }
+    }*/
 }

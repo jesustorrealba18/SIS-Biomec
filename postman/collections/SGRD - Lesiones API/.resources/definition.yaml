@@ -1,0 +1,5 @@
+$kind: collection
+variables:
+  base_url: http://localhost/ProyectoPiscinaBolivariana/SIS-Biomec
+  phpsessid: rgfaq7p33ohdu1lk5bk16ipbi5
+  id_lesion_test: "1"

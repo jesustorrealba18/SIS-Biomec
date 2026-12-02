@@ -36,7 +36,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             exit;
         }
 
-        $lista = $objAsistencia->obtenerAtletasPorSesion((int)$id_sesion);
+          $lista = $objAsistencia->obtenerAtletasPorSesion((int)$id_sesion, $id_usuario);
+        
+        // 👇 Verificamos si el modelo agregó algún error (como el de Ownership)
+        $errores = $objAsistencia->obtenerErrores();
+        if (!empty($errores)) {
+            echo json_encode(['status' => 'error', 'message' => reset($errores)]);
+            exit;
+        }
+
         echo json_encode(['status' => 'success', 'data' => $lista]);
         exit;
     }
@@ -67,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($accionPost === 'registrar_por_qr') {
         ob_start(); 
-        // Autorizacion::exigir('asistencia', 'registrar'); 
+         Autorizacion::exigir('asistencia', 'registrar'); //estaban comentados
         header('Content-Type: application/json');
         
         $data = $_POST;
@@ -106,7 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // ==========================================================
     if ($accionPost === 'registrar_manual') {
         ob_start(); 
-        // Autorizacion::exigir('asistencia', 'registrar');
+         Autorizacion::exigir('asistencia', 'registrar'); //estaban comentados
         header('Content-Type: application/json');
 
         $data = $_POST;

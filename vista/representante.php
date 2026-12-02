@@ -732,7 +732,7 @@ if (PERMISOS_MODULO.gestionar) {
         };
 
         // Sobrescribir funciones de eliminación/reactivación para recargar la tabla
-        const originalEliminar = window.eliminarRepresentante;
+       /*  const originalEliminar = window.eliminarRepresentante;
         if (originalEliminar) {
             window.eliminarRepresentante = async function(id) {
                 await originalEliminar(id);
@@ -745,7 +745,7 @@ if (PERMISOS_MODULO.gestionar) {
                 await originalReactivar(id);
                 window.cargarTablaRepresentantes();
             };
-        }
+        } */
 
         // Inicializar al cargar la página
         document.addEventListener('DOMContentLoaded', () => {

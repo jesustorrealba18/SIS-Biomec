@@ -1,5 +1,5 @@
 <?php
-/* 
+/*  vero
 // 1. Cargamos los Stubs PRIMERO (antes de Composer)
 // Esto evita que PHP cargue las clases reales que intentan conectar a MySQL
 require_once __DIR__ . '/Stubs/ConexionStub.php';
@@ -42,7 +42,7 @@ spl_autoload_register(function ($class) {
 }); */
 
 // tests/bootstrap.php
-
+/*  pirolo hibrido con vero
 // 1. Definir la constante RAIZ de forma segura para todo el proyecto
 if (!defined('RAIZ')) {
     define('RAIZ', str_replace('\\', '/', dirname(__DIR__)) . '/');
@@ -94,4 +94,23 @@ spl_autoload_register(function ($class) {
             return;
         }
     }
-});
+}); */
+
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+$raiz = dirname(__DIR__);
+$entorno = $_ENV['APP_ENV'] ?? getenv('APP_ENV') ?: 'desarrollo';
+
+if ($entorno === 'testing' && file_exists($raiz . '/.env.testing')) {
+    Dotenv\Dotenv::createImmutable($raiz, '.env.testing')->load();
+}
+
+// Carga variables generales restantes de .env sin sobrescribir las de .env.testing
+if (file_exists($raiz . '/.env')) {
+    Dotenv\Dotenv::createImmutable($raiz)->safeLoad();
+}
+
+if (session_status() === PHP_SESSION_NONE) {
+    $_SESSION = [];
+}

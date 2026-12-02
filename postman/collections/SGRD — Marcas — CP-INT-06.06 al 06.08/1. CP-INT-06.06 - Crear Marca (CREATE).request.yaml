@@ -1,0 +1,76 @@
+$kind: http-request
+url: http://localhost/GrupoProyecto/SIS-Biomec/index.php?p=marcas
+method: POST
+headers:
+  Cookie: PHPSESSID=ao80had6brt4o7r8tnlgqfg2gq
+queryParams:
+  p: marcas
+body:
+  type: formdata
+  content:
+    - type: text
+      key: accion
+      value: registrar
+    - type: text
+      key: id_atleta
+      value: "13"
+    - type: text
+      key: id_sesion
+      value: "8"
+    - type: text
+      key: estilo
+      value: Libre
+    - type: text
+      key: distancia_m
+      value: "100"
+    - type: text
+      key: tipo_piscina
+      value: 50m
+    - type: text
+      key: tiempo_final_seg
+      value: "60.00"
+    - type: text
+      key: fecha
+      value: 2026-11-10
+    - type: text
+      key: splits[25]
+      value: "15.00"
+    - type: text
+      key: splits[50]
+      value: "15.00"
+    - type: text
+      key: splits[75]
+      value: "15.00"
+    - type: text
+      key: splits[100]
+      value: "15.00"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      pm.test('Respuesta exitosa', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.status).to.eql('success');
+      });
+
+      // AUTOMATIZACIÓN: Obtener el ID de la marca recién creada para que las siguientes pruebas no fallen
+      // Hacemos un GET a listarMarcas y tomamos el último registro creado
+      pm.sendRequest({
+          url: 'http://localhost/SIS-Biomec/index.php?p=marcas&accion=listarMarcas&estado=Activo',
+          method: 'GET',
+          header: {
+              'Cookie': pm.request.headers.get('Cookie')
+          }
+      }, function (err, res) {
+          if (!err) {
+              let marcas = res.json();
+              if (marcas && marcas.length > 0) {
+                  // Guardamos el ID de la marca más reciente en una variable de colección
+                  let nuevaMarcaId = marcas[0].id_marca; 
+                  pm.collectionVariables.set('id_marca_creada', nuevaMarcaId);
+                  console.log('ID de marca guardada para las pruebas: ' + nuevaMarcaId);
+              }
+          }
+      });
+    language: text/javascript
+order: 1000

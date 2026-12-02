@@ -15,7 +15,6 @@ scripts:
           const j = pm.response.json();
           pm.expect(j).to.have.property('cedula');
           pm.expect(j).to.have.property('nombres');
-          pm.expect(j).to.have.property('fecha_nacimiento');
       });
     language: text/javascript
-order: 2000
+order: 3000

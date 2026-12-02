@@ -99,14 +99,60 @@ class Asistencia extends Conexion {
             $justifLimpia = preg_replace('/[\s\p{Z}\x{00A0}]+/u', ' ', $justif);
             $justifLimpia = trim($justifLimpia);
 
+            // 👇 NUEVO: Eliminamos cualquier etiqueta HTML que intente inyectar el usuario
+            $justifLimpia = strip_tags($justifLimpia);
+
             $this->requerido($justifLimpia, 'justificacion');
             $this->longitud($justifLimpia, 'justificacion', 5, 255);
         } else {
             $this->datos['justificacion'] = 'No aplica'; 
         }
 
+        
+
         return empty($this->obtenerErrores());
     }
+
+ /*    private function validarSesionEntrenador(): bool {
+        $id_usuario = $this->datos['id_usuario'] ?? 0;
+        $id_sesion = $this->datos['id_sesion'] ?? 0;
+
+        $sqlOwner = "SELECT s.id_sesion 
+                    FROM sesiones s
+                    INNER JOIN entrenador e ON s.id_entrenador = e.id_entrenador
+                    WHERE s.id_sesion = :id_sesion AND e.id_usuario = :id_usuario";
+                    
+                   
+        $stmtOwner = $this->pdo->prepare($sqlOwner);
+        $stmtOwner->execute([':id_sesion' => $id_sesion, ':id_usuario' => $id_usuario]);
+
+        if (!$stmtOwner->fetch()) {
+            $this->agregarError('ownership', 'Acción denegada: La sesión no pertenece a tu cuenta de entrenador.');
+            return false;
+        }
+        return true;
+    } */
+
+    private function validarSesionEntrenador(?int $id_sesion_param = null, ?int $id_usuario_param = null): bool {
+        // Si vienen parámetros (GET), los usamos. Si no, usamos los del POST ($this->datos)
+        $id_usuario = $id_usuario_param ?? ($this->datos['id_usuario'] ?? 0);
+        $id_sesion = $id_sesion_param ?? ($this->datos['id_sesion'] ?? 0);
+
+        $sqlOwner = "SELECT s.id_sesion 
+                    FROM sesiones s
+                    INNER JOIN entrenador e ON s.id_entrenador = e.id_entrenador
+                    WHERE s.id_sesion = :id_sesion AND e.id_usuario = :id_usuario";
+                    
+        $stmtOwner = $this->pdo->prepare($sqlOwner);
+        $stmtOwner->execute([':id_sesion' => $id_sesion, ':id_usuario' => $id_usuario]);
+
+        if (!$stmtOwner->fetch()) {
+            $this->agregarError('ownership', 'Acción denegada: La sesión no pertenece a tu cuenta de entrenador.');
+            return false;
+        }
+        return true;
+    }
+
 
 
 
@@ -114,6 +160,12 @@ class Asistencia extends Conexion {
         if (!$this->validarDatos()) {
             return false;
         }
+
+        // 2. Validamos el Ownership contra la Base de Datos (Pruebas de Integración)
+        if (!$this->validarSesionEntrenador()) {
+            return false;
+        }
+
         return $this->guardar();
     }
     
@@ -221,7 +273,12 @@ class Asistencia extends Conexion {
     /**
      * Trae todos los atletas y cruza su estado actual de asistencia en la sesión
      */
-   public function obtenerAtletasPorSesion(int $id_sesion): array {
+   public function obtenerAtletasPorSesion(int $id_sesion, int $id_usuario): array {
+       if (!$this->validarSesionEntrenador($id_sesion, $id_usuario)) {
+            return []; // Retornamos vacío, pero el controlador leerá el error
+        }
+
+
         try {
            
             $sql = "SELECT a.id_atleta, a.cedula, a.nombres, a.apellidos, 

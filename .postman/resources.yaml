@@ -1,10 +1,19 @@
 workspace:
   id: c9b9941c-dd81-480d-80d4-aa561692c24b
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
 cloudResources:
   collections:
     ../postman/collections/Pruebas_SIS_BIOMEC: 59594010-e5005f94-b5e4-4811-9a53-b2e5cc42e3ba
     ../postman/collections/SGRD — Asistencia: 59594010-71604f57-0f82-4c6a-a4fe-b247251f594f
     ../postman/collections/SGRD — Marcas — Semana 10: 59594010-9e9a7a08-a463-4960-a5c4-3ba54c271e3a
-    ../postman/collections/SGRD — Representantes: 59594010-259fc91a-71d8-447a-94ce-c0a64b62c1eb
+    ../postman/collections/SGRD — Antropometría — Backend: 59594010-05985e5b-2f8d-4267-88fc-66b0d435812e
+    ../postman/collections/SGRD — Asistencia — Seguridad: 59594010-5e7da640-ff38-4b81-85d5-6d4b35305384
+    ../postman/collections/SGRD — Marcas — CP-INT-06.06 al 06.08: 59594010-f9fed148-7d3a-4ce3-b439-7bac21f2b417
+    ../postman/collections/SGRD — Marcas — Seguridad: 59594010-2742334c-b962-4427-b81c-c19154fd7b08
+    ../postman/collections/SGRD - Lesiones API: 59594010-6b4b1f79-557f-4f16-9b55-0f6bfa5fa00a
+    ../postman/collections/SGRD - RPE API: 59594010-5fa5af95-28af-4a11-a2ce-2b7eb6abd908
+    ../postman/collections/SGRD — Representantes — Semana 10: 59594010-2e98c314-7938-4510-8468-2312275ace99
   globals:
     ../postman/globals/workspace.globals.yaml: 637f30a7-64c7-44d4-8812-58cbdc6eb517

@@ -1,0 +1,26 @@
+$kind: http-request
+url: http://localhost/SIS-Biomec/index.php?p=marcas
+method: POST
+headers:
+  Cookie: PHPSESSID=TU_COOKIE_AQUI
+queryParams:
+  p: marcas
+body:
+  type: formdata
+  content:
+    - type: text
+      key: accion
+      value: reactivar
+    - type: text
+      key: id_marca
+      value: "{{id_marca_creada}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      pm.test('Respuesta exitosa', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.status).to.eql('success');
+      });
+    language: text/javascript
+order: 4000
