@@ -8,7 +8,7 @@ use Facebook\WebDriver\WebDriverExpectedCondition;
 use Facebook\WebDriver\WebDriverSelect;
 
 $serverUrl   = 'http://localhost:4444';
-$urlBase     = 'http://localhost/SIS-Biomec/'; 
+$urlBase     = 'http://localhost/ProyectoPiscinaBolivariana/SIS-Biomec/'; 
 $usuario     = 'admin@sgrd.com'; 
 $contrasena  = 'admin123';       
 

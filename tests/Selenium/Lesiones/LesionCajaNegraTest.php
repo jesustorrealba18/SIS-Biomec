@@ -2,8 +2,8 @@
 
 namespace Tests\Selenium\Lesiones;
 
-require_once __DIR__ . '/../BaseSeleniumTestCase.php';
-require_once __DIR__ . '/../Pages/LesionesPage.php';
+/* require_once __DIR__ . '/../BaseSeleniumTestCase.php';
+require_once __DIR__ . '/../Pages/LesionesPage.php'; */
 
 use Tests\Selenium\BaseSeleniumTestCase;
 use Tests\Selenium\Pages\LesionesPage;

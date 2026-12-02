@@ -128,7 +128,7 @@ class LesionesPage
         return $campo->isDisplayed();
     }
 
-    public function filtrarPorEstado(string $estado): void
+   /*  public function filtrarPorEstado(string $estado): void
     {
         $select = new WebDriverSelect($this->driver->findElement(WebDriverBy::id('filtroEstadoClinico')));
         $select->selectByValue($estado);
@@ -136,6 +136,17 @@ class LesionesPage
         // Esperar a que el spinner de carga desaparezca (indica que el AJAX terminó)
         $this->driver->wait(5)->until(function() {
             $html = $this->driver->findElement(WebDriverBy::id('tablaCuerpo'))->getAttribute('innerHTML');
+            return strpos($html, 'Cargando registros') === false;
+        });
+    } */
+   public function filtrarPorEstado(string $estado): void
+    {
+        $select = new WebDriverSelect($this->driver->findElement(WebDriverBy::id('filtroEstadoClinico')));
+        $select->selectByValue($estado);
+
+        // Esperar a que el spinner de carga desaparezca (indica que el AJAX terminó)
+        $this->driver->wait(5)->until(function () {
+            $html = (string) ($this->driver->findElement(WebDriverBy::id('tablaCuerpo'))->getDomProperty('innerHTML') ?? '');
             return strpos($html, 'Cargando registros') === false;
         });
     }
@@ -173,7 +184,12 @@ class LesionesPage
         usleep(500000);
     }
 
-        public function obtenerElementoSelectEstado() {
+      /*   public function obtenerElementoSelectEstado() {
+        return $this->driver->findElement(WebDriverBy::id('filtroEstadoClinico'));
+    } */
+
+    public function obtenerElementoSelectEstado(): \Facebook\WebDriver\Remote\RemoteWebElement
+    {
         return $this->driver->findElement(WebDriverBy::id('filtroEstadoClinico'));
     }
 

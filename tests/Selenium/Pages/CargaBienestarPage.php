@@ -67,9 +67,18 @@ class CargaBienestarPage
         return $this->driver->findElement(WebDriverBy::id('rpe_valor'))->getAttribute('value');
     }
 
-    public function clickGuardar(): void
+   /*  public function clickGuardar(): void
     {
         $this->driver->findElement(WebDriverBy::id('btnGuardarRPE'))->click();
+    } */
+
+
+    public function clickGuardar(): void
+    {
+        $by = WebDriverBy::id('btnGuardarRPE');
+        $btn = $this->driver->wait(8)->until(WebDriverExpectedCondition::elementToBeClickable($by));
+        $this->driver->executeScript("arguments[0].scrollIntoView({block: 'center'});", [$btn]);
+        $btn->click();
     }
 
     public function modalEstaVisible(): bool
@@ -124,7 +133,7 @@ class CargaBienestarPage
         return strpos($modal->getAttribute('class'), 'hidden') === false;
     }
 
-    public function leerTituloAlerta(): string
+   /*  public function leerTituloAlerta(): string
     {
         try {
             $this->driver->wait(3)->until(
@@ -135,6 +144,17 @@ class CargaBienestarPage
         }
         $elementos = $this->driver->findElements(WebDriverBy::cssSelector('.swal2-title'));
         return empty($elementos) ? '' : $elementos[0]->getText();
+    } */
+   public function leerTituloAlerta(): string
+    {
+        try {
+            $el = $this->driver->wait(8)->until(
+                WebDriverExpectedCondition::visibilityOfElementLocated(WebDriverBy::cssSelector('.swal2-title'))
+            );
+            return trim($el->getText());
+        } catch (\Throwable $e) {
+            return '';
+        }
     }
 
     public function cerrarAlerta(): void
