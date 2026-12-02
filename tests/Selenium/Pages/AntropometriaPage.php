@@ -220,6 +220,31 @@ class AntropometriaPage
         )->getText());
     }
 
+    public function simularAlertasBiologicasVacias(): void
+    {
+        $this->d->executeScript(<<<JS
+            const originalFetch = window.fetch.bind(window);
+            window.fetch = async function(input, init) {
+                const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+                const body = init && init.body ? String(init.body) : '';
+                if (url.includes('obtenerAlertasActivas') || body.includes('obtenerAlertasActivas')) {
+                    return new Response(JSON.stringify([]), {
+                        status: 200,
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                }
+                return originalFetch(input, init);
+            };
+            if (typeof cargarAlertasBiologicas === 'function') {
+                cargarAlertasBiologicas();
+            }
+        JS);
+
+        $this->wait->until(function () {
+            return strpos($this->textoWidgetAlertas(), 'No hay alertas activas') !== false;
+        });
+    }
+
     // ── Alertas vencidas ─────────────────────────────────────────────
     public function filasAlertasVencidas(): array
     {

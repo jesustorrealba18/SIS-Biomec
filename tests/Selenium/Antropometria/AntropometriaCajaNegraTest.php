@@ -506,7 +506,7 @@ public function test_CP_CN_05_13_fecha_anterior_a_evento_muestra_error(): void
         $this->assertStringContainsString('Ver Evolución', $txt);
     }
 
-    public function test_CP_CN_05_18_widget_alertas_sin_datos(): void
+   /*  public function test_CP_CN_05_18_widget_alertas_sin_datos(): void
     {
         $this->login();
         $p = $this->page();
@@ -517,6 +517,25 @@ public function test_CP_CN_05_13_fecha_anterior_a_evento_muestra_error(): void
             $this->markTestSkipped('Hay alertas activas; este CP requiere 0 alertas.');
         }
 
+        $this->assertStringContainsString(
+            'No hay alertas activas',
+            $p->textoWidgetAlertas()
+        );
+    } */
+
+    public function test_CP_CN_05_18_widget_alertas_sin_datos(): void
+    {
+        $this->login();
+        $p = $this->page();
+        $p->abrir();
+
+        // Simula respuesta [] en obtenerAlertasActivas sin tocar datos reales de sis_natacion
+        $p->simularAlertasBiologicasVacias();
+
+        $this->assertEmpty(
+            $p->itemsAlertasBiologicas(),
+            'No deben renderizarse ítems de alerta cuando el endpoint responde vacío.'
+        );
         $this->assertStringContainsString(
             'No hay alertas activas',
             $p->textoWidgetAlertas()
