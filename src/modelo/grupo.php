@@ -18,9 +18,10 @@ class Grupo extends Conexion {
     private array $datosAsignacion = [];
     private ?string $ultimoError = null;
 
-    public function __construct() {
-        parent::__construct('sis_natacion');
-    }
+    public function __construct(?string $dbName = null) {
+    $dbName = $dbName ?? ($_ENV['DB_NAME_NATACION'] ?? 'sis_natacion');
+    parent::__construct($dbName);
+   }
 
     public function setDatos(array $datos): void {
         $this->datos = array_intersect_key($datos, array_flip(self::CAMPOS_PERMITIDOS));
@@ -45,6 +46,10 @@ class Grupo extends Conexion {
         $this->ultimoError = $error;
     }
 
+    public function obtenerUltimoIdInsertado(): int {
+    return (int)$this->getConex1()->lastInsertId();
+    }
+
     public function validarDatos($excluirId = null): array {
         $this->resetearErrores();
 
@@ -52,9 +57,9 @@ class Grupo extends Conexion {
         $descripcion   = $this->datos['descripcion'] ?? '';
         $id_entrenador = $this->datos['id_entrenador'] ?? '';
 
-        $this->requerido($nombre, 'nombre');
-
-        if (!empty($nombre)) {
+        if ($nombre === '' || $nombre === null) {
+            $this->agregarError('nombre', 'El nombre es obligatorio.');
+        } else {
             if (strlen($nombre) > 50) {
                 $this->agregarError('nombre', 'El nombre no puede tener más de 50 caracteres.');
             } elseif (!preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s0-9\-]+$/', $nombre)) {
@@ -66,8 +71,21 @@ class Grupo extends Conexion {
             $this->agregarError('descripcion', 'La descripción no puede tener más de 255 caracteres.');
         }
 
-        if (!empty($id_entrenador) && (!is_numeric($id_entrenador) || (int)$id_entrenador <= 0)) {
-            $this->agregarError('id_entrenador', 'Entrenador inválido.');
+        if ($id_entrenador !== '' && $id_entrenador !== null) {
+            if (!is_numeric($id_entrenador) || (int)$id_entrenador <= 0) {
+                $this->agregarError('id_entrenador', 'Entrenador inválido.');
+            } else {
+                $conex = $this->getConex1();
+                try {
+                    $stmt = $conex->prepare("SELECT COUNT(*) FROM entrenador WHERE id_entrenador = :id");
+                    $stmt->execute([':id' => (int)$id_entrenador]);
+                    if ($stmt->fetchColumn() == 0) {
+                        $this->agregarError('id_entrenador', 'El entrenador seleccionado no existe.');
+                    }
+                } catch (PDOException $e) {
+                    error_log("Error verificando entrenador: " . $e->getMessage());
+                }
+            }
         }
 
         return $this->obtenerErrores();
@@ -214,32 +232,39 @@ class Grupo extends Conexion {
         }
     }
 
-    public function listarGrupos(int $estado = 1): array {
-        $conex = $this->getConex1();
-        try {
-            $sql = "SELECT 
-                        g.id_grupo, 
-                        g.nombre, 
-                        g.descripcion, 
-                        g.activo, 
-                        g.id_entrenador,
-                        CONCAT(e.nombres, ' ', e.apellidos) as entrenador_nombre,
-                        e.cedula as entrenador_cedula,
-                        COUNT(ga.id_atleta) as total_atletas
-                    FROM grupos_entrenamiento g
-                    LEFT JOIN entrenador e ON g.id_entrenador = e.id_entrenador
-                    LEFT JOIN grupo_atleta ga ON g.id_grupo = ga.id_grupo
-                    WHERE g.activo = :estado 
-                    GROUP BY g.id_grupo
-                    ORDER BY g.id_grupo DESC";
-            $stmt = $conex->prepare($sql);
-            $stmt->execute([':estado' => $estado]);
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        } catch (PDOException $e) {
-            error_log("Error en listarGrupos: " . $e->getMessage());
-            return [];
+public function listarGrupos(int $estado = 1, ?int $id_entrenador = null): array {
+    $conex = $this->getConex1();
+    try {
+        $sql = "SELECT 
+                    g.id_grupo, 
+                    g.nombre, 
+                    g.descripcion, 
+                    g.activo, 
+                    g.id_entrenador,
+                    CONCAT(e.nombres, ' ', e.apellidos) as entrenador_nombre,
+                    e.cedula as entrenador_cedula,
+                    COUNT(ga.id_atleta) as total_atletas
+                FROM grupos_entrenamiento g
+                LEFT JOIN entrenador e ON g.id_entrenador = e.id_entrenador
+                LEFT JOIN grupo_atleta ga ON g.id_grupo = ga.id_grupo
+                WHERE g.activo = :estado";
+        $params = [':estado' => $estado];
+
+        if ($id_entrenador !== null && $id_entrenador > 0) {
+            $sql .= " AND g.id_entrenador = :id_entrenador";
+            $params[':id_entrenador'] = $id_entrenador;
         }
+
+        $sql .= " GROUP BY g.id_grupo ORDER BY g.id_grupo DESC";
+
+        $stmt = $conex->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        error_log("Error en listarGrupos: " . $e->getMessage());
+        return [];
     }
+}
 
     public function listarGruposPorEntrenador(int $id_entrenador): array {
         $conex = $this->getConex1();
@@ -609,15 +634,6 @@ public function listarAtletasPorCategoria(int $id_categoria): array {
             $atletas  = $this->datosAsignacion['atletas'];
             $fecha_asignacion = date('Y-m-d H:i:s');
 
-            $sqlActuales = "SELECT id_atleta FROM grupo_atleta WHERE id_grupo = ?";
-            $stmtActuales = $conex->prepare($sqlActuales);
-            $stmtActuales->execute([$id_grupo]);
-            $atletasActuales = $stmtActuales->fetchAll(PDO::FETCH_COLUMN);
-
-            $sqlEliminar = "DELETE FROM grupo_atleta WHERE id_grupo = ?";
-            $stmtEliminar = $conex->prepare($sqlEliminar);
-            $stmtEliminar->execute([$id_grupo]);
-
             $sqlInsert = "INSERT INTO grupo_atleta (id_grupo, id_atleta, fecha_asignacion) 
                           VALUES (?, ?, ?)";
             $stmtInsert = $conex->prepare($sqlInsert);
@@ -626,8 +642,29 @@ public function listarAtletasPorCategoria(int $id_categoria): array {
             foreach ($atletas as $id_atleta) {
                 $id_atleta = (int)$id_atleta;
                 if ($id_atleta > 0) {
-                    $stmtInsert->execute([$id_grupo, $id_atleta, $fecha_asignacion]);
-                    $insertados[] = $id_atleta;
+        
+                    $sqlCheck = "SELECT ga.id_grupo, g.nombre 
+                                 FROM grupo_atleta ga 
+                                 INNER JOIN grupos_entrenamiento g ON ga.id_grupo = g.id_grupo 
+                                 WHERE ga.id_atleta = ? AND g.activo = 1 AND ga.id_grupo != ?";
+                    $stmtCheck = $conex->prepare($sqlCheck);
+                    $stmtCheck->execute([$id_atleta, $id_grupo]);
+                    $asignacionExistente = $stmtCheck->fetch(PDO::FETCH_ASSOC);
+
+                    if ($asignacionExistente) {
+                        $conex->rollBack();
+                        $this->setUltimoError("El atleta (ID: {$id_atleta}) ya pertenece al grupo '{$asignacionExistente['nombre']}'. Debe desasignarlo antes de moverlo.");
+                        return false;
+                    }
+
+                    $sqlCheckMismo = "SELECT COUNT(*) FROM grupo_atleta WHERE id_grupo = ? AND id_atleta = ?";
+                    $stmtCheckMismo = $conex->prepare($sqlCheckMismo);
+                    $stmtCheckMismo->execute([$id_grupo, $id_atleta]);
+                    
+                    if ($stmtCheckMismo->fetchColumn() == 0) {
+                        $stmtInsert->execute([$id_grupo, $id_atleta, $fecha_asignacion]);
+                        $insertados[] = $id_atleta;
+                    }
                 }
             }
 
@@ -644,14 +681,9 @@ public function listarAtletasPorCategoria(int $id_categoria): array {
                     'atletas'  => $insertados,
                     'nombre'   => $grupoInfo['nombre'] ?? 'Grupo de entrenamiento',
                 ]);
-
-                $removidos = array_diff($atletasActuales, $insertados);
-                if (!empty($removidos)) {
-                    $this->notificarAtletasRemovidos($removidos, $grupoInfo['nombre'] ?? 'el grupo');
-                }
             }
 
-            return !empty($insertados);
+            return true; 
         } catch (PDOException $e) {
             if ($conex->inTransaction()) {
                 $conex->rollBack();
@@ -661,7 +693,6 @@ public function listarAtletasPorCategoria(int $id_categoria): array {
             return false;
         }
     }
-
     private function desasignarAtletasP(array $ids): bool {
         $conex = $this->getConex1();
         try {

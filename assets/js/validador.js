@@ -42,13 +42,13 @@ class Validador {
 
             if (valor !== '') {
 
-               if (reglas.includes('tiempo') && !/^\d{1,2}:\d{2}\.\d{2}$/.test(valor)) {
+              /*  if (reglas.includes('tiempo') && !/^\d{1,2}:\d{2}\.\d{2}$/.test(valor)) {
                     errores.push(`- <b>${nombreCampo}</b> debe tener el formato exacto MM:SS.cc (Ejemplo: 01:25.50).`);
-                }
+                } */
 
                 // Validación estricta de Tiempo (MM:SS.cc)
                 if (reglas.includes('tiempo') && !/^\d{1,2}:\d{2}\.\d{2}$/.test(valor)) {
-                    errores.push(`- <b>${nombreCampo}</b> requiere el formato cronométrico MM:SS.cc (ej: 01:25.50).`);
+                    errores.push(`- <b>${nombreCampo}</b> requiere el formato exacto MM:SS.cc (ej: 01:25.50).`);
                 }
                 // 2. Regla: Solo Letras
                 if (reglas.includes('letras') && !/^[A-Za-zÁÉÍÓÚáéíóúñÑ\s]+$/.test(valor)) {

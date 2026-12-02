@@ -262,6 +262,11 @@ let html = '';
                     <button onclick="abrirModalRepresentante(${rep.id_representante})" class="text-indigo-400 hover:text-indigo-300 p-2 rounded-lg hover:bg-indigo-500/10 transition duration-200" title="Editar Ficha">
                         <i class="fas fa-edit text-base"></i>
                     </button>
+
+
+                    <button onclick="verPerfilRepresentante(${rep.id_representante})" class="text-emerald-400 hover:text-emerald-300 p-2 rounded-lg hover:bg-emerald-500/10 transition duration-200" title="Ver Perfil Completo">
+                        <i class="fas fa-eye text-base"></i>
+                    </button>
                     
                     ${botonAccion}
                     ` : '<span class="text-gray-600 text-xs">Solo lectura</span>'}
@@ -601,7 +606,14 @@ async function reactivarRepresentante(id_representante) {
             : `<i class="fas fa-user-tie"></i>`;
 
         // 2. Filtramos los atletas que realmente le pertenecen
-        const vinculados = (todosLosAtletas || []).filter(a => a.seleccionado == 1);
+        //const vinculados = (todosLosAtletas || []).filter(a => a.seleccionado == 1);
+        const listaBase = (Array.isArray(todosLosAtletas) && todosLosAtletas.length > 0)
+            ? todosLosAtletas
+            : (Array.isArray(rep.atletas) ? rep.atletas : []);
+
+        const vinculados = listaBase.filter(a =>
+            a.seleccionado === undefined ? true : Number(a.seleccionado) === 1
+        );
         
         // 3. Armamos el HTML de los atletas
         let htmlAtletas = '';

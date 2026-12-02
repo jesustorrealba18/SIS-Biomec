@@ -45,7 +45,12 @@ class CargaBienestar extends Conexion {
         $this->resetearErrores();
 
         if (!$paraActualizacion || isset($this->datos['id_atleta'])) {
-            $this->requerido((string)($this->datos['id_atleta'] ?? ''), 'id_atleta');
+            $idAtleta = $this->datos['id_atleta'] ?? null;
+            $this->requerido((string)$idAtleta, 'id_atleta');
+            // FIX CP-UNI-11.01 — validación estricta de entero positivo
+        if ($idAtleta !== null && $idAtleta !== '' && (!is_numeric($idAtleta) || (int)$idAtleta <= 0)) {
+                $this->agregarError('id_atleta', 'El ID del atleta debe ser un número entero positivo.');
+            }
         }
         if (!$paraActualizacion || isset($this->datos['fecha'])) {
             $this->requerido((string)($this->datos['fecha'] ?? ''), 'fecha');
@@ -470,6 +475,12 @@ private function esDuenoDelRegistro(int $id_rpe, int $id_usuario, string $rol): 
             return ['exito' => true, 'id_rpe' => $id_insertado, 'mensaje' => 'Registro RPE guardado correctamente.'];
         } catch (PDOException $e) {
             $this->pdo->rollBack();
+
+            /* if ($e->getCode() == 23000) {
+                $this->agregarError('integridad', 'Fraude Logístico: El atleta o la sesión especificada no existen en el sistema.');
+                return false;
+            } */ //
+
             error_log("Error registrarRPE SQL: " . $e->getMessage());
             $this->agregarError('bd', 'Error interno al guardar el registro.');
             return false;

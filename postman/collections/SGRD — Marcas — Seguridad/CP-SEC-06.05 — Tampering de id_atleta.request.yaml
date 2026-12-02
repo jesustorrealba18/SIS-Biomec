@@ -1,0 +1,40 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=marcas&accion=actualizar"
+method: POST
+headers:
+  Cookie: "{{PHPSESSID2}}"
+  Content-Type: application/x-www-form-urlencoded
+queryParams:
+  p: marcas
+  accion: actualizar
+body:
+  type: urlencoded
+  content:
+    id_marca: "1"
+    id_atleta: "999"
+    id_sesion: "8"
+    estilo: Libre
+    distancia_m: "100"
+    tipo_piscina: 50m
+    tiempo_final_seg: "58.00"
+    fecha: 2026-11-10
+    splits[25]: "14.50"
+    splits[50]: "14.50"
+    splits[75]: "14.50"
+    splits[100]: "14.50"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('CP-SEC-06.05: Backend DETECTA y rechaza el tampering', () => {
+          pm.response.to.have.status(200); // HTTP OK, pero con estatus de error lógico
+          const j = pm.response.json();
+          
+          // Validamos que NO nos deje actualizar
+          pm.expect(j.status).to.be.oneOf(['error', 'warning']);
+          
+          // Validamos que el mensaje sea claro (puede variar según cómo devuelvas el error)
+          const mensaje = j.message || JSON.stringify(j.errores);
+          pm.expect(mensaje).to.include('manipulación');
+      });
+    language: text/javascript
+order: 1004

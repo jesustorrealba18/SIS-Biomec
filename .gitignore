@@ -3,3 +3,11 @@
 tests/results/*.cache
 
 .env
+/drivers/*.exe
+
+# Microservicio Sistema Experto: vive en repo propio (C:\xampp\servicio-experto)
+# Ignorado por completo por si la carpeta reaparece accidentalmente
+servicio-experto/
+
+# Locks de LibreOffice/Office
+.~lock.*

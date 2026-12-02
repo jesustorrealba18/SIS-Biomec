@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=cargaBienestar"
+method: POST
+headers:
+  Content-Type: application/x-www-form-urlencoded
+  Cookie: PHPSESSID={{phpsessid}}
+queryParams:
+  p: cargaBienestar
+body:
+  type: urlencoded
+  content:
+    accion: registrar
+    id_atleta: "{{id_atleta}}"
+    fecha: 2026-11-24
+    rpe: "5"
+    id_sesion: "999999"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 403 Forbidden', () => pm.response.to.have.status(403));
+      pm.test('Mensaje con prefijo ⛔', () => pm.expect(pm.response.json().message).to.include('⛔'));
+    language: text/javascript
+order: 6000

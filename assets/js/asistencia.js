@@ -29,8 +29,13 @@ document.getElementById('selectSesion').addEventListener('change', async (e) => 
     const optionSeleccionada = select.options[select.selectedIndex];
     const estado = optionSeleccionada?.dataset?.estado || '';
 
+    if (Asistencia.camaraActiva) {
+        await Asistencia.detenerCamara();
+    }
+
     // Limpiar tabla si no hay sesión
     if (!idSesion) {
+        Asistencia.idSesionActual = null;
         //document.getElementById('tablaAtletas').innerHTML = '<tr><td colspan="4" class="py-8 text-center text-gray-600 italic">Seleccione una sesión para cargar la lista.</td></tr>';
         Asistencia.limpiarTabla();
         return;
@@ -338,6 +343,38 @@ document.getElementById('selectSesion').addEventListener('change', async (e) => 
         }
     },
 
+    detenerCamara: async () => {
+        if (!Asistencia.camaraActiva) return;
+
+        const btn = document.getElementById('btnActivarCamara');
+        const txtEstado = document.getElementById('txtScanEstado');
+        const visor = document.getElementById('visorCamara');
+
+        try {
+            if (html5QrCode) {
+                await html5QrCode.stop();
+                html5QrCode.clear();
+            }
+        } catch (err) {
+            console.error("Error al detener la cámara al cambiar de sesión", err);
+        }
+
+        Asistencia.camaraActiva = false;
+
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-camera mr-2"></i> Activar Cámara';
+            btn.className = "w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl transition duration-300 shadow-lg shadow-indigo-500/20 uppercase text-xs tracking-widest cursor-pointer";
+        }
+        if (txtEstado) {
+            txtEstado.innerHTML = '<i class="fas fa-power-off mr-1"></i> Cámara apagada.';
+            txtEstado.className = "text-[10px] text-gray-500 mt-3 font-mono";
+        }
+        if (visor) {
+            visor.innerHTML = '<span class="text-gray-500 dark:text-gray-600 text-sm"><i class="fas fa-video-slash text-3xl mb-2 block"></i> Cámara en espera</span>';
+        }
+    },
+
     // =================================================================
     // ACCIONES MANUALES
     // =================================================================
@@ -505,8 +542,8 @@ cargarListaAtletas: async () => {
                             ${textoEstado}
                         </span>
                         ${atleta.justificacion && atleta.estado !== 'Presente' && atleta.justificacion !== 'No aplica' 
-                            ? `<p class="text-[9px] text-gray-500 dark:text-gray-400 mt-1 truncate max-w-[120px] italic" title="${atleta.justificacion}">${atleta.justificacion}</p>` 
-                            : ''}
+                                ? `<p class="text-[9px] ... " title="${escapeHTML(atleta.justificacion)}">${escapeHTML(atleta.justificacion)}</p>` 
+                                : ''}
                     </div>
                 </td>
                 <td class="py-3 pr-2 text-right">
@@ -596,5 +633,5 @@ limpiarTabla: (mensaje = 'Seleccione una sesión para cargar la lista.') => {
 }
 
 };
-
+window.Asistencia = Asistencia;
 document.addEventListener('DOMContentLoaded', Asistencia.init);

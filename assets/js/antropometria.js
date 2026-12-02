@@ -287,6 +287,7 @@ async function cargarDatosEdicion(id_medicion) {
     document.getElementById('envergadura').value = data.envergadura;
     document.getElementById('perimetro_abdominal').value = data.perimetro_abdominal;
     document.getElementById('grasa_corporal').value = data.porcentaje_grasa || '';
+     document.getElementById('justificacion').value = data.motivo_edicion || '';
     
     document.getElementById('accion').value = 'editar';
     document.getElementById('modalMedicionTitulo').innerHTML = `
@@ -831,6 +832,36 @@ function configurarLimitesCalendario() {
     // Inyectar los límites físicos en el input
     inputFecha.min = strHaceUnMes;
     inputFecha.max = strHoy;
+
+    // Feedback visual para #fecha cuando el valor queda fuera de rango
+(function instalarFeedbackFecha() {
+    const fechaInput = document.getElementById('fecha');
+    if (!fechaInput) return;
+
+    const marcarInvalida = () => {
+        const invalida = fechaInput.validity.rangeUnderflow
+                      || fechaInput.validity.rangeOverflow
+                      || fechaInput.validity.badInput;
+
+        fechaInput.classList.toggle('border-red-500', invalida);
+        fechaInput.classList.toggle('ring-2', invalida);
+        fechaInput.classList.toggle('ring-red-300', invalida);
+
+        let msg = document.getElementById('fecha_error_msg');
+        if (invalida && !msg) {
+            msg = document.createElement('p');
+            msg.id = 'fecha_error_msg';
+            msg.className = 'text-red-600 text-xs mt-1';
+            msg.textContent = 'La fecha está fuera del rango permitido (último mes).';
+            fechaInput.parentNode.appendChild(msg);
+        } else if (!invalida && msg) {
+            msg.remove();
+        }
+    };
+
+    ['input', 'change', 'blur'].forEach(ev => fechaInput.addEventListener(ev, marcarInvalida));
+    marcarInvalida();
+})();
 }
 
 // =====================================================================
@@ -863,12 +894,25 @@ function estimarGrasaCorporal() {
         return;
     }
 
-    let rfmMagnitud = 0;
+     let rfmMagnitud = 0;
 
     // Aplicar fórmula RFM (Relative Fat Mass)
     // Hombres: 64 - 20 * (Talla / Perímetro Abdominal)
     // Mujeres: 76 - 20 * (Talla / Perímetro Abdominal)
-    if (sexo === 'M' || sexo === 'm') {
+    // Blindaje: rechazar cualquier sexo distinto de M/F (incluye null, "", "null", "X", etc.)
+    const sexoNorm = (sexo == null ? '' : String(sexo)).trim().toUpperCase();
+    if (sexoNorm !== 'M' && sexoNorm !== 'F') {
+        if (typeof UI !== 'undefined') {
+            UI.error('Datos incompletos',
+                'El atleta no tiene sexo registrado. No se puede estimar la grasa corporal.');
+        } else {
+            alert('El atleta no tiene sexo registrado.');
+        }
+        inputGrasa.value = '';  // asegurar que no quede un valor previo
+        return;
+    }
+
+    if (sexoNorm === 'M') {
         rfmMagnitud = 64 - (20 * (tallaCm / perimetroCm));
     } else {
         rfmMagnitud = 76 - (20 * (tallaCm / perimetroCm));

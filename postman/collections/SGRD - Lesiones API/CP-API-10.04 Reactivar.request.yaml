@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=lesion"
+method: POST
+headers:
+  Content-Type: application/x-www-form-urlencoded
+  Cookie: PHPSESSID={{phpsessid}}
+queryParams:
+  p: lesion
+body:
+  type: urlencoded
+  content:
+    accion: reactivar
+    id_lesion: "{{id_lesion_test}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('status=success', () => pm.expect(pm.response.json().status).to.eql('success'));
+    language: text/javascript
+order: 4000

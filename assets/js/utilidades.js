@@ -62,6 +62,18 @@ function badgeEstado(estado) {
     return `<span class="px-2 py-1 rounded-lg text-[10px] font-bold ${cls}">${estado}</span>`;
 }
 
+function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, 
+        tag => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            "'": '&#39;',
+            '"': '&quot;'
+        }[tag] || tag)
+    );
+}
+
 
 // =====================================================================
 // PREFERENCIAS GLOBALES DEL SISTEMA (AJAX GLOBAL)

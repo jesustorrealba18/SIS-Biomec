@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=asistencia&accion=listar_sesiones_activas"
+method: GET
+headers:
+  Cookie: "{{PHPSESSID_ATLETA}}"
+queryParams:
+  p: asistencia
+  accion: listar_sesiones_activas
+scripts:
+  - type: afterResponse
+    code: "pm.test('CP-SEC-03.04: Debe retornar HTTP 403 Forbidden', () => pm.response.to.have.status(403));"
+    language: text/javascript
+order: 4000

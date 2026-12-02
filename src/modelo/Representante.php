@@ -23,7 +23,7 @@ class Representante extends Conexion {
     ];
 
     
-    public function setAtributos(array $payload): void {
+    /* public function setAtributos(array $payload): void {
         foreach ($this->camposPermitidos as $campo) {
             if (isset($payload[$campo])) {
                 
@@ -35,6 +35,53 @@ class Representante extends Conexion {
                     $this->datos[$campo] = $payload[$campo];
                 } else {
                     $this->datos[$campo] = null;
+                }
+            } else {
+                $this->datos[$campo] = null;
+            }
+        }
+    } */
+
+  /*   public function setAtributos(array $payload): void {
+    $this->resetearErrores(); // Limpiamos errores previos
+    foreach ($this->camposPermitidos as $campo) {
+        if (isset($payload[$campo])) {
+            if (is_array($payload[$campo])) {
+                // Si envían un array (ataque), lo anulamos y guardamos el error
+                $this->datos[$campo] = null;
+                $this->agregarError($campo, 'Formato de campo inválido: se esperaba un valor escalar.');
+            } else {
+                // Limpiamos los espacios en blanco (Soluciona CP-UNI-18.16)
+                $valor = is_string($payload[$campo]) ? trim($payload[$campo]) : $payload[$campo];
+                $this->datos[$campo] = $valor !== '' ? $valor : null;
+            }
+        } else {
+            $this->datos[$campo] = null;
+        }
+    }
+} */
+
+    public function setAtributos(array $payload): void {
+        $this->resetearErrores(); // Limpiamos errores previos
+        
+        // Excepciones: Campos que lógicamente SÍ deben ser un arreglo
+        $camposArrayPermitidos = ['atletas_ids', 'aut_medica', 'aut_imagen'];
+
+        foreach ($this->camposPermitidos as $campo) {
+            if (isset($payload[$campo])) {
+                if (is_array($payload[$campo])) {
+                    // Si envían un array, verificamos si está en la lista permitida
+                    if (in_array($campo, $camposArrayPermitidos)) {
+                        $this->datos[$campo] = $payload[$campo];
+                    } else {
+                        // Bloqueo de ataque de inyección en campos de texto (Soluciona CP-UNI-18.15)
+                        $this->datos[$campo] = null;
+                        $this->agregarError($campo, 'Formato de campo inválido: se esperaba un valor escalar.');
+                    }
+                } else {
+                    // Limpiamos los espacios en blanco (Soluciona CP-UNI-18.16)
+                    $valor = is_string($payload[$campo]) ? trim($payload[$campo]) : $payload[$campo];
+                    $this->datos[$campo] = $valor !== '' ? $valor : null;
                 }
             } else {
                 $this->datos[$campo] = null;
@@ -53,7 +100,7 @@ class Representante extends Conexion {
    
 
 private function validarDatos(): bool {
-        $this->resetearErrores();
+        //$this->resetearErrores();
 
         $cedula        = $this->datos['cedula'] ?? '';
         $nombres       = $this->datos['nombres'] ?? '';
@@ -73,7 +120,8 @@ private function validarDatos(): bool {
         
         if ($this->requerido($cedula, 'cedula')) {
             $this->cedula($cedula, 'cedula');
-            $this->longitud($cedula, 'cedula', 6, 10);
+            //$this->longitud($cedula, 'cedula', 6, 10);
+            $this->longitud($cedula, 'cedula', 9, 10);
             
          
         }
@@ -106,7 +154,7 @@ private function validarDatos(): bool {
         $fechaNac = $this->datos['fecha_nacimiento'] ?? '';
 
         // --- VALIDACIÓN DE FECHA DE NACIMIENTO (REPRESENTANTE MAYOR DE EDAD) ---
-        if ($this->requerido($fechaNac, 'fecha_nacimiento')) {
+        /* if ($this->requerido($fechaNac, 'fecha_nacimiento')) {
             // Validar estructura base (YYYY-MM-DD)
             if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaNac)) {
                 $this->agregarError('fecha_nacimiento', 'Formato de fecha de nacimiento inválido.');
@@ -118,6 +166,22 @@ private function validarDatos(): bool {
                 
                 if ($edad < 18) {
                     $this->agregarError('fecha_nacimiento', 'El representante debe ser mayor de 18 años.');
+                }
+            }
+        } */
+       if ($this->requerido($fechaNac, 'fecha_nacimiento')) {
+            if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaNac)) {
+                $this->agregarError('fecha_nacimiento', 'Formato de fecha de nacimiento inválido.');
+            } else {
+                $fechaNacimientoObj = new \DateTime($fechaNac);
+                $hoy = new \DateTime();
+                $edad = $hoy->diff($fechaNacimientoObj)->y;
+                
+                if ($edad < 18) {
+                    $this->agregarError('fecha_nacimiento', 'El representante debe ser mayor de 18 años.');
+                } elseif ($edad > 120) {
+                    // CORRECCIÓN DEL CP-UNI-18.03!
+                    $this->agregarError('fecha_nacimiento', 'La edad no puede superar los 120 años.');
                 }
             }
         }
@@ -279,6 +343,11 @@ private function validarDatos(): bool {
             $this->agregarError('id_representante', 'El ID del representante es requerido para eliminar.');
             return false;
         }
+
+    if (empty($this->datos['id_representante']) || (int)$this->datos['id_representante'] <= 0) {
+            $this->agregarError('id_representante', 'El ID del representante debe ser un entero positivo mayor a 0.');
+            return false;
+        }
          
         return $this->eliminarRepresentante();
     }    
@@ -287,6 +356,11 @@ private function validarDatos(): bool {
 
     if (empty($this->datos['id_representante'])) {
             $this->agregarError('id_representante', 'El ID del representante es requerido para reactivar.');
+            return false;
+        }
+
+    if (empty($this->datos['id_representante']) || (int)$this->datos['id_representante'] <= 0) {
+            $this->agregarError('id_representante', 'El ID del representante debe ser un entero positivo mayor a 0.');
             return false;
         }
        
@@ -300,15 +374,7 @@ private function validarDatos(): bool {
         try {
             $this->pdo->beginTransaction();
 
-            /* $sql = "INSERT INTO representantes (
-                        cedula, nombres, apellidos, parentesco, 
-                        telefono_principal, telefono_secundario, 
-                        correo, direccion, id_usuario
-                    ) VALUES (
-                        :cedula, :nombres, :apellidos, :parentesco, 
-                        :tel_prin, :tel_sec, 
-                        :correo, :direccion, :id_usuario
-                    )"; */
+          
 
         $sql = "INSERT INTO representantes (
             cedula, nombres, apellidos, parentesco, 
@@ -418,11 +484,7 @@ private function vincularAtletas(\PDO $conex, int $id_representante, array $dato
             $conex->beginTransaction();
 
           
-            /* $sql = "UPDATE representantes SET 
-                        cedula = :cedula, nombres = :nombres, apellidos = :apellidos, 
-                        parentesco = :parentesco, telefono_principal = :tel_prin, 
-                        telefono_secundario = :tel_sec, correo = :correo, direccion = :direccion
-                    WHERE id_representante = :id_rep"; */
+           
 
             $sql = "UPDATE representantes SET 
             cedula = :cedula, nombres = :nombres, apellidos = :apellidos, 
@@ -457,10 +519,7 @@ private function vincularAtletas(\PDO $conex, int $id_representante, array $dato
             $stmt->execute();
 
             
-           /*  $sqlDelete = "DELETE FROM atleta_representante WHERE id_representante = :id_rep";
-            $stmtDel = $conex->prepare($sqlDelete);
-            $stmtDel->bindValue(':id_rep', $id_representante, \PDO::PARAM_INT);
-            $stmtDel->execute(); */
+         
             $this->limpiarRelacionesAtletas($conex, $id_representante);
 
             
@@ -485,7 +544,7 @@ private function vincularAtletas(\PDO $conex, int $id_representante, array $dato
     }
 
 
-    private function eliminarRepresentante(): bool {
+/*     private function eliminarRepresentante(): bool {
         $conex = $this->pdo;
         try {
             $conex->beginTransaction();
@@ -498,10 +557,7 @@ private function vincularAtletas(\PDO $conex, int $id_representante, array $dato
             $stmtLogico->execute();
 
             
-            /* $sqlFisico = "DELETE FROM atleta_representante WHERE id_representante = :id";
-            $stmtFisico = $conex->prepare($sqlFisico);
-            $stmtFisico->bindValue(':id',(int)$this->datos['id_representante'], \PDO::PARAM_INT);
-            $stmtFisico->execute(); */
+           
              $this->limpiarRelacionesAtletas($conex, $id_representante);
 
             $conex->commit();
@@ -526,22 +582,66 @@ private function vincularAtletas(\PDO $conex, int $id_representante, array $dato
             error_log("Error Reactivando Representante: " . $e->getMessage());
             return false;
         }
-    }       
+    }    */    
+
+            private function eliminarRepresentante(): bool {
+        $conex = $this->pdo;
+        try {
+            $conex->beginTransaction();
+
+            $id_representante = (int)$this->datos['id_representante'];
+            
+            // CORRECCIÓN: Agregamos la condición AND estado = 'Activo'
+            $sqlLogico = "UPDATE representantes SET estado = 'Inactivo' WHERE id_representante = :id AND estado = 'Activo'";
+            $stmtLogico = $conex->prepare($sqlLogico);
+            $stmtLogico->bindValue(':id', $id_representante, \PDO::PARAM_INT);
+            $stmtLogico->execute();
+
+            // CORRECCIÓN: Verificamos si realmente se actualizó algo
+            if ($stmtLogico->rowCount() === 0) {
+                $this->agregarError('id_representante', 'El representante ya se encuentra inactivo o no existe.');
+                $conex->rollBack();
+                return false;
+            }
+
+            $this->limpiarRelacionesAtletas($conex, $id_representante);
+
+            $conex->commit();
+            return true;
+        } catch (\PDOException $e) {
+            $conex->rollBack();
+            error_log("Error Eliminando Representante: " . $e->getMessage());
+            return false;
+        }
+    }
+
+    private function reactivarRepresentante(): bool {
+        $conex = $this->pdo;
+        try {
+            // CORRECCIÓN: Agregamos la condición AND estado = 'Inactivo'
+            $sql = "UPDATE representantes SET estado = 'Activo' WHERE id_representante = :id AND estado = 'Inactivo'";
+            $stmt = $conex->prepare($sql);
+            $stmt->bindValue(':id', (int)$this->datos['id_representante'], \PDO::PARAM_INT);
+            $stmt->execute();
+
+            // CORRECCIÓN: Verificamos si realmente se actualizó algo
+            if ($stmt->rowCount() === 0) {
+                $this->agregarError('id_representante', 'El representante ya se encuentra activo o no existe.');
+                return false;
+            }
+
+            return true;
+        } catch (\PDOException $e) {
+            error_log("Error Reactivando Representante: " . $e->getMessage());
+            return false;
+        }
+    }
 
     
     public function listarRepresentantes(string $estado = 'Activo'): array {
         $conex = $this->pdo;
         try {
-            /* $sql = "SELECT 
-                        r.id_representante, r.cedula, r.nombres, r.apellidos, 
-                        r.telefono_principal, r.parentesco, r.estado,
-                        GROUP_CONCAT(CONCAT(a.id_atleta, ':', a.nombres, ' ', a.apellidos) SEPARATOR '|') as atletas_vinculados
-                    FROM representantes r
-                    LEFT JOIN atleta_representante ar ON r.id_representante = ar.id_representante
-                    LEFT JOIN atletas a ON ar.id_atleta = a.id_atleta
-                    WHERE r.estado = :estado 
-                    GROUP BY r.id_representante
-                    ORDER BY r.id_representante DESC"; */
+           
                     
                     $sql ="SELECT * FROM vista_representantes_atletas
                     WHERE estado = :estado
@@ -559,6 +659,14 @@ private function vincularAtletas(\PDO $conex, int $id_representante, array $dato
    
    
     public function obtenerPorId(int $id): ?array {
+        $this->resetearErrores(); // Limpiamos errores previos
+
+        // 1. Validación lógica en el modelo
+        if ($id <= 0) {
+            $this->agregarError('id_representante', 'El ID del representante debe ser un entero positivo.');
+            return null;
+        }
+
         $conex = $this->pdo;
         try {
             $sql = "SELECT * FROM representantes WHERE id_representante = :id";
@@ -566,7 +674,14 @@ private function vincularAtletas(\PDO $conex, int $id_representante, array $dato
             $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
             $stmt->execute();
             $resultado = $stmt->fetch(\PDO::FETCH_ASSOC);
-            return $resultado ? $resultado : null;
+
+            if (!$resultado) {
+                $this->agregarError('id_representante', 'Representante no encontrado.');
+                return null;
+            }
+
+
+            return $resultado;
         } catch (\PDOException $e) {
             error_log("Error en obtenerPorId (Representante): " . $e->getMessage());
             return null;

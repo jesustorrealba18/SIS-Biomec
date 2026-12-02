@@ -1,0 +1,15 @@
+$kind: http-request
+name: "CP-SEC-03.06 — Ownership: Ver atletas de otro Entrenador"
+url: "{{base_url}}/index.php?p=asistencia&accion=cargar_atletas&id_sesion={{ID_SESION_ENTRENADOR_B}}"
+method: GET
+headers:
+  Cookie: "{{PHPSESSID_ENTRENADOR_A}}"
+queryParams:
+  p: asistencia
+  accion: cargar_atletas
+  id_sesion: "{{ID_SESION_ENTRENADOR_B}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test('CP-SEC-03.06: Debe retornar HTTP 403 Forbidden', () => pm.response.to.have.status(403));"
+    language: text/javascript
+order: 6000
