@@ -1,0 +1,55 @@
+$kind: http-request
+name: CP-API-18.11 — POST registrar (MIME spoofing PDF -> warning)
+url: "{{base_url}}/index.php?p=representante"
+method: POST
+headers:
+  Cookie: "{{PHPSESSID}}"
+queryParams:
+  p: representante
+body:
+  type: formdata
+  content:
+    - type: text
+      key: accion
+      value: guardar
+    - type: text
+      key: cedula
+      value: V-99887766
+    - type: text
+      key: nombres
+      value: Test
+    - type: text
+      key: apellidos
+      value: Mime
+    - type: text
+      key: fecha_nacimiento
+      value: 1985-05-20
+    - type: text
+      key: parentesco
+      value: Padre
+    - type: text
+      key: telefono_principal
+      value: "04141234567"
+    - type: text
+      key: correo
+      value: test@example.com
+    - type: text
+      key: direccion_residencia
+      value: Calle Falsa 123
+    - type: text
+      key: atletas_ids[]
+      value: "20"
+    - type: file
+      key: foto
+      src:
+        - /C:/xampp/htdocs/GrupoProyecto/SIS-Biomec/assets/ImgTest/Asignacion de Carriles.jpg
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('CP-API-18.11: Rechaza PDF falso', () => {
+          const j = pm.response.json();
+          pm.expect(j.status).to.eql('warning');
+          pm.expect(JSON.stringify(j)).to.include('JPG/PNG');
+      });
+    language: text/javascript
+order: 12000

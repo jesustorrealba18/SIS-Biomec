@@ -35,7 +35,6 @@ class LesionesPage
         usleep(500000); 
     }
 
-    // NUEVO: Elimina el atributo 'required' de HTML5 para que el JS tome el control
     public function desactivarValidacionHTML5(): void
     {
         $this->driver->executeScript("
@@ -143,7 +142,7 @@ class LesionesPage
 
     public function leerTituloAlerta(): string
     {
-        // Esperar hasta 3 segundos a que SweetAlert se dibuje en el DOM
+   
         try {
             $this->driver->wait(3)->until(
                 WebDriverExpectedCondition::presenceOfElementLocated(WebDriverBy::cssSelector('.swal2-title'))

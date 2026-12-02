@@ -26,18 +26,24 @@ class LesionCajaNegraTest extends BaseSeleniumTestCase
         $p->abrir();
         $p->abrirModalRegistrar();
 
-        // Quitamos el required de HTML5 para forzar la validación de JS (UI.error)
+        usleep(2000000);
+
         $p->desactivarValidacionHTML5();
+
+        usleep(1500000);
 
         $p->clickGuardar();
         
-        // Leemos el cuerpo del mensaje (el texto de los errores)
+        usleep(1500000);
+    
         $txt = $p->leerTituloAlerta() . ' ' . $p->leerTextoAlerta();
         
-        // Buscamos que mencione el campo "Atleta" y el error de "Valor inválido"
+     
         $this->assertStringContainsStringIgnoringCase('Atleta', $txt, 'No apareció el error del campo Atleta.');
         $this->assertStringContainsStringIgnoringCase('Valor inválido', $txt, 'No apareció el mensaje de valor inválido.');
         
+        usleep(1500000);
+
         $this->assertTrue($p->bordeAtletaEsRojo(), 'El campo atleta no tiene borde rojo.');
 
         $p->cerrarAlerta();

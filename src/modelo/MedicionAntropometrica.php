@@ -310,7 +310,7 @@ public function setDatos(array $datosExternos): void {
             $pesoViejo = (float)$anterior['peso_kg'];
             $variacion = (($pesoNuevo - $pesoViejo) / $pesoViejo) * 100;
 
-            if ($variacion <= -2.0) {
+            if (round($variacion, 2) <= -2.0) {
                 $prefijo = $esActualizacion ? "Actualización: Pérdida de peso crítica confirmada" : "Pérdida de peso crítica detectada:";
                 $mensaje = "{$prefijo} " . round($variacion, 2) . "% respecto a la medición anterior.";
                 
@@ -388,24 +388,34 @@ public function setDatos(array $datosExternos): void {
     }
 
     // --- EJECUCIÓN PRIVADA: ANULAR ---
-    private function ejecutarAnulacionBD(int $id_medicion, string $motivo): bool {
-        try {
-            $this->pdo->beginTransaction();
-            $sql = "UPDATE mediciones_antropometricas SET deleted_at = NOW(), motivo_eliminacion = :motivo WHERE id_medicion = :id_medicion";
-            $stmt = $this->pdo->prepare($sql);
-            $stmt->execute([':id_medicion' => $id_medicion, ':motivo' => $motivo]);
+  private function ejecutarAnulacionBD(int $id_medicion, string $motivo): bool {
+    try {
+        $this->pdo->beginTransaction();
+        $sql = "UPDATE mediciones_antropometricas
+                SET deleted_at = NOW(), motivo_eliminacion = :motivo
+                WHERE id_medicion = :id_medicion
+                  AND deleted_at IS NULL";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([':id_medicion' => $id_medicion, ':motivo' => $motivo]);
 
-            $sqlAlertas = "UPDATE alertas_biologicas SET activo = 0 WHERE modulo_origen = 'ANTROPOMETRÍA' AND id_registro_origen = :id";
-            $this->pdo->prepare($sqlAlertas)->execute([':id' => $id_medicion]);
-
-            $this->pdo->commit();
-            return true;
-        } catch (PDOException $e) {
+        if ($stmt->rowCount() === 0) {
+            $this->agregarError('anulacion', 'La medición ya está anulada o no existe.');
             $this->pdo->rollBack();
-            error_log("Error transaccional en ejecutarAnulacionBD: " . $e->getMessage());
             return false;
         }
+
+        $sqlAlertas = "UPDATE alertas_biologicas SET activo = 0
+                       WHERE modulo_origen = 'ANTROPOMETRÍA' AND id_registro_origen = :id";
+        $this->pdo->prepare($sqlAlertas)->execute([':id' => $id_medicion]);
+
+        $this->pdo->commit();
+        return true;
+    } catch (PDOException $e) {
+        $this->pdo->rollBack();
+        error_log("Error transaccional en ejecutarAnulacionBD: " . $e->getMessage());
+        return false;
     }
+}
 
     // --- PUNTO DE ENTRADA PÚBLICO: REACTIVAR ---
     public function reactivarMedicion(int $id_medicion): bool {
@@ -417,23 +427,37 @@ public function setDatos(array $datosExternos): void {
     }
 
     // --- EJECUCIÓN PRIVADA: REACTIVAR ---
-    private function ejecutarReactivacionBD(int $id_medicion): bool {
-        try {
-            $this->pdo->beginTransaction();
-            $sql = "UPDATE mediciones_antropometricas SET deleted_at = NULL, motivo_eliminacion = NULL WHERE id_medicion = :id_medicion";
-            $this->pdo->prepare($sql)->execute([':id_medicion' => $id_medicion]);
+   private function ejecutarReactivacionBD(int $id_medicion): bool {
+    try {
+        $this->pdo->beginTransaction();
 
-            $sqlAlertas = "UPDATE alertas_biologicas SET activo = 1 WHERE modulo_origen = 'ANTROPOMETRÍA' AND id_registro_origen = :id";
-            $this->pdo->prepare($sqlAlertas)->execute([':id' => $id_medicion]);
+        // Blindaje: WHERE solo afecta si está en papelera
+        $sql = "UPDATE mediciones_antropometricas
+                SET deleted_at = NULL, motivo_eliminacion = NULL
+                WHERE id_medicion = :id_medicion
+                  AND deleted_at IS NOT NULL";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([':id_medicion' => $id_medicion]);
 
-            $this->pdo->commit();
-            return true;
-        } catch (PDOException $e) {
+        // BLINDAJE: si no cambió ninguna fila → ya estaba activa o no existe
+        if ($stmt->rowCount() === 0) {
+            $this->agregarError('reactivacion', 'La medición ya está activa o no existe.');
             $this->pdo->rollBack();
-            error_log("Error transaccional en ejecutarReactivacionBD: " . $e->getMessage());
             return false;
         }
+
+        $sqlAlertas = "UPDATE alertas_biologicas SET activo = 1
+                       WHERE modulo_origen = 'ANTROPOMETRÍA' AND id_registro_origen = :id";
+        $this->pdo->prepare($sqlAlertas)->execute([':id' => $id_medicion]);
+
+        $this->pdo->commit();
+        return true;
+    } catch (PDOException $e) {
+        $this->pdo->rollBack();
+        error_log("Error transaccional en ejecutarReactivacionBD: " . $e->getMessage());
+        return false;
     }
+}
 
   
 

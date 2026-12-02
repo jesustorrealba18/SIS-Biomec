@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'base_url'          => getenv('SGRD_BASE_URL') ?: 'http://localhost/GrupoProyecto/SIS-Biomec',
+    'base_url'          => getenv('SGRD_BASE_URL') ?: 'http://localhost/ProyectoPiscinaBolivariana/SIS-Biomec',
     'headless'          => getenv('SGRD_HEADLESS') === '1',
     'chromedriver_path' => __DIR__ . '/../../drivers/chromedriver.exe',
 

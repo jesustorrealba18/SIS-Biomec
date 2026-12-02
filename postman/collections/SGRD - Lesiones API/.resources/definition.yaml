@@ -1,4 +1,5 @@
 $kind: collection
+description: ""
 variables:
   base_url: http://localhost/ProyectoPiscinaBolivariana/SIS-Biomec
   phpsessid: rgfaq7p33ohdu1lk5bk16ipbi5
