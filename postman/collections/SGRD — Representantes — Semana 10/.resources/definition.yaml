@@ -1,0 +1,6 @@
+$kind: collection
+description: Colección completa de pruebas de API para el módulo de Representantes (RF-18).
+variables:
+  base_url: http://localhost/GrupoProyecto/SIS-Biomec
+  PHPSESSID: PHPSESSID=mrdcjil9m95infovj2kkt9t4dt
+  id_representante_test: "13"

@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=cargaBienestar&accion=listarRPE&modo=activos"
+method: GET
+headers:
+  Cookie: PHPSESSID={{phpsessid}}
+queryParams:
+  p: cargaBienestar
+  accion: listarRPE
+  modo: activos
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));
+      pm.test('Es un array JSON', () => pm.expect(pm.response.json()).to.be.an('array'));
+    language: text/javascript
+order: 7000

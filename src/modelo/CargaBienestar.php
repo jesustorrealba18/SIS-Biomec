@@ -45,7 +45,12 @@ class CargaBienestar extends Conexion {
         $this->resetearErrores();
 
         if (!$paraActualizacion || isset($this->datos['id_atleta'])) {
-            $this->requerido((string)($this->datos['id_atleta'] ?? ''), 'id_atleta');
+            $idAtleta = $this->datos['id_atleta'] ?? null;
+            $this->requerido((string)$idAtleta, 'id_atleta');
+            // FIX CP-UNI-11.01 — validación estricta de entero positivo
+        if ($idAtleta !== null && $idAtleta !== '' && (!is_numeric($idAtleta) || (int)$idAtleta <= 0)) {
+                $this->agregarError('id_atleta', 'El ID del atleta debe ser un número entero positivo.');
+            }
         }
         if (!$paraActualizacion || isset($this->datos['fecha'])) {
             $this->requerido((string)($this->datos['fecha'] ?? ''), 'fecha');

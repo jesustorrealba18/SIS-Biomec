@@ -1,0 +1,27 @@
+$kind: http-request
+name: "CP-SEC-03.05 — Ownership: Sesión de otro Entrenador"
+url: "{{base_url}}/index.php?p=asistencia&accion=registrar_manual"
+method: POST
+headers:
+  Cookie: "{{PHPSESSID_ENTRENADOR_A}}"
+  Content-Type: application/x-www-form-urlencoded
+queryParams:
+  p: asistencia
+  accion: registrar_manual
+body:
+  type: urlencoded
+  content:
+    id_sesion: "{{ID_SESION_ENTRENADOR_B}}"
+    id_atleta: "5"
+    estado_asistencia: Presente
+    tipo: Manual
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('CP-SEC-03.05: Debe retornar HTTP 403 Forbidden', () => pm.response.to.have.status(403));
+      pm.test('CP-SEC-03.05: Mensaje de sesión no pertenece a tu cuenta', () => {
+          const j = pm.response.json();
+          pm.expect(j.message).to.include('no pertenece a tu cuenta');
+      });
+    language: text/javascript
+order: 5000

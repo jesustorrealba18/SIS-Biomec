@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=asistencia&accion=registrar_manual"
+method: POST
+headers:
+  Cookie: "{{PHPSESSID_ENTRENADOR_A}}"
+  Content-Type: application/x-www-form-urlencoded
+queryParams:
+  p: asistencia
+  accion: registrar_manual
+body:
+  type: urlencoded
+  content:
+    id_sesion: "9"
+    id_atleta: "5"
+    estado_asistencia: Justificado
+    justificacion: <img src=x onerror=alert(document.cookie)>
+    tipo: Manual
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('CP-SEC-03.08: Acepta el registro (HTTP 200)', () => pm.response.to.have.status(200));
+      // Nota: La validación de XSS real se hace en el Frontend al pintar la tabla.
+    language: text/javascript
+order: 8000

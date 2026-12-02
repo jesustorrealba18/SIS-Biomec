@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=asistencia&accion=cargar_atletas&id_sesion=1"
+method: GET
+headers:
+  Cookie: "{{PHPSESSID_ATLETA}}"
+queryParams:
+  p: asistencia
+  accion: cargar_atletas
+  id_sesion: "1"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('CP-SEC-03.03: Debe retornar HTTP 403 Forbidden', () => pm.response.to.have.status(403));
+      pm.test('CP-SEC-03.03: No debe retornar el array de atletas', () => {
+          const j = pm.response.json();
+          pm.expect(j).to.not.have.property('data');
+      });
+    language: text/javascript
+order: 3000

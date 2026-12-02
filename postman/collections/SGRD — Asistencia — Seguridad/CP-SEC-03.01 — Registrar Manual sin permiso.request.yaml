@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=asistencia&accion=registrar_manual"
+method: POST
+headers:
+  Cookie: "{{PHPSESSID_ATLETA}}"
+  Content-Type: application/x-www-form-urlencoded
+queryParams:
+  p: asistencia
+  accion: registrar_manual
+body:
+  type: urlencoded
+  content:
+    id_sesion: "9"
+    id_atleta: "5"
+    estado_asistencia: Presente
+    tipo: Manual
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('CP-SEC-03.01: Debe retornar HTTP 403 Forbidden', () => pm.response.to.have.status(403));
+      pm.test('CP-SEC-03.01: Body JSON indica No autorizado', () => {
+          const j = pm.response.json();
+          pm.expect(j.status).to.eql('error');
+          pm.expect(j.message).to.include('No autorizado');
+      });
+    language: text/javascript
+order: 1000

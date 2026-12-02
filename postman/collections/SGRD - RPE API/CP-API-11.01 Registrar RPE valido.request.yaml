@@ -1,0 +1,44 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=cargaBienestar"
+method: POST
+headers:
+  Content-Type: application/x-www-form-urlencoded
+  Cookie: PHPSESSID={{phpsessid}}
+queryParams:
+  p: cargaBienestar
+body:
+  type: urlencoded
+  content:
+    accion: registrar
+    id_atleta: "{{id_atleta}}"
+    fecha: 2026-11-24
+    rpe: "7"
+    duracion_minutos: "60"
+    horas_sueno: "8"
+    calidad_sueno: "7"
+    sensacion_muscular: "5"
+    estres_percibido: "4"
+    observaciones: Test API Postman
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));
+      pm.test('status=success', () => pm.expect(pm.response.json().status).to.eql('success'));
+      if (pm.response.json().status === 'success') {
+          pm.sendRequest({
+              url: pm.variables.get('base_url') + '/index.php?p=cargaBienestar&accion=listarRPE&modo=activos',
+              method: 'GET',
+              header: { 'Cookie': 'PHPSESSID=' + pm.variables.get('phpsessid') }
+          }, function (err, res) {
+              if (!err && res.code === 200 && res.json() && Array.isArray(res.json())) {
+                  const lista = res.json();
+                  if (lista.length > 0) {
+                      const maxId = Math.max(...lista.map(l => parseInt(l.id_rpe)));
+                      pm.variables.set('id_rpe_test', String(maxId));
+                      console.log('id_rpe capturado: ' + maxId);
+                  }
+              }
+          });
+      }
+    language: text/javascript
+order: 2000

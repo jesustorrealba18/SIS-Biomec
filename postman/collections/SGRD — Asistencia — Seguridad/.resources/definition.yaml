@@ -1,0 +1,11 @@
+$kind: collection
+description: |-
+  Colección de pruebas de seguridad (Grupo 6) para el módulo de Asistencia (RF-03).
+
+  ⚠️ NOTA PARA EL QA: Varios de estos tests fallarán (arrojarán HTTP 200 en lugar de 403) porque las validaciones de Autorizacion::exigir() y el Ownership están comentadas o ausentes en el código actual. El objetivo de esta suite es documentar dichos GAPs.
+variables:
+  base_url: http://localhost/GrupoProyecto/SIS-Biomec
+  PHPSESSID_ATLETA: PHPSESSID=3p471q8emov5r4cq5tk68m11hb
+  PHPSESSID_ENTRENADOR_A: PHPSESSID=av7rjrimnqtjmt3gbqb28697rn
+  PHPSESSID_ENTRENADOR_B: PHPSESSID=l0u2rpg4onv51pkno62iq2tru6
+  ID_SESION_ENTRENADOR_B: "3"

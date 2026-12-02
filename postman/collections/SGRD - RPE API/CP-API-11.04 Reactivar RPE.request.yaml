@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=cargaBienestar"
+method: POST
+headers:
+  Content-Type: application/x-www-form-urlencoded
+  Cookie: PHPSESSID={{phpsessid}}
+queryParams:
+  p: cargaBienestar
+body:
+  type: urlencoded
+  content:
+    accion: reactivarRPE
+    id_rpe: "{{id_rpe_test}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));
+      pm.test('status=success', () => pm.expect(pm.response.json().status).to.eql('success'));
+    language: text/javascript
+order: 5000

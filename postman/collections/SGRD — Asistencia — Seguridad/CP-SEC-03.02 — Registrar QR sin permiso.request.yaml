@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/index.php?p=asistencia&accion=registrar_por_qr"
+method: POST
+headers:
+  Cookie: "{{PHPSESSID_ATLETA}}"
+  Content-Type: application/x-www-form-urlencoded
+queryParams:
+  p: asistencia
+  accion: registrar_por_qr
+body:
+  type: urlencoded
+  content:
+    id_sesion: "9"
+    token_qr: token_falso
+scripts:
+  - type: afterResponse
+    code: "pm.test('CP-SEC-03.02: Debe retornar HTTP 403 Forbidden', () => pm.response.to.have.status(403));"
+    language: text/javascript
+order: 2000

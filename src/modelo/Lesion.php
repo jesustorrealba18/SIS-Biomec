@@ -29,7 +29,8 @@ class Lesion extends Conexion {
         foreach ($this->camposPermitidos as $campo) {
             if (isset($payload[$campo])) {
                 if (is_array($payload[$campo])) {
-                    $this->datos[$campo] = $payload[$campo];
+                    // FIX CP-UNI-10.03: Si es un array, lo anulamos para que falle la validación
+                    $this->datos[$campo] = null; 
                 } elseif ($payload[$campo] !== '') {
                     $this->datos[$campo] = trim($payload[$campo]);
                 } else {
@@ -48,12 +49,18 @@ class Lesion extends Conexion {
         return $this->datos[$clave] ?? null;
     }
 
-    private function validarAtributosInternos(bool $paraActualizacion = false): bool {
+        private function validarAtributosInternos(bool $paraActualizacion = false): bool {
         $this->resetearErrores();
 
+        // --- VALIDACIÓN DE ID ATLETA (Incluye fix de CP-UNI-10.01) ---
         if (!$paraActualizacion || isset($this->datos['id_atleta'])) {
-            $this->requerido((string)($this->datos['id_atleta'] ?? ''), 'id_atleta');
+            $idAtleta = $this->datos['id_atleta'] ?? null;
+            $this->requerido((string)$idAtleta, 'id_atleta');
+            if ($idAtleta !== null && $idAtleta !== '' && (!is_numeric($idAtleta) || (int)$idAtleta <= 0)) {
+                $this->agregarError('id_atleta', 'El ID del atleta debe ser un número entero positivo.');
+            }
         }
+
         if (!$paraActualizacion || isset($this->datos['fecha_inicio'])) {
             $this->requerido((string)($this->datos['fecha_inicio'] ?? ''), 'fecha_inicio');
         }
@@ -64,21 +71,13 @@ class Lesion extends Conexion {
             $this->requerido((string)($this->datos['tipo'] ?? ''), 'tipo');
         }
 
-       /*  $valor = $this->datos['nivel_molestia'] ?? null;
-        if ($valor === null || $valor === '') {
-            $this->agregarError('nivel_molestia', 'El nivel de molestia es obligatorio.');
-        } elseif (!is_numeric($valor) || $valor < 1 || $valor > 10) {
-            $this->agregarError('nivel_molestia', 'Debe ser un número entre 1 y 10.');
-        } */
-
-        if (isset($this->datos['nivel_molestia'])) {
-            $this->datos['nivel_molestia'] = preg_replace('/[^0-9]/', '', (string)$this->datos['nivel_molestia']);
-        }
+        // --- VALIDACIÓN DE MOLESTIA (Incluye fix de CP-UNI-10.07) ---
         $valor = $this->datos['nivel_molestia'] ?? null;
         if ($valor === null || $valor === '') {
             $this->agregarError('nivel_molestia', 'El nivel de molestia es obligatorio.');
-        } elseif (!is_numeric($valor) || $valor < 1 || $valor > 10) {
-            $this->agregarError('nivel_molestia', 'Debe ser un número entre 1 y 10.');
+        } elseif (!is_numeric($valor) || (int)$valor != $valor || $valor < 1 || $valor > 10) {
+            // (int)$valor != $valor evita que "abc5" pase como 5
+            $this->agregarError('nivel_molestia', 'Debe ser un número entero entre 1 y 10.');
         }
 
         if (empty($this->datos['gravedad_clinica'])) {
@@ -87,43 +86,21 @@ class Lesion extends Conexion {
             $this->agregarError('gravedad_clinica', 'Gravedad clínica no válida.');
         }
 
-        // Coherencia Lógica para la IA: Molestia vs Gravedad
-       /*  if (isset($this->datos['nivel_molestia']) && !empty($this->datos['gravedad_clinica'])) {
+        // Coherencia Lógica para la IA: Molestia vs Gravedad (biyección estricta)
+        if (!empty($this->datos['nivel_molestia']) && !empty($this->datos['gravedad_clinica'])) {
             $mol = (int)$this->datos['nivel_molestia'];
             $grav = $this->datos['gravedad_clinica'];
             
-            if ($mol >= 8 && $grav === 'Leve') {
-                $this->agregarError('gravedad_clinica', 'Contradicción: Una molestia de '.$mol.' no puede clasificarse como Leve.');
+            $esperada = ($mol <= 3) ? 'Leve' : (($mol <= 7) ? 'Moderada' : 'Grave');
+            
+            if ($grav !== $esperada) {
+                $this->agregarError('gravedad_clinica', 
+                    "Molestia {$mol}/10 requiere gravedad {$esperada}, pero recibió {$grav}. " .
+                    "Reglas: 1-3→Leve, 4-7→Moderada, 8-10→Grave.");
             }
-            if ($mol <= 3 && $grav === 'Grave') {
-                $this->agregarError('gravedad_clinica', 'Contradicción: Una molestia de '.$mol.' no puede clasificarse como Grave.');
-            }
-        } */
-       // Coherencia Lógica para la IA: Molestia vs Gravedad (biyección estricta)
-if (!empty($this->datos['nivel_molestia']) && !empty($this->datos['gravedad_clinica'])) {
-    $mol = (int)$this->datos['nivel_molestia'];
-    $grav = $this->datos['gravedad_clinica'];
-    
-    $esperada = ($mol <= 3) ? 'Leve' : (($mol <= 7) ? 'Moderada' : 'Grave');
-    
-    if ($grav !== $esperada) {
-        $this->agregarError('gravedad_clinica', 
-            "Molestia {$mol}/10 requiere gravedad {$esperada}, pero recibió {$grav}. " .
-            "Reglas: 1-3→Leve, 4-7→Moderada, 8-10→Grave.");
-    }
-}
+        }
 
-        /* $zonasCentrales = ['Espalda','Cervical','Lumbar','Oido/Ojo/Cabeza','Respiratorio','Gastrointestinal','General'];
-        if (in_array($this->datos['zona_anatomica'] ?? '', $zonasCentrales)) {
-            if (in_array($this->datos['lado'] ?? '', ['Izquierdo', 'Derecho'])) {
-                $this->agregarError('lado', 'Afecciones médicas o zonas centrales no pueden ser unilaterales. Elimine el lado.');
-            }
-            $this->datos['lado'] = null; // Forzamos limpieza para la DB
-        } */
-
-            // Zonas centrales musculoesqueléticas (permiten Bilateral, NO Izq/Der)
         $zonasCentralesMusculo = ['Espalda','Cervical','Lumbar'];
-        // Zonas médicas/sistémicas (NO admiten NINGÚN lado)
         $zonasMedicas = ['Respiratorio','Gastrointestinal','General','Oido/Ojo/Cabeza'];
 
         $zonaActual = $this->datos['zona_anatomica'] ?? '';
@@ -138,13 +115,9 @@ if (!empty($this->datos['nivel_molestia']) && !empty($this->datos['gravedad_clin
             if (in_array($ladoActual, ['Izquierdo', 'Derecho'])) {
                 $this->agregarError('lado', 'Para zonas centrales como '.$zonaActual.' use "Bilateral" o deje el lado vacío.');
             }
-            // Bilateral SÍ se conserva, vacío SÍ se conserva
         }
 
-        // Coherencia Tipo ↔ Zona (evita hechos contradictorios para la IA)
-       // $zonasMedicas = ['Respiratorio', 'Gastrointestinal', 'General', 'Oido/Ojo/Cabeza'];
-        $tipoActual   = $this->datos['tipo'] ?? '';
-       // $zonaActual   = $this->datos['zona_anatomica'] ?? '';
+        $tipoActual = $this->datos['tipo'] ?? '';
 
         if ($tipoActual === 'Enfermedad' && !in_array($zonaActual, $zonasMedicas) && $zonaActual !== 'Otra') {
             $this->agregarError('zona_anatomica',
@@ -155,46 +128,37 @@ if (!empty($this->datos['nivel_molestia']) && !empty($this->datos['gravedad_clin
                 'Una lesión traumática no puede tener zona de sistema médico. Cambie la zona o el tipo a "Enfermedad".');
         }
 
-        // Una enfermedad no tiene lateralidad, sea cual sea la zona
-if ($tipoActual === 'Enfermedad' && !empty($this->datos['lado'])) {
-    $this->agregarError('lado', 'Una enfermedad no tiene lateralidad. Deje el lado vacío.');
-    $this->datos['lado'] = null;
-}
+        if ($tipoActual === 'Enfermedad' && !empty($this->datos['lado'])) {
+            $this->agregarError('lado', 'Una enfermedad no tiene lateralidad. Deje el lado vacío.');
+            $this->datos['lado'] = null;
+        }
 
-      if (!empty($this->datos['fecha_inicio'])) {
-            if ($this->datos['fecha_inicio'] > date('Y-m-d')) {
+        // --- VALIDACIÓN DE FECHAS (Incluye fixes de CP-UNI-10.24 y 10.26) ---
+        if (!empty($this->datos['fecha_inicio'])) {
+            $d = \DateTime::createFromFormat('Y-m-d', $this->datos['fecha_inicio']);
+            if (!$d || $d->format('Y-m-d') !== $this->datos['fecha_inicio']) {
+                $this->agregarError('fecha_inicio', 'Formato de fecha inválido (YYYY-MM-DD).');
+            } elseif ($this->datos['fecha_inicio'] > date('Y-m-d')) {
                 $this->agregarError('fecha_inicio', 'La fecha de inicio no puede ser futura.');
             }
         }
 
-        /* if (!empty($this->datos['fecha_inicio'])) {
-            $fechaInicio = $this->datos['fecha_inicio'];
-            $hoy = date('Y-m-d');
-            $haceUnMes = date('Y-m-d', strtotime('-1 month'));
-
-            if ($fechaInicio > $hoy) {
-                $this->agregarError('fecha_inicio', 'La fecha de inicio no puede ser futura.');
-            } elseif ($fechaInicio < $haceUnMes) {
-                $this->agregarError('fecha_inicio', 'El sistema solo permite registrar lesiones con hasta 1 mes de antigüedad.');
-            }
-        } */
-
-        /* if (($this->datos['estado'] ?? '') === 'Recuperada' && empty($this->datos['fecha_alta_real'])) {
-            $this->datos['fecha_alta_real'] = date('Y-m-d');
-        } */
-
-       /*  if (($this->datos['estado'] ?? '') === 'Recuperada' && empty($this->datos['fecha_alta_real'])) {
-            $esActualizacion = !empty($this->datos['id_lesion']);
-            if ($esActualizacion) {
-                $st = $this->pdo->prepare("SELECT estado FROM lesiones WHERE id_lesion = :id");
-                $st->execute([':id' => (int)$this->datos['id_lesion']]);
-                $prevEstado = $st->fetchColumn();
-                if ($prevEstado && $prevEstado !== 'Recuperada') {
-                    $this->datos['fecha_alta_real'] = date('Y-m-d');
+        if (!empty($this->datos['fecha_estimada_recup']) && !empty($this->datos['fecha_inicio'])) {
+            $dEstimada = \DateTime::createFromFormat('Y-m-d', $this->datos['fecha_estimada_recup']);
+            $dInicio = \DateTime::createFromFormat('Y-m-d', $this->datos['fecha_inicio']);
+            
+            if (!$dEstimada || $dEstimada->format('Y-m-d') !== $this->datos['fecha_estimada_recup']) {
+                $this->agregarError('fecha_estimada_recup', 'Formato de fecha inválido (YYYY-MM-DD).');
+            } elseif ($this->datos['fecha_estimada_recup'] < $this->datos['fecha_inicio']) {
+                $this->agregarError('fecha_estimada_recup', 'No puede ser anterior a la fecha de inicio.');
+            } else {
+                $limiteMaximo = clone $dInicio;
+                $limiteMaximo->modify('+2 years');
+                if ($dEstimada > $limiteMaximo) {
+                    $this->agregarError('fecha_estimada_recup', 'La fecha estimada no puede superar 2 años desde el inicio.');
                 }
             }
-            // En registro (backfill), se deja NULL para que el médico lo complete después
-        } */
+        }
 
         if (($this->datos['estado'] ?? '') === 'Recuperada' && empty($this->datos['fecha_alta_real'])) {
             $esActualizacion = !empty($this->datos['id_lesion']);
@@ -204,25 +168,15 @@ if ($tipoActual === 'Enfermedad' && !empty($this->datos['lado'])) {
                 $prev = $st->fetch(PDO::FETCH_ASSOC);
                 if ($prev) {
                     if ($prev['estado'] !== 'Recuperada') {
-                        // Transición real Activa/EnRehab → Recuperada: set nueva fecha
                         $this->datos['fecha_alta_real'] = date('Y-m-d');
                     } elseif (!empty($prev['fecha_alta_real'])) {
-                        // Ya estaba Recuperada: PRESERVAR la fecha existente
                         $this->datos['fecha_alta_real'] = $prev['fecha_alta_real'];
                     }
                 }
             }
         }
 
-        
-
-        if (!empty($this->datos['fecha_estimada_recup']) && !empty($this->datos['fecha_inicio'])
-            && $this->datos['fecha_estimada_recup'] < $this->datos['fecha_inicio']) {
-            $this->agregarError('fecha_estimada_recup', 'No puede ser anterior a la fecha de inicio.');
-        }
-
         $zonasValidas = ['Hombro','Rodilla','Espalda','Codo','Tobillo','Cervical','Lumbar','Muslo','Gemelo','Pie','Mano/Muñeca','Oido/Ojo/Cabeza','Respiratorio','Gastrointestinal','General','Otra'];
-        //$zonasValidas = ['Hombro','Rodilla','Espalda','Codo','Tobillo','Cervical','Lumbar','Muslo','Gemelo','Pie','Otra'];
         if (!empty($this->datos['zona_anatomica']) && !in_array($this->datos['zona_anatomica'], $zonasValidas)) {
             $this->agregarError('zona_anatomica', 'Zona anatómica no válida.');
         }
@@ -233,7 +187,6 @@ if ($tipoActual === 'Enfermedad' && !empty($this->datos['lado'])) {
         }
 
         $tiposValidos = ['Sobreuso','Aguda','Recidiva','Enfermedad'];
-        //$tiposValidos = ['Sobreuso','Aguda','Recidiva'];
         if (!empty($this->datos['tipo']) && !in_array($this->datos['tipo'], $tiposValidos)) {
             $this->agregarError('tipo', 'Tipo de lesión no válido.');
         }
@@ -245,6 +198,7 @@ if ($tipoActual === 'Enfermedad' && !empty($this->datos['lado'])) {
 
         return empty($this->obtenerErrores());
     }
+    
 
 
     public function listarLesiones(string $estadoClinico = '', int $id_atleta = 0, string $tipo = '', string $zona = '', bool $modoPapelera = false): array {

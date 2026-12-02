@@ -19,6 +19,7 @@
     },
     "require-dev": {
         "designsecurity/progpilot": "^1.2",
-        "phpunit/phpunit": "^9.6"
+        "phpunit/phpunit": "^9.6",
+        "php-webdriver/webdriver": "1.15"
     }
 }
