@@ -35,7 +35,8 @@ abstract class BaseGrupoTestCase extends BaseDatabaseTestCase
             $this->fail("Error insertando entrenador: " . $e->getMessage());
         }
 
-        try {
+/*Corregido la bd trabaja con disparadores       
+   try {
             $this->db->exec("INSERT INTO categorias_feveda (id_categoria, nombre, edad_minima, edad_maxima, activa) 
                              VALUES (1, 'Infantil', 8, 10, 1)");
         } catch (PDOException $e) {
@@ -49,6 +50,23 @@ abstract class BaseGrupoTestCase extends BaseDatabaseTestCase
             (1, 'V-11111111', 'Pedro', 'Gómez', '2015-05-05', 'pedro@test.com', '04141111111', 'Calle 1', 1, 1),
             (2, 'V-22222222', 'María', 'López', '2014-06-06', 'maria@test.com', '04142222222', 'Calle 2', 1, 1),
             (3, 'V-33333333', 'Luis', 'Martínez', '2013-07-07', 'luis@test.com', '04143333333', 'Calle 3', 1, 1)");
+        } catch (PDOException $e) {
+            $this->fail("Error insertando atletas: " . $e->getMessage());
+        } */
+       try {
+            $this->db->exec("INSERT INTO categorias_feveda (id_categoria, nombre, edad_minima, edad_maxima, activa) 
+                             VALUES (1, 'Infantil', 5, 99, 1)");
+        } catch (PDOException $e) {
+            $this->fail("Error insertando categoría: " . $e->getMessage());
+        }
+
+        try {
+            $this->db->exec("INSERT INTO atletas (
+                id_atleta, cedula, nombres, apellidos, fecha_nacimiento, sexo, correo, telefono, direccion, estado, id_categoria
+            ) VALUES 
+            (1, 'V-11111111', 'Pedro', 'Gómez', '2015-05-05', 'M', 'pedro@test.com', '04141111111', 'Calle 1', 'Activo', 1),
+            (2, 'V-22222222', 'María', 'López', '2014-06-06', 'F', 'maria@test.com', '04142222222', 'Calle 2', 'Activo', 1),
+            (3, 'V-33333333', 'Luis', 'Martínez', '2013-07-07', 'M', 'luis@test.com', '04143333333', 'Calle 3', 'Activo', 1)");
         } catch (PDOException $e) {
             $this->fail("Error insertando atletas: " . $e->getMessage());
         }

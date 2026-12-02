@@ -20,8 +20,7 @@
     "require": {
         "vlucas/phpdotenv": "^5.8",
         "dompdf/dompdf": "^3.1",
-        "phpmailer/phpmailer": "6.9",
-        "php-webdriver/webdriver": "^1.16"
+        "phpmailer/phpmailer": "6.9"
     },
     "require-dev": {
         "designsecurity/progpilot": "^1.2",

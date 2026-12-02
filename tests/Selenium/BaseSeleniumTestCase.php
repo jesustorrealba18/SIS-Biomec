@@ -141,7 +141,7 @@ abstract class BaseSeleniumTestCase extends TestCase
         }
     }
 
-    protected function login(string $role = 'admin'): RemoteWebDriver
+  /*   protected function login(string $role = 'admin'): RemoteWebDriver
     {
         $user = self::$config['admin_user'];
         $pass = self::$config['admin_pass'];
@@ -155,6 +155,42 @@ abstract class BaseSeleniumTestCase extends TestCase
         $this->wait->until(
             fn() => strpos($this->driver->getCurrentURL(), 'p=login') === false,
             'Login falló'
+        );
+        return $this->driver;
+    } */
+
+        protected function login(string $role = 'admin'): RemoteWebDriver
+    {
+        $user = self::$config['admin_user'];
+        $pass = self::$config['admin_pass'];
+        $base = rtrim(self::$config['base_url'], '/');
+        $urlLogin = "{$base}/index.php?p=login";
+
+        $this->driver->get($urlLogin);
+
+        try {
+            $inputUser = $this->wait->until(
+                \Facebook\WebDriver\WebDriverExpectedCondition::visibilityOfElementLocated(
+                    WebDriverBy::name('usuario')
+                )
+            );
+        } catch (\Throwable $e) {
+            $urlActual = $this->driver->getCurrentURL();
+            $titulo = $this->driver->getTitle();
+            throw new \RuntimeException(
+                "No se encontró [name='usuario'] en '{$urlLogin}'. Chrome cargó URL='{$urlActual}' | Título='{$titulo}'.",
+                0,
+                $e
+            );
+        }
+
+        $inputUser->clear()->sendKeys($user);
+        $this->driver->findElement(WebDriverBy::name('password'))->clear()->sendKeys($pass);
+        $this->driver->findElement(WebDriverBy::cssSelector('button[type=submit]'))->click();
+
+        $this->wait->until(
+            fn() => strpos($this->driver->getCurrentURL(), 'p=login') === false,
+            'Login falló (posible credencial inválida o validación de CAPTCHA activa)'
         );
         return $this->driver;
     }

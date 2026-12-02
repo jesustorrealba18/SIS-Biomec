@@ -218,6 +218,7 @@ class MarcaUnitWithDbTest extends TestCase
         }
 
         // Auto-reparar PB por si una corrida previa dejó basura
+        self::asegurarFixturesBase();
         self::recalcularPBContexto(self::CTX_PB);
     }
 
@@ -319,6 +320,91 @@ class MarcaUnitWithDbTest extends TestCase
             ':distancia'    => $ctx['distancia_m'],
             ':piscina'      => $ctx['tipo_piscina'],
         ]);
+    }
+
+    /**
+     * Garantiza que en la BD de pruebas exista la sesión 8 y que el atleta 13
+     * figure como 'Presente' (precondición de payloadBase).
+     */
+   /*  private static function asegurarAsistenciaContexto(): void
+    {
+        $stmt = self::$pdo->query("SELECT fecha FROM sesiones WHERE id_sesion = 8");
+        $fecha = $stmt->fetchColumn();
+
+        if (!$fecha) {
+            throw new \RuntimeException(
+                'Falta el fixture base: no existe id_sesion = 8 en la tabla sesiones de la BD *_test.'
+            );
+        }
+
+        self::$pdo->exec("DELETE FROM asistencia WHERE id_sesion = 8 AND id_atleta = 13");
+
+        $ins = self::$pdo->prepare("
+            INSERT INTO asistencia (id_atleta, id_sesion, fecha, tipo, estado, justificacion)
+            VALUES (13, 8, :fecha, 'Manual', 'Presente', 'Fixture PHPUnit')
+        ");
+        $ins->execute([':fecha' => $fecha]);
+    } */
+
+        /**
+     * Garantiza de forma idempotente que existan todos los registros padre
+     * necesarios en *_test (incluso si otras suites hicieron TRUNCATE previo).
+     */
+    private static function asegurarFixturesBase(): void
+    {
+        // 1. Catálogo y personal base (edad 9 en 2026 cumple el trigger trg_asignar_categoria_insert)
+        self::$pdo->exec("
+            INSERT IGNORE INTO categorias_feveda (id_categoria, nombre, edad_minima, edad_maxima, activa)
+            VALUES (1, 'Infantil', 8, 10, 1)
+        ");
+
+        self::$pdo->exec("
+            INSERT IGNORE INTO entrenador (id_entrenador, cedula, nombres, apellidos, fecha_nacimiento, genero, correo, telefono, direccion, estado)
+            VALUES (1, 'V-12345678', 'Ana', 'Pérez', '1990-01-01', 'F', 'ana@test.com', '04141234567', 'Calle Falsa 123', 'Activo')
+        ");
+
+        self::$pdo->exec("
+            INSERT IGNORE INTO grupos_entrenamiento (id_grupo, nombre, descripcion, id_entrenador, activo)
+            VALUES (1, 'Grupo Base Test', 'Grupo fixture', 1, 1)
+        ");
+
+        // 2. Atletas de prueba: 13 (Presente) y 17 (Ausente)
+        self::$pdo->exec("
+            INSERT IGNORE INTO atletas (id_atleta, cedula, nombres, apellidos, fecha_nacimiento, sexo, correo, telefono, direccion, estado, id_categoria)
+            VALUES
+              (13, 'V-13131313', 'Atleta', 'Trece', '2017-05-10', 'M', 'atleta13@test.com', '04141313131', 'Piscina Bolivariana', 'Activo', 1),
+              (17, 'V-17171717', 'Atleta', 'Diecisiete', '2017-06-15', 'M', 'atleta17@test.com', '04141717171', 'Piscina Bolivariana', 'Activo', 1)
+        ");
+
+        // 3. Sesión 8 y lista de asistencia exacta esperada por CP-INT-06.01..05
+        self::$pdo->exec("
+            INSERT IGNORE INTO sesiones (id_sesion, id_grupo, fecha, tipo_sesion, duracion_minutos, estado, id_entrenador)
+            VALUES (8, 1, '2026-11-09', 'Velocidad', 90, 'Planificada', 1)
+        ");
+
+        $fecha = self::$pdo->query("SELECT fecha FROM sesiones WHERE id_sesion = 8")->fetchColumn();
+
+        self::$pdo->exec("DELETE FROM asistencia WHERE id_sesion = 8 AND id_atleta IN (13, 17)");
+        $insAsis = self::$pdo->prepare("
+            INSERT INTO asistencia (id_atleta, id_sesion, fecha, tipo, estado, justificacion)
+            VALUES
+              (13, 8, :f1, 'Manual', 'Presente', 'Fixture PHPUnit'),
+              (17, 8, :f2, 'Manual', 'Ausente', 'Fixture PHPUnit')
+        ");
+        $insAsis->execute([':f1' => $fecha, ':f2' => $fecha]);
+
+        // 4. Evento 1 sin inscripción del atleta 13 (precondición de CP-INT-06.02)
+        self::$pdo->exec("
+            INSERT IGNORE INTO eventos (id_evento, nombre, fecha_inicio, fecha_fin, sede, tipo, nivel, organizador, estado)
+            VALUES (1, 'REGIONAL', '2026-09-09', '2026-09-30', 'COMPLEJO PISCINAS BOLIVARIANAS', 'Control', 'B', 'FEVEDA', 'En Progreso')
+        ");
+        self::$pdo->exec("DELETE FROM evento_inscripcion WHERE id_evento = 1 AND id_atleta = 13");
+
+        // 5. Marca base de referencia para cálculo relativo de PB
+        self::$pdo->exec("
+            INSERT IGNORE INTO marcas (id_marca, id_atleta, id_sesion, id_evento, estilo, distancia_m, tipo_piscina, tiempo_final_seg, nivel_evento, es_pb, fecha, estado)
+            VALUES (1, 13, 8, NULL, 'Libre', 100, '50m', 58.00, 'Control', 1, '{$fecha}', 'Activo')
+        ");
     }
 
     /**

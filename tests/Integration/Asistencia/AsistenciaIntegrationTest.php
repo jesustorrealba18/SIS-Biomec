@@ -12,13 +12,35 @@ class AsistenciaIntegrationTest extends TestCase
     private static $idSesionTest = 9; // Ajusta según tu BD
     private static $idAtletaTest = 13; // Ajusta según tu BD
 
-    public static function setUpBeforeClass(): void
+   /*  public static function setUpBeforeClass(): void
     {
         $asistenciaBase = new Asistencia();
         $ref = new \ReflectionClass(\GrupoProyecto\SisBiomec\modelo\Conexion::class);
         $prop = $ref->getProperty('pdo');
         $prop->setAccessible(true);
         self::$pdo = $prop->getValue($asistenciaBase);
+    } */
+   public static function setUpBeforeClass(): void
+    {
+        $asistenciaBase = new Asistencia();
+        $ref = new \ReflectionClass(\GrupoProyecto\SisBiomec\modelo\Conexion::class);
+        $prop = $ref->getProperty('pdo');
+        $prop->setAccessible(true);
+        self::$pdo = $prop->getValue($asistenciaBase);
+
+        $db = self::$pdo->query('SELECT DATABASE()')->fetchColumn();
+        if (strpos((string) $db, '_test') === false) {
+            throw new \RuntimeException("ALERTA: los tests apuntan a '$db'. Se esperaba una BD '*_test'.");
+        }
+
+        self::asegurarFixturesBase();
+    }
+
+    protected function tearDown(): void
+    {
+        // Limpieza post-test y restauración preventiva por si CP-INT-03.02 falla a mitad
+        self::$pdo->exec("DELETE FROM asistencia WHERE id_sesion = " . self::$idSesionTest . " AND id_atleta = " . self::$idAtletaTest);
+        self::$pdo->exec("UPDATE atletas SET estado = 'Activo' WHERE id_atleta = " . self::$idAtletaTest);
     }
 
     protected function setUp(): void
@@ -27,10 +49,57 @@ class AsistenciaIntegrationTest extends TestCase
         self::$pdo->exec("DELETE FROM asistencia WHERE id_sesion = " . self::$idSesionTest . " AND id_atleta = " . self::$idAtletaTest);
     }
 
-    protected function tearDown(): void
+    /* protected function tearDown(): void
     {
         // Limpieza post-test
         self::$pdo->exec("DELETE FROM asistencia WHERE id_sesion = " . self::$idSesionTest . " AND id_atleta = " . self::$idAtletaTest);
+    } */
+
+   private static function asegurarFixturesBase(): void
+    {
+        self::$pdo->exec("
+            INSERT IGNORE INTO categorias_feveda (id_categoria, nombre, edad_minima, edad_maxima, activa)
+            VALUES (1, 'Infantil', 8, 10, 1)
+        ");
+
+        // Entrenador 1 vinculado al id_usuario = 2 que envía test_CP_INT_03_04_05_inmutabilidad_qr
+        self::$pdo->exec("
+            INSERT INTO entrenador (id_entrenador, id_usuario, cedula, nombres, apellidos, fecha_nacimiento, genero, correo, telefono, direccion, estado)
+            VALUES (1, 2, 'V-12345678', 'Ana', 'Pérez', '1990-01-01', 'F', 'ana@test.com', '04141234567', 'Calle Falsa 123', 'Activo')
+            ON DUPLICATE KEY UPDATE
+                id_usuario = 2,
+                estado = 'Activo'
+        ");
+
+        self::$pdo->exec("
+            INSERT IGNORE INTO grupos_entrenamiento (id_grupo, nombre, descripcion, id_entrenador, activo)
+            VALUES (1, 'Grupo Base Test', 'Grupo fixture', 1, 1)
+        ");
+
+        // Token sin el prefijo literal "token" para que preg_replace('/^token/', '') no lo recorte
+        self::$pdo->exec("
+            INSERT INTO atletas (id_atleta, cedula, nombres, apellidos, fecha_nacimiento, sexo, correo, telefono, direccion, estado, id_categoria, token_asistencia)
+            VALUES (13, 'V-13131313', 'Atleta', 'Trece', '2017-05-10', 'M', 'atleta13@test.com', '04141313131', 'Piscina Bolivariana', 'Activo', 1, 'qr_test_atleta_13_phpunit')
+            ON DUPLICATE KEY UPDATE
+                estado = 'Activo',
+                token_asistencia = 'qr_test_atleta_13_phpunit'
+        ");
+
+        // Vincular atleta 13 al grupo 1
+        self::$pdo->exec("
+            INSERT IGNORE INTO grupo_atleta (id_grupo, id_atleta)
+            VALUES (1, 13)
+        ");
+
+        // Sesión 9 asociada al grupo 1 y al entrenador 1 (id_usuario = 2)
+        self::$pdo->exec("
+            INSERT INTO sesiones (id_sesion, id_grupo, fecha, tipo_sesion, duracion_minutos, estado, id_entrenador)
+            VALUES (9, 1, '2026-11-10', 'Velocidad', 90, 'Planificada', 1)
+            ON DUPLICATE KEY UPDATE
+                id_grupo = 1,
+                id_entrenador = 1,
+                estado = 'Planificada'
+        ");
     }
 
     // Helpers para obtener datos reales de la BD
