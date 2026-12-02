@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<pipeline nombre="SIS-Biomec-QA" fecha="2026-11-27T03:40:22+01:00" motor="Jenkins (jobs freestyle XML)" politica="reportar-todo" duracion_total_seg="110.3" resultado="INESTABLE_DEFECTOS_DOCUMENTADOS">
+<pipeline nombre="SIS-Biomec-QA" fecha="2026-11-27T12:56:00+01:00" motor="Jenkins (jobs freestyle XML)" politica="reportar-todo" duracion_total_seg="92.6" resultado="INESTABLE_DEFECTOS_DOCUMENTADOS">
   <entorno apache="http://localhost/SIS-Biomec" php="8.0.30" motor_bd="MariaDB" jenkins="local"/>
   <stages>
-    <stage id="00" nombre="Setup" estado="SUCCESS" duracion_seg="0.4" exit_code="EXITCODE=0" descripcion="garantizar-servicios + setup usuarios QA"/>
-    <stage id="01" nombre="Unitarias" estado="WITH_FINDINGS" duracion_seg="1.5" exit_code="EXITCODE=1" descripcion="4 suites PHPUnit adversariales"/>
-    <stage id="02" nombre="Humo" estado="SUCCESS" duracion_seg="1.5" exit_code="EXITCODE=0" descripcion="SmokeModulosQATest (HTTP real)"/>
-    <stage id="03" nombre="Integracion" estado="WITH_FINDINGS" duracion_seg="20.4" exit_code="EXITCODE=1" descripcion="Newman x2 (modulos + backend estricto)"/>
-    <stage id="04" nombre="UI" estado="SUCCESS" duracion_seg="31" exit_code="EXITCODE=0" descripcion="Selenium Chrome headless + capturas"/>
-    <stage id="05" nombre="Limpieza" estado="SUCCESS" duracion_seg="0.3" exit_code="EXITCODE=0" descripcion="limpieza de datos + gate 0 residuos"/>
+    <stage id="00" nombre="Setup" estado="SUCCESS" duracion_seg="0.3" exit_code="EXITCODE=0" descripcion="garantizar-servicios + setup usuarios QA"/>
+    <stage id="01" nombre="Unitarias" estado="WITH_FINDINGS" duracion_seg="4.1" exit_code="EXITCODE=1" descripcion="4 suites PHPUnit adversariales"/>
+    <stage id="02" nombre="Humo" estado="SUCCESS" duracion_seg="2" exit_code="EXITCODE=0" descripcion="SmokeModulosQATest (HTTP real)"/>
+    <stage id="03" nombre="Integracion" estado="WITH_FINDINGS" duracion_seg="24.8" exit_code="EXITCODE=1" descripcion="Newman x2 (modulos + backend estricto)"/>
+    <stage id="04" nombre="UI" estado="SUCCESS" duracion_seg="29.1" exit_code="EXITCODE=0" descripcion="Selenium Chrome headless + capturas"/>
+    <stage id="05" nombre="Limpieza" estado="SUCCESS" duracion_seg="0.4" exit_code="EXITCODE=0" descripcion="limpieza de datos + gate 0 residuos"/>
     <stage id="06" nombre="Reporte" estado="SUCCESS" duracion_seg="0.5" exit_code="EXITCODE=0" descripcion="consolidacion XML"/>
   </stages>
   <suites>

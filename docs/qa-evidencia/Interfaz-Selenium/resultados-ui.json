@@ -1,7 +1,7 @@
 {
-  "ts": "1795746942550",
-  "cedula": "V-76962502",
-  "correo": "qase1795746942550@qa.test",
+  "ts": "1796156050059",
+  "cedula": "V-36070016",
+  "correo": "qase1796156050059@qa.test",
   "resultados": [
     {
       "id": "UI-01",
@@ -28,7 +28,7 @@
       "id": "UI-04",
       "prueba": "Atleta: listado carga con datos",
       "resultado": "APROBADO",
-      "detalle": "Filas en tabla: 10 | 39 Registrados",
+      "detalle": "Filas en tabla: 10 | 0 Registrados",
       "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/04-atleta-listado.png"
     },
     {
@@ -49,7 +49,7 @@
       "id": "UI-07",
       "prueba": "Atleta: el nuevo atleta aparece en el listado",
       "resultado": "APROBADO",
-      "detalle": "Cedula V-76962502 visible en tabla",
+      "detalle": "Cedula V-36070016 visible en tabla",
       "evidencia": "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Interfaz-Selenium/09-atleta-fila-en-tabla.png"
     },
     {

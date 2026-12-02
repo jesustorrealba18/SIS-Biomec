@@ -5,8 +5,6 @@ namespace Tests\Selenium\Marcas;
 use Facebook\WebDriver\WebDriverBy;
 use Facebook\WebDriver\WebDriverExpectedCondition;
 use PDO;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\Attributes\TestDox;
 use Tests\Selenium\BaseSeleniumTestCase;
 use Tests\Selenium\Pages\MarcasPage;
 
@@ -81,9 +79,9 @@ $this->page->establecerModoCronometro('manual');
         parent::tearDown();
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-06.01: Seleccionar 100m genera dinámicamente 4 cajas de parciales cada 25m')]
-    public function cp_cn_06_01_seleccionar_100m_genera_4_cajas_splits(): void
+    public function test_cp_cn_06_01_seleccionar_100m_genera_4_cajas_splits(): void
     {
         $this->page->abrirModalRegistro();
         $this->page->seleccionarDistancia('100');
@@ -98,9 +96,9 @@ $this->page->establecerModoCronometro('manual');
         $this->assertStringContainsString('4 Tramos', $this->page->textoContadorSplits());
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-06.02: Piscina 50m y distancia 200m genera 8 splits y 3 virajes en paredes reales')]
-    public function cp_cn_06_02_piscina_50m_y_200m_genera_8_splits_y_3_virajes(): void
+    public function test_cp_cn_06_02_piscina_50m_y_200m_genera_8_splits_y_3_virajes(): void
     {
         $this->page->abrirModalRegistro();
         $this->page->seleccionarTipoPiscina('50m');
@@ -116,9 +114,9 @@ $this->page->establecerModoCronometro('manual');
         $this->assertSame(['virajes[50]', 'virajes[100]', 'virajes[150]'], $nombresVirajes);
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-06.03: Incoherencia matemática (01:00.00 vs splits 59.50) pinta rojo y bloquea envío')]
-    public function cp_cn_06_03_incoherencia_matematica_pinta_rojo_y_bloquea_guardado(): void
+    public function test_cp_cn_06_03_incoherencia_matematica_pinta_rojo_y_bloquea_guardado(): void
     {
         $this->page->abrirModalRegistro();
         $this->page->seleccionarPrimeraSesionYAtleta();
@@ -147,9 +145,9 @@ $this->page->establecerModoCronometro('manual');
         $this->assertTrue($this->page->modalRegistroVisible(), 'El modal debe seguir abierto tras bloquear el guardado');
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-06.04: Modal Ver Detalle renderiza las 2 gráficas de Chart.js (evolución y caída de ritmo)')]
-    public function cp_cn_06_04_modal_ver_detalle_renderiza_dos_graficas_chartjs(): void
+    public function test_cp_cn_06_04_modal_ver_detalle_renderiza_dos_graficas_chartjs(): void
     {
         // Registrar una marca con splits para garantizar que ambas gráficas se rendericen
         $this->page->abrirModalRegistro();
@@ -208,9 +206,9 @@ $this->page->abrirDetallePrimeraMarca();
         $this->assertSame(['25m', '50m', '75m', '100m'], $infoGraficas['g2Labels']);
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-06.05: Normalización FINA convierte tiempos de 25m a 50m y muestra badge visual')]
-    public function cp_cn_06_05_normalizacion_fina_convierte_tiempos_25m_a_50m_con_badge(): void
+    public function test_cp_cn_06_05_normalizacion_fina_convierte_tiempos_25m_a_50m_con_badge(): void
     {
         // Registrar marca en piscina corta (25m) para probar la conversión FINA
         $this->page->abrirModalRegistro();
@@ -247,9 +245,9 @@ $this->page->abrirDetallePrimeraMarca();
         $this->assertStringContainsString('Normalizado a 50m', $badge->getAttribute('title') ?? '');
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-06.06: CronometroSeguro bloquea envío forzado si no se pulsó Confirmar y Volver')]
-    public function cp_cn_06_06_cronometro_live_bloquea_envio_sin_confirmar_y_volver(): void
+    public function test_cp_cn_06_06_cronometro_live_bloquea_envio_sin_confirmar_y_volver(): void
     {
         $this->page->establecerModoCronometro('live');
         // 1. Cambiamos la configuración del usuario a modo LIVE
@@ -297,9 +295,9 @@ $this->page->abrirDetallePrimeraMarca();
     
    
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-06.07: FormData elimina claves splits[] y virajes[] vacías antes de enviar el AJAX')]
-    public function cp_cn_06_07_filtrado_de_inputs_splits_vacios_en_formdata(): void
+    public function test_cp_cn_06_07_filtrado_de_inputs_splits_vacios_en_formdata(): void
     {
         $this->page->abrirModalRegistro();
         $this->page->seleccionarPrimeraSesionYAtleta();

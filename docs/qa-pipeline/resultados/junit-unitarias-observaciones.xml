@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" tests="7" assertions="9" errors="0" warnings="0" failures="6" skipped="0" time="0.130723">
-    <testcase name="testTextoComoArrayDebeRegistrarErrorNoLanzarTypeError" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="63" assertions="1" time="0.029819">
+  <testsuite name="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" tests="7" assertions="9" errors="0" warnings="0" failures="6" skipped="0" time="0.221161">
+    <testcase name="testTextoComoArrayDebeRegistrarErrorNoLanzarTypeError" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="63" assertions="1" time="0.025811">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testTextoComoArrayDebeRegistrarErrorNoLanzarTypeError
 BUG-OT-01: getRegistrarObservacion() con observacion_texto tipo array crashea: [TypeError] GrupoProyecto\SisBiomec\modelo\ObservacionTecnica::longitud(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\ObservacionTecnica.php on line 61
-Failed asserting that TypeError Object &amp;000000006886146200000000570c6020 (
+Failed asserting that TypeError Object &amp;00000000582dc1a900000000783ef428 (
     'message' =&gt; 'GrupoProyecto\SisBiomec\modelo\ObservacionTecnica::longitud(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\ObservacionTecnica.php on line 61'
     'string' =&gt; ''
     'code' =&gt; 0
@@ -15,41 +15,41 @@ Failed asserting that TypeError Object &amp;000000006886146200000000570c6020 (
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:74</failure>
     </testcase>
-    <testcase name="testTextoConHtmlNoDebeAlmacenarseCrudo" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="85" assertions="1" time="0.026359">
+    <testcase name="testTextoConHtmlNoDebeAlmacenarseCrudo" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="85" assertions="1" time="0.035063">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testTextoConHtmlNoDebeAlmacenarseCrudo
-BUG-OT-02: XSS ALMACENADO — la BD guarda "&lt;b&gt;HACK&lt;/b&gt; QAOT-XSS-bf1c8414" (HTML crudo sin saneamiento).
-Failed asserting that '&lt;b&gt;HACK&lt;/b&gt; QAOT-XSS-bf1c8414' does not contain "&lt;b&gt;".
+BUG-OT-02: XSS ALMACENADO — la BD guarda "&lt;b&gt;HACK&lt;/b&gt; QAOT-XSS-83bcbf53" (HTML crudo sin saneamiento).
+Failed asserting that '&lt;b&gt;HACK&lt;/b&gt; QAOT-XSS-83bcbf53' does not contain "&lt;b&gt;".
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:103</failure>
     </testcase>
-    <testcase name="testRegistroSinIdUsuarioDebeGenerarErrorDeValidacionExplicito" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="113" assertions="2" time="0.004023">
+    <testcase name="testRegistroSinIdUsuarioDebeGenerarErrorDeValidacionExplicito" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="113" assertions="2" time="0.040357">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testRegistroSinIdUsuarioDebeGenerarErrorDeValidacionExplicito
 BUG-OT-03: el fallo se reporta solo como error generico de BD: {"bd":"Error interno al registrar la observacion."}
 Failed asserting that an array has the key 'id_usuario'.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:122</failure>
     </testcase>
-    <testcase name="testActualizacionSinCambiosNoDebeReportarObservacionInexistente" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="132" assertions="2" time="0.006017">
+    <testcase name="testActualizacionSinCambiosNoDebeReportarObservacionInexistente" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="132" assertions="2" time="0.032312">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testActualizacionSinCambiosNoDebeReportarObservacionInexistente
-BUG-OT-04: actualizar la observacion existente #217 con los mismos valores retorno false con error "No se encontro la observacion a actualizar." — rowCount()=0 se confunde con inexistencia.
+BUG-OT-04: actualizar la observacion existente #229 con los mismos valores retorno false con error "No se encontro la observacion a actualizar." — rowCount()=0 se confunde con inexistencia.
 Failed asserting that false is true.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:148</failure>
     </testcase>
-    <testcase name="testIdAtletaInexistenteNoDebePermitirObservacionHuerfana" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="159" assertions="1" time="0.031138">
+    <testcase name="testIdAtletaInexistenteNoDebePermitirObservacionHuerfana" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="159" assertions="1" time="0.004147">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testIdAtletaInexistenteNoDebePermitirObservacionHuerfana
 BUG-OT-05: getRegistrarObservacion() retorno true para id_atleta=99999999 (inexistente): observacion huerfana persistida.
 Failed asserting that true is false.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:166</failure>
     </testcase>
-    <testcase name="testCalificacionCeroDebeSerRechazada" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="177" assertions="1" time="0.028400">
+    <testcase name="testCalificacionCeroDebeSerRechazada" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="177" assertions="1" time="0.039707">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testCalificacionCeroDebeSerRechazada
 BUG-OT-06: getRegistrarObservacion() retorno true con calificacion=0 y la BD guarda calificacion='0' (fuera de la escala 1-5).
 Failed asserting that true is false.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:192</failure>
     </testcase>
-    <testcase name="testControlRegistroValidoRetornaTrue" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="199" assertions="1" time="0.004967"/>
+    <testcase name="testControlRegistroValidoRetornaTrue" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php" line="199" assertions="1" time="0.043764"/>
   </testsuite>
 </testsuites>

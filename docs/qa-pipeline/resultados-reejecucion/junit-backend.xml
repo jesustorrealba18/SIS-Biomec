@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="SIS-Biomec QA - BACKEND ESTRICTO (Atleta, TestFisico, ObservacionTecnica, Periodizacion)" tests="36" time="2.592">
+  <testsuite name="00 RBAC granular (usuario solo lectura) / RBL1 Login usuario solo lectura (atletas.ver)" id="2176f692-0d4d-4890-9368-1cf2bae7d0e4" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.616">
+    <testcase name="RBL1: login solo-lectura autentica" time="0.616" classname="00RbacGranularUsuarioSoloLecturaRbl1LoginUsuarioSoloLecturaAtletasVer"/>
+  </testsuite>
+  <testsuite name="00 RBAC granular (usuario solo lectura) / RB1 GET listar CON permiso ver (200)" id="cfa1d08a-8872-47be-a27b-556db4e8667a" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.066">
+    <testcase name="RB1: atletas.ver permite listar" time="0.066" classname="00RbacGranularUsuarioSoloLecturaRb1GetListarConPermisoVer200"/>
+  </testsuite>
+  <testsuite name="00 RBAC granular (usuario solo lectura) / RB2 GET obtener — no debe exponer token ni datos medicos (BCK-02)" id="991162b7-3daa-44c5-b214-b0b5ac866874" timestamp="2026-12-01T20:12:59.237Z" tests="2" failures="0" errors="0" time="0.037">
+    <testcase name="RB2 (BCK-02): el detalle NO debe exponer token_asistencia" time="0.037" classname="00RbacGranularUsuarioSoloLecturaRb2GetObtenerNoDebeExponerTokenNiDatosMedicosBck02"/>
+    <testcase name="RB2 (BCK-02): el detalle NO debe exponer datos medicos a solo lectura" time="0.037" classname="00RbacGranularUsuarioSoloLecturaRb2GetObtenerNoDebeExponerTokenNiDatosMedicosBck02"/>
+  </testsuite>
+  <testsuite name="00 RBAC granular (usuario solo lectura) / RB3 POST guardar SIN permiso crear (403)" id="412980c3-b1c4-4ee2-b8a4-40cac6b0cad3" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="RB3: escritura bloqueada con 403 y sin success" time="0.032" classname="00RbacGranularUsuarioSoloLecturaRb3PostGuardarSinPermisoCrear403"/>
+  </testsuite>
+  <testsuite name="00 RBAC granular (usuario solo lectura) / RB4 POST eliminar SIN permiso eliminar (403)" id="6c65f429-ba04-4ada-bb39-713d5ebfb2d3" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="RB4: eliminacion bloqueada con 403" time="0.032" classname="00RbacGranularUsuarioSoloLecturaRb4PostEliminarSinPermisoEliminar403"/>
+  </testsuite>
+  <testsuite name="00 RBAC granular (usuario solo lectura) / RB5 GET pagina testFisico SIN permiso (403)" id="f08531de-ace7-4411-9bd8-841c62262a72" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="RB5: modulo sin permiso bloqueado 403" time="0.032" classname="00RbacGranularUsuarioSoloLecturaRb5GetPaginaTestFisicoSinPermiso403"/>
+  </testsuite>
+  <testsuite name="00 RBAC granular (usuario solo lectura) / RB6 Logout lectura" id="083db97a-18ff-45cb-b331-cea12004aa3d" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.080">
+    <testcase name="RB6: logout ok" time="0.080" classname="00RbacGranularUsuarioSoloLecturaRb6LogoutLectura"/>
+  </testsuite>
+  <testsuite name="01 Atleta backend estricto / BA0 Login admin" id="e3627f09-fbb4-4340-a616-95226ff99369" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.126">
+    <testcase name="BA0: login admin ok" time="0.126" classname="01AtletaBackendEstrictoBa0LoginAdmin"/>
+  </testsuite>
+  <testsuite name="01 Atleta backend estricto / BA0b GET categorias (setup id_categoria)" id="c9484ca1-2fae-4d66-81ff-57e46dbb117a" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.034">
+    <testcase name="BA0b: categorias ok" time="0.034" classname="01AtletaBackendEstrictoBa0BGetCategoriasSetupIdCategoria"/>
+  </testsuite>
+  <testsuite name="01 Atleta backend estricto / BA1 Boundaries cedula: 6 y 9 digitos (warning)" id="8fa36229-7a41-4d90-a096-6a1189c3ab57" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="BA1a: cedula de 6 digitos rechazada" time="0.032" classname="01AtletaBackendEstrictoBa1BoundariesCedula6Y9DigitosWarning"/>
+  </testsuite>
+  <testsuite name="01 Atleta backend estricto / BA2 Boundaries: nombres 101, telefono 12, direccion 201 (warning)" id="87f51c0b-c7a8-4c60-88d4-0658add5d89f" timestamp="2026-12-01T20:12:59.237Z" tests="3" failures="0" errors="0" time="0.034">
+    <testcase name="BA2a: nombres de 101 chars rechazado" time="0.034" classname="01AtletaBackendEstrictoBa2BoundariesNombres101Telefono12Direccion201Warning"/>
+    <testcase name="BA2b: telefono de 12 digitos rechazado" time="0.034" classname="01AtletaBackendEstrictoBa2BoundariesNombres101Telefono12Direccion201Warning"/>
+    <testcase name="BA2c: direccion de 201 chars rechazada" time="0.034" classname="01AtletaBackendEstrictoBa2BoundariesNombres101Telefono12Direccion201Warning"/>
+  </testsuite>
+  <testsuite name="01 Atleta backend estricto / BA3a CADENA Critica paso 1: guardar con foto=ruta inyectada (BCK-01a)" id="f9d02e04-45a2-41d1-a64a-d1e2824c5b97" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.050">
+    <testcase name="BA3a (BCK-01a): una foto como TEXTO con ../ no debe aceptarse ni almacenarse" time="0.050" classname="01AtletaBackendEstrictoBa3ACadenaCriticaPaso1GuardarConFotoRutaInyectadaBck01A"/>
+  </testsuite>
+  <testsuite name="01 Atleta backend estricto / BA3b CADENA paso 2: localizar id del atleta creado" id="d4d97bde-707d-4219-b04c-1980846e0753" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.036">
+    <testcase name="BA3b: el atleta de la cadena existe (creado en BA3a)" time="0.036" classname="01AtletaBackendEstrictoBa3BCadenaPaso2LocalizarIdDelAtletaCreado"/>
+  </testsuite>
+  <testsuite name="01 Atleta backend estricto / BA3c CADENA Critica paso 3: editar subiendo PNG (dispara unlink de la ruta inyectada)" id="ac34dbf2-d41c-40ed-ba09-6ab3bea9c78e" timestamp="2026-12-01T20:12:59.237Z" tests="2" failures="0" errors="0" time="0.142">
+    <testcase name="BA3c: la edicion con foto real completa" time="0.142" classname="01AtletaBackendEstrictoBa3CCadenaCriticaPaso3EditarSubiendoPngDisparaUnlinkDeLaRutaInyectada"/>
+    <testcase name="BA3c (BCK-01b): verificacion del borrado de la victima se hace post-ejecucion (script PHP; el sandbox no permite fs)" time="0.142" classname="01AtletaBackendEstrictoBa3CCadenaCriticaPaso3EditarSubiendoPngDisparaUnlinkDeLaRutaInyectada"/>
+  </testsuite>
+  <testsuite name="01 Atleta backend estricto / BA4 POST con body JSON (sin form) — contrato 400/415 (BCK-07)" id="d47c9c64-2d32-4282-8542-d80c28725979" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.019">
+    <testcase name="BA4 (BCK-07): body JSON a endpoint form debe responder 4xx, no 200" time="0.019" classname="01AtletaBackendEstrictoBa4PostConBodyJsonSinFormContrato400415Bck07"/>
+  </testsuite>
+  <testsuite name="01 Atleta backend estricto / BA5 PUT sobre endpoint GET/POST — contrato 405 (BCK-08)" id="0073a3b2-1793-487d-8348-654cac37c18d" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.048">
+    <testcase name="BA5 (BCK-08): metodo no soportado debe responder 405" time="0.048" classname="01AtletaBackendEstrictoBa5PutSobreEndpointGetPostContrato405Bck08"/>
+  </testsuite>
+  <testsuite name="01 Atleta backend estricto / BA6 HEAD sobre endpoint JSON (sin cuerpo) + cabeceras de seguridad" id="5d83f3f7-38a9-4d6d-8a36-5fbf82b85f18" timestamp="2026-12-01T20:12:59.237Z" tests="2" failures="0" errors="0" time="0.018">
+    <testcase name="BA6: HEAD responde sin cuerpo" time="0.018" classname="01AtletaBackendEstrictoBa6HeadSobreEndpointJsonSinCuerpoCabecerasDeSeguridad"/>
+    <testcase name="BA6: cabeceras de seguridad presentes en endpoints API" time="0.018" classname="01AtletaBackendEstrictoBa6HeadSobreEndpointJsonSinCuerpoCabecerasDeSeguridad"/>
+  </testsuite>
+  <testsuite name="02 TestFisico backend estricto / BT1 valores con clave NO numerica 'abc' (BCK-03)" id="e2c61dc4-8ca2-4758-bbc6-ff1fae5abe6e" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.057">
+    <testcase name="BT1 (BCK-03): clave de variable no numerica debe rechazarse (evita id_variable=0)" time="0.057" classname="02TestFisicoBackendEstrictoBt1ValoresConClaveNoNumericaAbcBck03"/>
+  </testsuite>
+  <testsuite name="02 TestFisico backend estricto / BT2 valores con overflow decimal 99999999999 (BCK-04)" id="b730d9b4-07ea-406f-b0c5-08fe533bce94" timestamp="2026-12-01T20:12:59.237Z" tests="2" failures="0" errors="0" time="0.032">
+    <testcase name="BT2 (BCK-04): valor fuera de rango debe rechazarse con error del campo valores" time="0.032" classname="02TestFisicoBackendEstrictoBt2ValoresConOverflowDecimal99999999999Bck04"/>
+    <testcase name="BT2 (BCK-04): el rechazo debe identificar el campo valores (no error generico de bd)" time="0.032" classname="02TestFisicoBackendEstrictoBt2ValoresConOverflowDecimal99999999999Bck04"/>
+  </testsuite>
+  <testsuite name="02 TestFisico backend estricto / BT3 observaciones de 501 chars (boundary rechazado)" id="e1365620-8fef-4902-abe6-fa5b2f9fc2d8" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="BT3: observaciones de 501 chars rechazada" time="0.032" classname="02TestFisicoBackendEstrictoBt3ObservacionesDe501CharsBoundaryRechazado"/>
+  </testsuite>
+  <testsuite name="02 TestFisico backend estricto / BT4 POST con body JSON (BCK-07)" id="85abde48-d1f3-4cd5-94ac-213d2cbfae9c" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.037">
+    <testcase name="BT4 (BCK-07): body JSON debe responder 4xx" time="0.037" classname="02TestFisicoBackendEstrictoBt4PostConBodyJsonBck07"/>
+  </testsuite>
+  <testsuite name="03 ObservacionTecnica backend estricta / BO1 texto de 501 chars (boundary rechazado)" id="1617935a-0f7c-4c73-8fd7-5a589dacd5c8" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.078">
+    <testcase name="BO1: texto de 501 chars rechazado" time="0.078" classname="03ObservacionTecnicaBackendEstrictaBo1TextoDe501CharsBoundaryRechazado"/>
+  </testsuite>
+  <testsuite name="03 ObservacionTecnica backend estricta / BO2 texto de exactamente 500 chars (boundary aceptado)" id="9d186578-e7ed-4dfe-b7ff-e60afa60898f" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.188">
+    <testcase name="BO2: texto de 500 chars exactos se acepta" time="0.188" classname="03ObservacionTecnicaBackendEstrictaBo2TextoDeExactamente500CharsBoundaryAceptado"/>
+  </testsuite>
+  <testsuite name="03 ObservacionTecnica backend estricta / BO3 calificaciones fuera de dominio: '3.7' y '03' (warning)" id="ec36d1b1-3dd1-402b-ad41-12523823ef75" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.016">
+    <testcase name="BO3: calificacion 3.7 rechazada (no truncar a 3)" time="0.016" classname="03ObservacionTecnicaBackendEstrictaBo3CalificacionesFueraDeDominio37Y03Warning"/>
+  </testsuite>
+  <testsuite name="03 ObservacionTecnica backend estricta / BO4 id_sesion inexistente 999999 (BCK-11)" id="1d236cf9-07c2-4065-8160-9406d8d5d72e" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.017">
+    <testcase name="BO4 (BCK-11): sesion inexistente debe rechazarse (sin FK que lo garantice)" time="0.017" classname="03ObservacionTecnicaBackendEstrictaBo4IdSesionInexistente999999Bck11"/>
+  </testsuite>
+  <testsuite name="03 ObservacionTecnica backend estricta / BO5 texto con byte nulo %00 (BCK-12)" id="93cee98c-fe49-4710-8a1f-ca76569f7918" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.035">
+    <testcase name="BO5 (BCK-12): el byte nulo debe sanearese/rechazarse, no almacenarse" time="0.035" classname="03ObservacionTecnicaBackendEstrictaBo5TextoConByteNulo00Bck12"/>
+  </testsuite>
+  <testsuite name="04 Periodizacion backend estricta / BP1 editar macrociclo INEXISTENTE (BCK-05)" id="a3c930c3-5abe-4de4-8300-0cfaabded571" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.064">
+    <testcase name="BP1 (BCK-05): editar id inexistente debe responder error, no success" time="0.064" classname="04PeriodizacionBackendEstrictaBp1EditarMacrocicloInexistenteBck05"/>
+  </testsuite>
+  <testsuite name="04 Periodizacion backend estricta / BP2a setup: macrociclo + plan ATR propio" id="22d644ee-76c3-4d4a-9685-3d288247bc6f" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.065">
+    <testcase name="BP2a: macrociclo de setup creado" time="0.065" classname="04PeriodizacionBackendEstrictaBp2ASetupMacrocicloPlanAtrPropio"/>
+  </testsuite>
+  <testsuite name="04 Periodizacion backend estricta / BP2b generar plan + capturar id_fase" id="b5188aa4-fc73-44e7-9544-2fdbb57fc969" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.036">
+    <testcase name="BP2b: plan generado y id_fase capturado" time="0.036" classname="04PeriodizacionBackendEstrictaBp2BGenerarPlanCapturarIdFase"/>
+  </testsuite>
+  <testsuite name="04 Periodizacion backend estricta / BP2c guardarMesociclo con semanas 'abc' (BCK-06)" id="b1d7ad10-212e-4971-ae75-80ff4e645fb4" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.047">
+    <testcase name="BP2c (BCK-06): semanas no numericas deben rechazarse (hoy se castea a 0)" time="0.047" classname="04PeriodizacionBackendEstrictaBp2CGuardarMesocicloConSemanasAbcBck06"/>
+  </testsuite>
+  <testsuite name="04 Periodizacion backend estricta / BP3 boundary duracion: exactamente 20 dias (warning)" id="14e96601-2757-415c-a05f-ce5e9e62a802" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.048">
+    <testcase name="BP3: macrociclo de 20 dias rechazado (minimo 21)" time="0.048" classname="04PeriodizacionBackendEstrictaBp3BoundaryDuracionExactamente20DiasWarning"/>
+  </testsuite>
+  <testsuite name="04 Periodizacion backend estricta / BP4 estado invalido 'X' en actualizarEstado (rechazo)" id="203996cd-cf27-4ce2-aec3-e2a8c7ae64be" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="BP4: estado fuera de enum rechazado" time="0.032" classname="04PeriodizacionBackendEstrictaBp4EstadoInvalidoXEnActualizarEstadoRechazo"/>
+  </testsuite>
+  <testsuite name="05 Sesion concurrente y cabeceras / BS1 dos requests PARALELOS con la MISMA cookie de sesion" id="9141f148-9075-44a1-a864-05abac2d0d1f" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.111">
+    <testcase name="BS1: ambas peticiones concurrentes completan &lt; 5s (lock de sesion sin bloquear)" time="0.111" classname="05SesionConcurrenteYCabecerasBs1DosRequestsParalelosConLaMismaCookieDeSesion"/>
+  </testsuite>
+  <testsuite name="05 Sesion concurrente y cabeceras / BS1b Logout admin (para re-login limpio)" id="31b8c26f-b6f0-4ea9-9245-7156d87bc3f9" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.046">
+    <testcase name="BS1b: logout ok" time="0.046" classname="05SesionConcurrenteYCabecerasBs1BLogoutAdminParaReLoginLimpio"/>
+  </testsuite>
+  <testsuite name="05 Sesion concurrente y cabeceras / BS2 logout admin + cookie HttpOnly al re-login" id="6706b6bb-cee3-4048-afd5-5db52be007ea" timestamp="2026-12-01T20:12:59.237Z" tests="2" failures="0" errors="0" time="0.158">
+    <testcase name="BS2: tras logout el re-login emite nueva cookie de sesion en el jar" time="0.158" classname="05SesionConcurrenteYCabecerasBs2LogoutAdminCookieHttpOnlyAlReLogin"/>
+    <testcase name="BS2 (nota): HttpOnly verificado en SmokeModulosQATest via cabeceras crudas (documentado en informe)" time="0.158" classname="05SesionConcurrenteYCabecerasBs2LogoutAdminCookieHttpOnlyAlReLogin"/>
+  </testsuite>
+  <testsuite name="06 Fuerza bruta login / BF1-6 seis intentos fallidos + BF7 login correcto (BCK-09)" id="abab294f-2f9f-4163-a3eb-53eca15a2e68" timestamp="2026-12-01T20:12:59.237Z" tests="1" failures="0" errors="0" time="0.059">
+    <testcase name="BF (BCK-09): tras 6 fallos el login correcto debe quedar BLOQUEADO 15 min (Plan Maestro, Modulo 1)" time="0.059" classname="06FuerzaBrutaLoginBf16SeisIntentosFallidosBf7LoginCorrectoBck09"/>
+  </testsuite>
+</testsuites>

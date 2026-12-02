@@ -1,0 +1,5 @@
+admin id=478 (rol 1), noperm id=479 (sin roles)
+rol 1 posee todos los permisos requeridos
+fixture shell.png creado
+usuario lectura id=480 con rol 15 (atletas.ver=1 unicamente)
+fixtures valid.png y victima-borrar.txt listos

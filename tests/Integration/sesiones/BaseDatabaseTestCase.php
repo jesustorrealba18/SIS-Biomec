@@ -4,16 +4,11 @@ namespace Tests\Integration\sesiones;
 use PHPUnit\Framework\TestCase;
 use PDO;
 
-if (!class_exists('GrupoProyecto\SisBiomec\modelo\Notificacion', false)) {
-    eval('
-        namespace GrupoProyecto\SisBiomec\modelo; 
-        class Notificacion {
-            public static function __callStatic($name, $args) { return true; }
-            public static function enviar($id, $titulo, $msg, $icono, $color, $url) { return true; }
-            public static function obtenerIdUsuarioPorCorreo($correo) { return 1; }
-        }
-    ');
-}
+// NOTA: el stub de Notificacion que vivia aqui fue retirado: se declaraba
+// antes que el modelo real (cargado por autoload) y lo secuestraba con una
+// firma incompatible (enviar() exigia 6 argumentos sin defaults), rompiendo
+// las pruebas del modulo de notificaciones en las corridas completas.
+// Con las bases sis_*_test presentes, el modelo real funciona sin stubs.
 
 abstract class BaseDatabaseTestCase extends TestCase
 {

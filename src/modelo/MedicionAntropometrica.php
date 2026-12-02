@@ -343,11 +343,38 @@ public function setDatos(array $datosExternos): void {
             $this->gestionarAlertasPeso((int)$id_medicion, false);
 
             $this->pdo->commit();
+
+            // Auditoría (CP-INT-05.16): fila CREATE en bitacora, fuera de la
+            // transacción para no ensuciar el rollback de la operación
+            $this->registrarAuditoria('CREATE', (int)$id_medicion, null);
+
             return true;
         } catch (PDOException $e) {
             $this->pdo->rollBack();
             error_log("Error transaccional en insertarMedicionBD: " . $e->getMessage());
             return false;
+        }
+    }
+
+    /**
+     * Auditoría de la medición en bitacora (misma BD que la medición).
+     * Best-effort: un fallo de auditoría nunca invalida la operación.
+     */
+    private function registrarAuditoria(string $operacion, int $id_medicion, ?string $valorNuevo): void {
+        try {
+            $sql = "INSERT INTO bitacora
+                        (id_usuario, modulo_afectado, tipo_operacion, id_registro_afectado, campo_modificado, valor_nuevo)
+                    VALUES
+                        (:id_usuario, 'Módulo Antropometría', :operacion, :id_registro, 'medicion', :valor_nuevo)";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([
+                ':id_usuario'   => (int)($this->datos['id_usuario'] ?? 0),
+                ':operacion'    => $operacion,
+                ':id_registro'  => $id_medicion,
+                ':valor_nuevo'  => $valorNuevo,
+            ]);
+        } catch (PDOException $e) {
+            error_log("Auditoría Antropometría: " . $e->getMessage());
         }
     }
 
@@ -369,6 +396,11 @@ public function setDatos(array $datosExternos): void {
             $this->gestionarAlertasPeso((int)$this->datos['id_medicion'], true);
 
             $this->pdo->commit();
+
+            // Auditoría (CP-INT-05.17): fila UPDATE con el motivo de edición
+            $this->registrarAuditoria('UPDATE', (int)$this->datos['id_medicion'],
+                (string)($this->datos['motivo_edicion'] ?? ''));
+
             return true;
         } catch (PDOException $e) {
             $this->pdo->rollBack();

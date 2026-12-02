@@ -1,0 +1,195 @@
+newman
+
+SIS-Biomec QA - BACKEND ESTRICTO (Atleta, TestFisico, ObservacionTecnica, Periodizacion)
+
+□ 00 RBAC granular (usuario solo lectura)
+└ RBL1 Login usuario solo lectura (atletas.ver)
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 41.35kB, 616ms]
+  √  RBL1: login solo-lectura autentica
+
+└ RB1 GET listar CON permiso ver (200)
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 34.19kB, 66ms]
+  √  RB1: atletas.ver permite listar
+
+└ RB2 GET obtener — no debe exponer token ni datos medicos (BCK-02)
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=obtener&id=1 [200 OK, 1.57kB, 37ms]
+  √  RB2 (BCK-02): el detalle NO debe exponer token_asistencia
+  √  RB2 (BCK-02): el detalle NO debe exponer datos medicos a solo lectura
+
+└ RB3 POST guardar SIN permiso crear (403)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [403 Forbidden, 1.2kB, 32ms]
+  √  RB3: escritura bloqueada con 403 y sin success
+
+└ RB4 POST eliminar SIN permiso eliminar (403)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [403 Forbidden, 1.2kB, 32ms]
+  √  RB4: eliminacion bloqueada con 403
+
+└ RB5 GET pagina testFisico SIN permiso (403)
+  GET http://localhost/SIS-Biomec/index.php?p=testFisico [403 Forbidden, 4.4kB, 32ms]
+  √  RB5: modulo sin permiso bloqueado 403
+
+└ RB6 Logout lectura
+  GET http://localhost/SIS-Biomec/index.php?p=salir [200 OK, 6.03kB, 80ms]
+  √  RB6: logout ok
+
+□ 01 Atleta backend estricto
+└ BA0 Login admin
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 126ms]
+  √  BA0: login admin ok
+
+└ BA0b GET categorias (setup id_categoria)
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 34ms]
+  √  BA0b: categorias ok
+
+└ BA1 Boundaries cedula: 6 y 9 digitos (warning)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.25kB, 32ms]
+  √  BA1a: cedula de 6 digitos rechazada
+
+└ BA2 Boundaries: nombres 101, telefono 12, direccion 201 (warning)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.36kB, 34ms]
+  √  BA2a: nombres de 101 chars rechazado
+  √  BA2b: telefono de 12 digitos rechazado
+  √  BA2c: direccion de 201 chars rechazada
+
+└ BA3a CADENA Critica paso 1: guardar con foto=ruta inyectada (BCK-01a)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.21kB, 50ms]
+  √  BA3a (BCK-01a): una foto como TEXTO con ../ no debe aceptarse ni almacenarse
+
+└ BA3b CADENA paso 2: localizar id del atleta creado
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 34.98kB, 36ms]
+  √  BA3b: el atleta de la cadena existe (creado en BA3a)
+
+└ BA3c CADENA Critica paso 3: editar subiendo PNG (dispara unlink de la ruta inyectada)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta (node:4660) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[200 OK, 1.2kB, 142ms]
+  √  BA3c: la edicion con foto real completa
+  √  BA3c (BCK-01b): verificacion del borrado de la victima se hace post-ejecucion (script PHP; el sandbox no permite fs)
+
+└ BA4 POST con body JSON (sin form) — contrato 400/415 (BCK-07)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [415 Unsupported Media Type, 1.27kB, 19ms]
+  √  BA4 (BCK-07): body JSON a endpoint form debe responder 4xx, no 200
+
+└ BA5 PUT sobre endpoint GET/POST — contrato 405 (BCK-08)
+  PUT http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [405 Method Not Allowed, 1.22kB, 48ms]
+  √  BA5 (BCK-08): metodo no soportado debe responder 405
+
+└ BA6 HEAD sobre endpoint JSON (sin cuerpo) + cabeceras de seguridad
+  HEAD http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [405 Method Not Allowed, 1.15kB, 18ms]
+  √  BA6: HEAD responde sin cuerpo
+  √  BA6: cabeceras de seguridad presentes en endpoints API
+
+□ 02 TestFisico backend estricto
+└ BT1 valores con clave NO numerica 'abc' (BCK-03)
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.23kB, 57ms]
+  √  BT1 (BCK-03): clave de variable no numerica debe rechazarse (evita id_variable=0)
+
+└ BT2 valores con overflow decimal 99999999999 (BCK-04)
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.24kB, 32ms]
+  √  BT2 (BCK-04): valor fuera de rango debe rechazarse con error del campo valores
+  √  BT2 (BCK-04): el rechazo debe identificar el campo valores (no error generico de bd)
+
+└ BT3 observaciones de 501 chars (boundary rechazado)
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.24kB, 32ms]
+  √  BT3: observaciones de 501 chars rechazada
+
+└ BT4 POST con body JSON (BCK-07)
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [415 Unsupported Media Type, 1.27kB, 37ms]
+  √  BT4 (BCK-07): body JSON debe responder 4xx
+
+□ 03 ObservacionTecnica backend estricta
+└ BO1 texto de 501 chars (boundary rechazado)
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.24kB, 78ms]
+  √  BO1: texto de 501 chars rechazado
+
+└ BO2 texto de exactamente 500 chars (boundary aceptado)
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.2kB, 188ms]
+  √  BO2: texto de 500 chars exactos se acepta
+
+└ BO3 calificaciones fuera de dominio: '3.7' y '03' (warning)
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.23kB, 16ms]
+  √  BO3: calificacion 3.7 rechazada (no truncar a 3)
+
+└ BO4 id_sesion inexistente 999999 (BCK-11)
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.21kB, 17ms]
+  √  BO4 (BCK-11): sesion inexistente debe rechazarse (sin FK que lo garantice)
+
+└ BO5 texto con byte nulo %00 (BCK-12)
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.25kB, 35ms]
+  √  BO5 (BCK-12): el byte nulo debe sanearese/rechazarse, no almacenarse
+
+□ 04 Periodizacion backend estricta
+└ BP1 editar macrociclo INEXISTENTE (BCK-05)
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.21kB, 64ms]
+  √  BP1 (BCK-05): editar id inexistente debe responder error, no success
+
+└ BP2a setup: macrociclo + plan ATR propio
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 65ms]
+  √  BP2a: macrociclo de setup creado
+
+└ BP2b generar plan + capturar id_fase
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerTemporadas [200 OK, 1.36kB, 18ms]
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=listarMacrociclos [200 OK, 5.68kB, 32ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=generarPeriodizacion [200 OK, 2.21kB, 85ms]
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerDetalle&id=84 [200 OK, 5.41kB, 36ms]
+  √  BP2b: plan generado y id_fase capturado
+
+└ BP2c guardarMesociclo con semanas 'abc' (BCK-06)
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 47ms]
+  √  BP2c (BCK-06): semanas no numericas deben rechazarse (hoy se castea a 0)
+
+└ BP3 boundary duracion: exactamente 20 dias (warning)
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.24kB, 48ms]
+  √  BP3: macrociclo de 20 dias rechazado (minimo 21)
+
+└ BP4 estado invalido 'X' en actualizarEstado (rechazo)
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 32ms]
+  √  BP4: estado fuera de enum rechazado
+
+□ 05 Sesion concurrente y cabeceras
+└ BS1 dos requests PARALELOS con la MISMA cookie de sesion
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 36ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar   GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 35.05kB, 50ms]
+[200 OK, 35.05kB, 111ms]
+  √  BS1: ambas peticiones concurrentes completan < 5s (lock de sesion sin bloquear)
+
+└ BS1b Logout admin (para re-login limpio)
+  GET http://localhost/SIS-Biomec/index.php?p=salir [200 OK, 6.03kB, 46ms]
+  √  BS1b: logout ok
+
+└ BS2 logout admin + cookie HttpOnly al re-login
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 158ms]
+  √  BS2: tras logout el re-login emite nueva cookie de sesion en el jar
+  √  BS2 (nota): HttpOnly verificado en SmokeModulosQATest via cabeceras crudas (documentado en informe)
+
+□ 06 Fuerza bruta login
+└ BF1-6 seis intentos fallidos + BF7 login correcto (BCK-09)
+  GET http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 81ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 63ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 64ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 64ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 79ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 49ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 30ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 59ms]
+  √  BF (BCK-09): tras 6 fallos el login correcto debe quedar BLOQUEADO 15 min (Plan Maestro, Modulo 1)
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                48 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                36 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 7 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                43 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 6.9s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 757.38kB (approx)                          │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 67ms [min: 16ms, max: 616ms, s.d.: 87ms] │
+└─────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,221 @@
+import React from 'react';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+
+const MAPA_ICONOS = {
+  // Natación, deportes y métricas
+  swimmer: 'swim',
+  swim: 'swim',
+  pool: 'pool',
+  'swimming-pool': 'pool',
+  water: 'water',
+  tint: 'water',
+  stopwatch: 'timer-outline',
+  timer: 'timer-outline',
+  'tachometer-alt': 'speedometer',
+  tachometer: 'speedometer',
+  dashboard: 'speedometer',
+  trophy: 'trophy',
+  medal: 'medal',
+  award: 'medal',
+  star: 'star',
+  'star-o': 'star-outline',
+  heartbeat: 'heart-pulse',
+  heart: 'heart',
+  dumbbell: 'dumbbell',
+  'ruler-combined': 'ruler-square',
+  ruler: 'ruler',
+  brain: 'brain',
+  flag: 'flag',
+  bolt: 'lightning-bolt',
+  flash: 'lightning-bolt',
+
+  // Salud, lesiones y carga física
+  'notes-medical': 'clipboard-pulse-outline',
+  'file-medical': 'clipboard-pulse-outline',
+  'file-medical-alt': 'clipboard-pulse-outline',
+  medkit: 'medical-bag',
+  'first-aid': 'medical-bag',
+  stethoscope: 'stethoscope',
+  'user-injured': 'account-injury',
+
+  // Navegación, estructura y menú
+  home: 'home',
+  bars: 'menu',
+  navicon: 'menu',
+  menu: 'menu',
+  'layer-group': 'layers-triple',
+  layers: 'layers-triple',
+  'exchange-alt': 'swap-horizontal',
+  exchange: 'swap-horizontal',
+  'project-diagram': 'sitemap',
+  sitemap: 'sitemap',
+  'arrow-left': 'arrow-left',
+  'long-arrow-left': 'arrow-left',
+  'arrow-right': 'arrow-right',
+  'long-arrow-right': 'arrow-right',
+  'chevron-down': 'chevron-down',
+  'angle-down': 'chevron-down',
+  'chevron-up': 'chevron-up',
+  'angle-up': 'chevron-up',
+  'chevron-left': 'chevron-left',
+  'angle-left': 'chevron-left',
+  'chevron-right': 'chevron-right',
+  'angle-right': 'chevron-right',
+  'sign-out': 'logout',
+  'sign-out-alt': 'logout',
+  'sign-in': 'login',
+  'sign-in-alt': 'login',
+
+  // CRUD y acciones
+  eye: 'eye',
+  pencil: 'pencil',
+  'pencil-alt': 'pencil',
+  edit: 'pencil',
+  'pencil-square-o': 'pencil-box-outline',
+  trash: 'trash-can-outline',
+  'trash-alt': 'trash-can-outline',
+  'trash-o': 'trash-can-outline',
+  delete: 'trash-can-outline',
+  plus: 'plus',
+  'plus-circle': 'plus-circle',
+  'plus-square': 'plus-box-outline',
+  save: 'content-save',
+  'floppy-o': 'content-save',
+  check: 'check',
+  'check-circle': 'check-circle',
+  'check-circle-o': 'check-circle-outline',
+  times: 'close',
+  close: 'close',
+  remove: 'close',
+  'times-circle': 'close-circle',
+  sync: 'refresh',
+  refresh: 'refresh',
+  redo: 'redo',
+  undo: 'undo',
+  search: 'magnify',
+  filter: 'filter-variant',
+  sliders: 'tune-variant',
+  'sliders-h': 'tune-variant',
+  cog: 'cog',
+  gear: 'cog',
+  cogs: 'cogs',
+
+  // Usuarios, entrenadores y representantes
+  user: 'account',
+  'user-o': 'account-outline',
+  'user-circle': 'account-circle',
+  'user-circle-o': 'account-circle-outline',
+  'user-cog': 'account-cog',
+  'user-edit': 'account-edit',
+  'user-tie': 'account-tie',
+  'user-shield': 'shield-account',
+  'user-check': 'account-check',
+  'user-plus': 'account-plus',
+  'chalkboard-teacher': 'human-male-board',
+  users: 'account-group',
+  group: 'account-group',
+  'id-card': 'card-account-details',
+  'id-card-o': 'card-account-details-outline',
+  'address-card': 'card-account-details',
+
+  // Calendario, tiempo y documentos
+  calendar: 'calendar-month',
+  'calendar-alt': 'calendar-month',
+  'calendar-week': 'calendar-week',
+  'calendar-o': 'calendar-blank',
+  'calendar-check': 'calendar-check',
+  'calendar-plus': 'calendar-plus',
+  clock: 'clock-outline',
+  'clock-o': 'clock-outline',
+  'clipboard-check': 'clipboard-check-outline',
+  'clipboard-list': 'clipboard-text-outline',
+  clipboard: 'clipboard-text-outline',
+  'list-alt': 'clipboard-list-outline',
+  tasks: 'clipboard-check-outline',
+  'file-alt': 'file-document-outline',
+  'file-text': 'file-document-outline',
+  'file-text-o': 'file-document-outline',
+  file: 'file-outline',
+  folder: 'folder-outline',
+  'folder-open': 'folder-open-outline',
+  'th-large': 'view-grid',
+  th: 'view-grid',
+  list: 'format-list-bulleted',
+
+  // Estadísticas y gráficos
+  'chart-bar': 'chart-bar',
+  'bar-chart': 'chart-bar',
+  'chart-line': 'chart-line',
+  'line-chart': 'chart-line',
+  'chart-pie': 'chart-pie',
+  'pie-chart': 'chart-pie',
+
+  // Estados, alertas y comunicación
+  'info-circle': 'information',
+  info: 'information',
+  'exclamation-triangle': 'alert',
+  warning: 'alert',
+  'exclamation-circle': 'alert-circle',
+  'question-circle': 'help-circle',
+  inbox: 'inbox',
+  bell: 'bell',
+  envelope: 'email',
+  comment: 'comment-outline',
+  comments: 'comment-multiple-outline',
+  'comment-dots': 'comment-text-outline',
+  sun: 'white-balance-sunny',
+  moon: 'moon-waning-crescent',
+  play: 'play-circle',
+  'play-circle': 'play-circle',
+  pause: 'pause-circle',
+  'pause-circle': 'pause-circle',
+  stop: 'stop-circle',
+  'stop-circle': 'stop-circle',
+  shield: 'shield-check',
+  'shield-alt': 'shield-check',
+  'graduation-cap': 'school',
+  'map-marker': 'map-marker',
+  'map-marker-alt': 'map-marker',
+  phone: 'phone',
+  mobile: 'cellphone',
+  lock: 'lock',
+
+  qrcode: 'qrcode',
+'video-slash': 'video-off',
+'power-off': 'power',
+'user-clock': 'account-clock',
+
+key: 'key',
+'lock-open': 'lock-open-outline',
+'eye-slash': 'eye-off',
+passport: 'passport',
+'paint-brush': 'brush',
+keyboard: 'keyboard-outline',
+'id-badge': 'badge-account-horizontal',
+  briefcase: 'briefcase',
+ 'flag-checkered': 'flag-checkered',
+  'hand-paper': 'hand-back-right',
+  'ruler-horizontal': 'ruler',
+  'hourglass-start': 'timer-sand',
+
+};
+
+function normalizarExpresion(name) {
+  if (!name) return 'checkbox-blank-circle-outline';
+  const limpio = String(name)
+    .trim()
+    .toLowerCase()
+    .replace(/^(fas|far|fab|fa)\s+/g, '')
+    .replace(/^fa-/g, '')
+    .replace(/_/g, '-');
+
+  return MAPA_ICONOS[limpio] || limpio;
+}
+
+export default function AppIcon({ name, size = 16, color = '#ffffff', style }) {
+  const candidato = normalizarExpresion(name);
+  const glyphMap = MaterialCommunityIcons.glyphMap || {};
+  const iconoValido = glyphMap[candidato] ? candidato : 'checkbox-blank-circle-outline';
+
+  return <MaterialCommunityIcons name={iconoValido} size={size} color={color} style={style} />;
+}

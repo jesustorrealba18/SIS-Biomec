@@ -1,22 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit bootstrap="tests/bootstrap.php" colors="true" cacheResult="false">
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         cacheResult="false">
     <testsuites>
-        <!-- Suites existentes -->
+        <!-- Unitarias: tests/Unit (incluye subcarpetas por modulo: Grupo, Sesiones, Marcas, ...) -->
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
         </testsuite>
-    <!-- Nueva suite para Grupos -->
-    <testsuite name="Grupos">
-        <file>tests/Unit/GrupoValidarTest.php</file>
-        <file>tests/Unit/GrupoPersistenciaTest.php</file>
-        <file>tests/Unit/GrupoListarTest.php</file>
-    </testsuite>
-    <testsuite name="Selenium">
-        <directory>tests/Selenium</directory>
-    </testsuite>
-    
+        <!-- Suite dedicada de Grupos (rutas corregidas: los archivos viven en tests/Unit/Grupo/) -->
+        <testsuite name="Grupos">
+            <file>tests/Unit/Grupo/GrupoValidarTest.php</file>
+            <file>tests/Unit/Grupo/GrupoPersistenciaTest.php</file>
+            <file>tests/Unit/Grupo/GrupoListarTest.php</file>
+        </testsuite>
+        <!-- Integracion: modelos contra la BD real (requiere MySQL de XAMPP).
+             ORDEN IMPORTANTE: primero las suites raiz (necesitan los catalogos
+             completos de la BD de prueba) y AL FINAL los modulos cuyo TestCase
+             trunca tablas compartidas (grupo trunca atletas y categorias;
+             asignacion trunca carriles, bloques, grupos y entrenador).
+             NOTA: Antropometria, CargaBienestar y Lesiones viven en
+             phpunit-modulos-real.xml (sus pruebas mezclan PDO propio contra
+             la BD de desarrollo con la conexion del modelo). -->
+        <testsuite name="Integration">
+            <file>tests/Integration/AtletaIntegracionTest.php</file>
+            <file>tests/Integration/AutorizacionIntegracionTest.php</file>
+            <file>tests/Integration/EventoIntegracionTest.php</file>
+            <file>tests/Integration/LoginTest.php</file>
+            <file>tests/Integration/NotificacionIntegracionTest.php</file>
+            <file>tests/Integration/ObservacionIntegracionTest.php</file>
+            <file>tests/Integration/TestFisicoIntegracionTest.php</file>
+            <file>tests/Integration/UsuarioIntegracionTest.php</file>
+            <directory>tests/Integration/Asistencia</directory>
+            <directory>tests/Integration/Marcas</directory>
+            <directory>tests/Integration/Representantes</directory>
+            <directory>tests/Integration/sesiones</directory>
+            <directory>tests/Integration/drills</directory>
+            <directory>tests/Integration/entrenador</directory>
+            <directory>tests/Integration/horario</directory>
+            <directory>tests/Integration/asignacion</directory>
+            <directory>tests/Integration/grupo</directory>
+        </testsuite>
+        <!-- Humo: modulos por HTTP real (requiere Apache + MySQL de XAMPP).
+             Los Smoke de Antropometria/Asistencia/CargaBienestar/Lesiones/
+             Marcas viven en phpunit-modulos-real.xml (PDO propio contra dev). -->
+        <testsuite name="Smoke">
+            <file>tests/Smoke/AsignacionesSmokeTest.php</file>
+            <file>tests/Smoke/DrillsSmokeTest.php</file>
+            <file>tests/Smoke/EntrenadoresSmokeTest.php</file>
+            <file>tests/Smoke/GruposSmokeTest.php</file>
+            <file>tests/Smoke/Representante/RepresentanteSmokeTest.php</file>
+            <file>tests/Smoke/SesionesSmokeTest.php</file>
+        </testsuite>
+        <!-- Caja negra en navegador (requiere Chrome + Apache) -->
+        <testsuite name="Selenium">
+            <directory>tests/Selenium</directory>
+        </testsuite>
+        <!-- Backend estricto: sesiones -->
+        <testsuite name="Backend">
+            <directory>tests/backend</directory>
+        </testsuite>
     </testsuites>
-    <!-- NO pongas la etiqueta <source> aquí por ahora -->
     <php>
         <env name="APP_ENV" value="testing" force="true"/>
     </php>

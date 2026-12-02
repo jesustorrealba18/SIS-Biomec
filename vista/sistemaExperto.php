@@ -148,6 +148,7 @@ if (isset($_SESSION['id'])) {
                             <option value="Lesion">Lesión</option>
                             <option value="Descanso">Descanso</option>
                             <option value="Rendimiento">Rendimiento</option>
+                            <option value="General">General</option>
                         </select>
                         <select id="filtroSeveridad" class="input-adapt px-4 py-2 rounded-xl text-sm">
                             <option value="">Todas las severidades</option>
@@ -165,23 +166,23 @@ if (isset($_SESSION['id'])) {
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="tarjeta transition-colors duration-300">
                         <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold tracking-wider">Alertas Activas</p>
-                        <h4 class="text-2xl font-black text-gray-900 dark:text-white mt-1">2</h4>
+                        <h4 class="text-2xl font-black text-gray-900 dark:text-white mt-1" id="kpiAlertas">--</h4>
                         <span class="text-[10px] text-red-500 dark:text-red-400"><i class="fas fa-circle-exclamation mr-1"></i> Requieren atención</span>
                     </div>
                     <div class="tarjeta transition-colors duration-300">
                         <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold tracking-wider">Atletas en Riesgo</p>
-                        <h4 class="text-2xl font-black text-gray-900 dark:text-white mt-1">3</h4>
-                        <span class="text-[10px] text-amber-500 dark:text-amber-400"><i class="fas fa-user-injured mr-1"></i> Carga / lesión / descanso</span>
+                        <h4 class="text-2xl font-black text-gray-900 dark:text-white mt-1" id="kpiAtletasRiesgo">--</h4>
+                        <span class="text-[10px] text-amber-500 dark:text-amber-400"><i class="fas fa-user-injured mr-1"></i> Índice ≥ 34/100</span>
                     </div>
                     <div class="tarjeta transition-colors duration-300">
                         <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold tracking-wider">Recomendaciones Vigentes</p>
-                        <h4 class="text-2xl font-black text-gray-900 dark:text-white mt-1">8</h4>
-                        <span class="text-[10px] text-indigo-500 dark:text-indigo-400"><i class="fas fa-lightbulb mr-1"></i> 2 alertas · 3 avisos · 3 infos</span>
+                        <h4 class="text-2xl font-black text-gray-900 dark:text-white mt-1" id="kpiRecomVigentes">--</h4>
+                        <span class="text-[10px] text-indigo-500 dark:text-indigo-400"><i class="fas fa-lightbulb mr-1"></i> <span id="kpiRecomDetalle">Evalúa el motor para comenzar</span></span>
                     </div>
                     <div class="tarjeta transition-colors duration-300">
                         <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold tracking-wider">Índice de Riesgo del Equipo</p>
-                        <h4 class="text-2xl font-black text-gray-900 dark:text-white mt-1">34<span class="text-sm font-bold text-gray-400">/100</span></h4>
-                        <span class="text-[10px] text-emerald-500 dark:text-emerald-400"><i class="fas fa-arrow-down mr-1"></i> -6% vs semana anterior</span>
+                        <h4 class="text-2xl font-black text-gray-900 dark:text-white mt-1" id="kpiIndice">--<span class="text-sm font-bold text-gray-400">/100</span></h4>
+                        <span class="text-[10px] text-gray-400" id="kpiIndiceSub"><i class="fas fa-circle-nodes mr-1"></i> Calculado por el motor de inferencia</span>
                     </div>
                 </div>
 
@@ -219,16 +220,16 @@ if (isset($_SESSION['id'])) {
                 <!-- Reglas del motor (resumen) -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="tarjeta !p-4 border-l-4 !border-l-red-500 transition-colors duration-300">
-                        <p class="text-xs font-bold text-gray-900 dark:text-white"><i class="fas fa-triangle-exclamation text-red-500 mr-1"></i> R-01 · Alerta roja</p>
-                        <p class="text-[10px] text-gray-600 dark:text-gray-400 mt-1">RPE alto sostenido + lesión activa o molestia referida → suspender carga alta y derivar a revisión.</p>
+                        <p class="text-xs font-bold text-gray-900 dark:text-white"><i class="fas fa-triangle-exclamation text-red-500 mr-1"></i> Alertas · R-001 · R-002 · R-015</p>
+                        <p class="text-[10px] text-gray-600 dark:text-gray-400 mt-1">Sobreentrenamiento (ACWR &gt; 1.5 y RPE &gt; 8), re-lesión con carga alta y riesgo ante competencia ≤ 7 días → suspender carga y derivar a revisión médica.</p>
                     </div>
                     <div class="tarjeta !p-4 border-l-4 !border-l-amber-500 transition-colors duration-300">
-                        <p class="text-xs font-bold text-gray-900 dark:text-white"><i class="fas fa-circle-exclamation text-amber-500 mr-1"></i> R-02 · Aviso</p>
-                        <p class="text-[10px] text-gray-600 dark:text-gray-400 mt-1">RPE > 7.0, déficit de sueño o monotonía alta → reducir volumen 20–30% y reforzar bienestar.</p>
+                        <p class="text-xs font-bold text-gray-900 dark:text-white"><i class="fas fa-circle-exclamation text-amber-500 mr-1"></i> Avisos · R-003 · R-004 · R-005 · R-013 · R-014</p>
+                        <p class="text-[10px] text-gray-600 dark:text-gray-400 mt-1">Fatiga por déficit de sueño, carga fuera de fase, asistencia irregular o variación de peso → ajustar volumen y monitorear.</p>
                     </div>
                     <div class="tarjeta !p-4 border-l-4 !border-l-emerald-500 transition-colors duration-300">
-                        <p class="text-xs font-bold text-gray-900 dark:text-white"><i class="fas fa-arrow-trend-up text-emerald-500 mr-1"></i> R-03 · Refuerzo positivo</p>
-                        <p class="text-[10px] text-gray-600 dark:text-gray-400 mt-1">Mejora de marcas + buena técnica y bienestar estable → mantener plan y considerar progresión.</p>
+                        <p class="text-xs font-bold text-gray-900 dark:text-white"><i class="fas fa-arrow-trend-up text-emerald-500 mr-1"></i> Refuerzos · R-006 · R-008 · R-010</p>
+                        <p class="text-[10px] text-gray-600 dark:text-gray-400 mt-1">Readiness óptimo (ACWR 0.8–1.3, RPE 5–7, sin lesión), transmutación y tapering efectivos → mantener plan y considerar progresión.</p>
                     </div>
                 </div>
 

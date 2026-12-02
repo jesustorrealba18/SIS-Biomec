@@ -11,8 +11,6 @@ if (!class_exists(\Tests\Selenium\Pages\RepresentantesPage::class)) {
 
 use Facebook\WebDriver\WebDriverBy;
 use Facebook\WebDriver\WebDriverExpectedCondition;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\Attributes\TestDox;
 use Tests\Selenium\BaseSeleniumTestCase;
 use Tests\Selenium\Pages\RepresentantesPage;
 
@@ -48,7 +46,7 @@ class RepresentanteCajaNegraTest extends BaseSeleniumTestCase
         ], $override);
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-18.01: Directorio puebla tabla con DataTables, paginación y búsqueda en tiempo real')]
     public function test_CP_CN_18_01_directorio_datatables_paginacion_y_busqueda(): void
     {
@@ -101,7 +99,7 @@ class RepresentanteCajaNegraTest extends BaseSeleniumTestCase
         $this->assertStringContainsString('Representante 11', $this->page->obtenerTextoCelda($filasFiltradas[0], 1));
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-18.02: Toggle Activos/Inactivos recarga inactivos, cambia botón a Restaurar y badge I en rojo')]
     public function test_CP_CN_18_02_toggle_activos_a_inactivos(): void
     {
@@ -151,7 +149,7 @@ class RepresentanteCajaNegraTest extends BaseSeleniumTestCase
         $this->assertCount(1, $filaInactiva->findElements(WebDriverBy::cssSelector('button[title="Restaurar"]')));
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-18.03: Clic en Archivar abre Swal de advertencia y al cancelar no envía petición al servidor')]
     public function test_CP_CN_18_03_archivar_muestra_swal_y_cancelar_no_envia_request(): void
     {
@@ -185,7 +183,7 @@ class RepresentanteCajaNegraTest extends BaseSeleniumTestCase
         $this->assertCount(1, $this->page->obtenerFilasVisibles());
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-18.04: Modal Ver muestra foto, contacto, parentesco y 2 atletas con badges de autorización')]
     public function test_CP_CN_18_04_ficha_representante_con_dos_atletas_y_autorizaciones(): void
     {
@@ -258,7 +256,7 @@ class RepresentanteCajaNegraTest extends BaseSeleniumTestCase
         $this->assertStringContainsString('IMAGEN', $textoModal);
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-18.05: Ficha de representante sin atletas muestra mensaje en cursiva con fondo gris')]
     public function test_CP_CN_18_05_ficha_representante_sin_atletas_vinculados(): void
     {
@@ -286,7 +284,7 @@ class RepresentanteCajaNegraTest extends BaseSeleniumTestCase
         $this->assertStringContainsString('bg-gray-100', $clases);
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-18.06: Ficha renderiza img.rounded-full cuando tiene foto e ícono fa-user-tie cuando no tiene')]
     public function test_CP_CN_18_06_ficha_representante_con_foto_y_sin_foto(): void
     {
@@ -332,7 +330,7 @@ class RepresentanteCajaNegraTest extends BaseSeleniumTestCase
         $this->assertCount(0, $this->driver->findElements(WebDriverBy::cssSelector('#detalleContenido img.rounded-full')));
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-18.07: Clic en badge verde del atleta abre #modalVer con mini-perfil personal, médico y federativo')]
     public function test_CP_CN_18_07_mini_perfil_atleta_desde_badge_verde(): void
     {
@@ -388,7 +386,7 @@ class RepresentanteCajaNegraTest extends BaseSeleniumTestCase
         $this->assertStringContainsString('Club Natación Carabobo', $textoModal);
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-18.08: Atleta inexistente cierra Swal de carga, muestra UI.error y no genera errores en consola')]
     public function test_CP_CN_18_08_mini_perfil_atleta_inexistente_muestra_error_sin_fallos_consola(): void
     {

@@ -8,7 +8,7 @@ use PDOException;
 class Asignacion extends Conexion {
     use ValidacionesTrait;
 
-    private const CAMPOS_PERMITIDOS = ['id_asignacion', 'id_carril', 'id_bloque_horario', 'id_grupo', 'fecha_vigencia_inicio', 'fecha_vigencia_fin', 'activa'];
+    private const CAMPOS_PERMITIDOS = ['id_asignacion', 'id_carril', 'id_bloque_horario', 'id_grupo', 'dia_especifico', 'fecha_vigencia_inicio', 'fecha_vigencia_fin', 'activa'];
     private array $datos = [];
     private ?string $ultimoError = null;
 
@@ -539,12 +539,14 @@ class Asignacion extends Conexion {
             $fechaInicio = $this->datos['fecha_vigencia_inicio'] ?? null;
             $fechaFin    = !empty($this->datos['fecha_vigencia_fin']) ? $this->datos['fecha_vigencia_fin'] : null;
             $activa      = (int)($this->datos['activa'] ?? 1);
+            $diaEspecifico = !empty($this->datos['dia_especifico']) ? trim((string)$this->datos['dia_especifico']) : null;
 
-            $sql = "INSERT INTO asignacion_carril (id_carril, id_bloque_horario, id_grupo, fecha_vigencia_inicio, fecha_vigencia_fin, activa) 
-                    VALUES (:id_carril, :id_bloque_horario, :id_grupo, :fecha_vigencia_inicio, :fecha_vigencia_fin, :activa)";
+            $sql = "INSERT INTO asignacion_carril (id_carril, id_bloque_horario, id_grupo, dia_especifico, fecha_vigencia_inicio, fecha_vigencia_fin, activa) 
+                    VALUES (:id_carril, :id_bloque_horario, :id_grupo, :dia_especifico, :fecha_vigencia_inicio, :fecha_vigencia_fin, :activa)";
             $stmt = $conex->prepare($sql);
             $resultado = $stmt->execute([
                 ':id_carril' => $idCarril, ':id_bloque_horario' => $idBloque, ':id_grupo' => $idGrupo,
+                ':dia_especifico' => $diaEspecifico,
                 ':fecha_vigencia_inicio' => $fechaInicio, ':fecha_vigencia_fin' => $fechaFin, ':activa' => $activa,
             ]);
 
@@ -583,12 +585,14 @@ class Asignacion extends Conexion {
             $fechaInicio  = $this->datos['fecha_vigencia_inicio'] ?? null;
             $fechaFin     = !empty($this->datos['fecha_vigencia_fin']) ? $this->datos['fecha_vigencia_fin'] : null;
             $activa       = (int)($this->datos['activa'] ?? 1);
+            $diaEspecifico = !empty($this->datos['dia_especifico']) ? trim((string)$this->datos['dia_especifico']) : null;
 
-            $sql = "UPDATE asignacion_carril SET id_carril = :id_carril, id_bloque_horario = :id_bloque_horario, id_grupo = :id_grupo, fecha_vigencia_inicio = :fecha_vigencia_inicio, fecha_vigencia_fin = :fecha_vigencia_fin, activa = :activa WHERE id_asignacion = :id_asignacion";
+            $sql = "UPDATE asignacion_carril SET id_carril = :id_carril, id_bloque_horario = :id_bloque_horario, id_grupo = :id_grupo, dia_especifico = :dia_especifico, fecha_vigencia_inicio = :fecha_vigencia_inicio, fecha_vigencia_fin = :fecha_vigencia_fin, activa = :activa WHERE id_asignacion = :id_asignacion";
             $stmt = $conex->prepare($sql);
             $resultado = $stmt->execute([
                 ':id_asignacion' => $idAsignacion, ':id_carril' => $idCarril, ':id_bloque_horario' => $idBloque,
-                ':id_grupo' => $idGrupo, ':fecha_vigencia_inicio' => $fechaInicio,
+                ':id_grupo' => $idGrupo, ':dia_especifico' => $diaEspecifico,
+                ':fecha_vigencia_inicio' => $fechaInicio,
                 ':fecha_vigencia_fin' => $fechaFin, ':activa' => $activa,
             ]);
             $conex->commit();

@@ -1,107 +1,12 @@
 (function() {
     'use strict';
 
-    const ATLETAS_FALLBACK = [
-        { id: 0, nombre: 'Jesús Hernández', categoria: 'Junior', sexo: 'M' },
-        { id: 0, nombre: 'Maikol Parra', categoria: 'Juvenil', sexo: 'M' },
-        { id: 0, nombre: 'Ana García', categoria: 'Élite', sexo: 'F' },
-        { id: 0, nombre: 'Carlos Rodríguez', categoria: 'Junior', sexo: 'M' },
-        { id: 0, nombre: 'Luisa Martínez', categoria: 'Juvenil', sexo: 'F' },
-        { id: 0, nombre: 'Pedro Sánchez', categoria: 'Élite', sexo: 'M' }
-    ];
+    const API_URL = 'index.php?p=sistemaExperto';
 
-    let atletas = Array.isArray(window.SIS_ATLETAS) && window.SIS_ATLETAS.length > 0
-        ? window.SIS_ATLETAS
-        : ATLETAS_FALLBACK;
-
-    const RECOMENDACIONES = [
-        {
-            severidad: 'alerta', tipo: 'Carga',
-            titulo: 'Reducir carga de inmediato',
-            descripcion: 'El atleta acumula un RPE promedio de 8.7 en los últimos 3 días junto con una lesión activa en hombro derecho (sobreuso).',
-            evidencia: ['RPE promedio 3 días: 8.7 (> 8.0)', 'Lesión activa: Hombro der. (Sobreuso)', 'sRPE semanal: +18% vs media'],
-            arbol: 'alerta', modulo: 'cargaBienestar', moduloTxt: 'Ir a Carga y Bienestar', fecha: 'Hoy, 07:15'
-        },
-        {
-            severidad: 'alerta', tipo: 'Lesion',
-            titulo: 'Posible recidiva en rodilla',
-            descripcion: 'Tras reiniciar cargas post-rehabilitación, el nivel de molestia subió a 7/10 en la rodilla izquierda. Patrón compatible con recidiva.',
-            evidencia: ['Molestia: 7/10 (≥ 6)', 'Estado: EnRehabilitacion', 'RPE previo a lesión: 8.6 prom.'],
-            arbol: 'alerta', modulo: 'lesion', moduloTxt: 'Ir a Control de Lesiones', fecha: 'Hoy, 06:40'
-        },
-        {
-            severidad: 'aviso', tipo: 'Descanso',
-            titulo: 'Déficit de sueño sostenido',
-            descripcion: 'Cuatro días consecutivos con menos de 6 horas de sueño y calidad percibida de 4/10. Riesgo de fatiga acumulada.',
-            evidencia: ['Horas de sueño: 5.2 prom. (< 6h)', 'Calidad de sueño: 4/10', 'Estrés percibido: 7/10'],
-            arbol: 'aviso', modulo: 'cargaBienestar', moduloTxt: 'Ir a Carga y Bienestar', fecha: 'Ayer, 20:05'
-        },
-        {
-            severidad: 'aviso', tipo: 'Carga',
-            titulo: 'Monotonía de entrenamiento elevada',
-            descripcion: 'El sRPE semanal supera en 15% la media de las últimas 4 semanas sin semana de descarga intermedia.',
-            evidencia: ['sRPE semanal: +15% vs media 4 sem.', 'Semanas sin descarga: 3', 'Monotonía: 2.1 (> 2.0)'],
-            arbol: 'aviso', modulo: 'cargaBienestar', moduloTxt: 'Ir a Carga y Bienestar', fecha: 'Ayer, 19:30'
-        },
-        {
-            severidad: 'aviso', tipo: 'Rendimiento',
-            titulo: 'Caída en observaciones técnicas',
-            descripcion: 'La valoración técnica de brazada descendió de 4 a 2 en las últimas dos observaciones. Revisar técnica antes de subir carga.',
-            evidencia: ['Observación técnica: 4 → 2', 'Tendencia: descendente', 'PB reciente: hace 12 días'],
-            arbol: 'aviso', modulo: 'observacionesTecnicas', moduloTxt: 'Ir a Observaciones Técnicas', fecha: 'Hace 2 días'
-        },
-        {
-            severidad: 'info', tipo: 'Rendimiento',
-            titulo: 'Progreso positivo en tests físicos',
-            descripcion: 'Mejora sostenida en los últimos 3 controles de fuerza y resistencia. El plan actual está produciendo adaptaciones.',
-            evidencia: ['Tests: 3 mejoras consecutivas', 'Fuerza: +6.2% en 4 semanas', 'Bienestar: estable'],
-            arbol: 'info', modulo: 'testFisico', moduloTxt: 'Ir a Tests Físicos', fecha: 'Hace 2 días'
-        },
-        {
-            severidad: 'info', tipo: 'Rendimiento',
-            titulo: 'Proyección de marca personal',
-            descripcion: 'La tendencia de tiempos en 100m libre proyecta un nuevo récord personal en las próximas 3 semanas si se mantiene la carga.',
-            evidencia: ['100m libre: -0.8s en 6 semanas', 'Proyección PB: 3 semanas', 'Consistencia técnica: 4/5'],
-            arbol: 'info', modulo: 'marcas', moduloTxt: 'Ir a Marcas y Tiempos', fecha: 'Hace 3 días'
-        },
-        {
-            severidad: 'info', tipo: 'Descanso',
-            titulo: 'Recuperación completa',
-            descripcion: 'Cinco días con bienestar estable y sin molestias referidas. El atleta está en condiciones de asumir progresión de carga.',
-            evidencia: ['Bienestar estable: 5 días', 'Sin lesiones activas', 'Sueño: 7.8h promedio'],
-            arbol: 'info', modulo: 'inicio', moduloTxt: 'Ir al Inicio', fecha: 'Hace 4 días'
-        }
-    ];
-
-    const ARBOLES = {
-        alerta: {
-            titulo: 'Árbol de decisión · R-01 Alerta roja',
-            pasos: [
-                { q: '¿RPE promedio (3 días) > 8.0?', no: 'Evaluar regla R-02 (aviso)' },
-                { q: '¿Lesión activa registrada?', no: 'Continuar a R-02 (aviso)' },
-                { q: '¿Molestia referida en la zona de lesión?', no: 'Vigilancia cada 48h' }
-            ],
-            final: 'ALERTA: Suspender cargas altas y derivar a revisión médica'
-        },
-        aviso: {
-            titulo: 'Árbol de decisión · R-02 Aviso',
-            pasos: [
-                { q: '¿RPE promedio (3 días) > 7.0?', no: 'Evaluar regla R-03 (refuerzo)' },
-                { q: '¿Sueño < 6h o calidad < 5/10?', no: 'Continuar evaluación' },
-                { q: '¿sRPE semanal > +15% vs media 4 semanas?', no: 'Vigilancia semanal' }
-            ],
-            final: 'AVISO: Reducir volumen 20–30% y reforzar bienestar'
-        },
-        info: {
-            titulo: 'Árbol de decisión · R-03 Refuerzo positivo',
-            pasos: [
-                { q: '¿≥ 2 marcas mejorando en 4 semanas?', no: 'Sin acción' },
-                { q: '¿Observaciones técnicas ≥ 4/5?', no: 'Priorizar corrección técnica' },
-                { q: '¿Bienestar estable ≥ 5 días?', no: 'Reforzar descanso' }
-            ],
-            final: 'INFO: Mantener plan y considerar progresión de carga'
-        }
-    };
+    // Estado del modulo servido por el controlador (estadoInicial/evaluar)
+    let ESTADO = null;
+    let graficaRiesgo = null;
+    let selectsPoblados = false;
 
     const ESTILOS_SEVERIDAD = {
         alerta: {
@@ -131,98 +36,240 @@
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
 
-    function atletaDeCard(i) {
-        return atletas[i % atletas.length];
+    const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+    function fmtFecha(iso) {
+        if (!iso) return '';
+        const d = new Date(String(iso).replace(' ', 'T'));
+        if (isNaN(d)) return esc(iso);
+        const hoy = new Date();
+        const mismoDia = d.toDateString() === hoy.toDateString();
+        const ayer = new Date(hoy);
+        ayer.setDate(hoy.getDate() - 1);
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        if (mismoDia) return `Hoy, ${hh}:${mm}`;
+        if (d.toDateString() === ayer.toDateString()) return `Ayer, ${hh}:${mm}`;
+        return `${d.getDate()} ${MESES[d.getMonth()]}, ${hh}:${mm}`;
+    }
+
+    // ----------------------------------------------------------------
+    // Carga de datos
+    // ----------------------------------------------------------------
+
+    async function cargarEstado() {
+        try {
+            const res = await fetch(`${API_URL}&accion=estadoInicial`, { headers: { 'Accept': 'application/json' } });
+            const data = await res.json();
+            if (data.ok) {
+                aplicar(data);
+                if (!data.servicio_online) {
+                    mostrarToast('Microservicio offline — se muestra la ultima evaluacion guardada.', 'aviso');
+                }
+            }
+        } catch {
+            mostrarToast('No se pudo cargar el estado del Sistema Experto.', 'error');
+        }
+    }
+
+    async function evaluarAhora() {
+        const btn = document.getElementById('btnEvaluar');
+        if (!btn || btn.disabled) return;
+        const icono = btn.querySelector('i');
+        btn.disabled = true;
+        icono.classList.remove('fa-sync-alt');
+        icono.classList.add('fa-spinner', 'fa-spin');
+
+        try {
+            const res = await fetch(`${API_URL}&accion=evaluar`, { method: 'POST', headers: { 'Accept': 'application/json' } });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                throw new Error(data.error || `Error HTTP ${res.status}`);
+            }
+            aplicar(data);
+            const ev = data.evaluacion || {};
+            mostrarToast(`Motor ${ev.motor || 'simbolico'} ejecutado · ${ev.total_reglas || 0} reglas · ${ev.reglas_disparadas || 0} disparos · ${ev.atletas_evaluados || 0} atletas evaluados.`);
+        } catch (e) {
+            mostrarToast(e.message || 'El motor no pudo ejecutarse. Verifica que el microservicio este activo.', 'error');
+        } finally {
+            icono.classList.add('fa-sync-alt');
+            icono.classList.remove('fa-spinner', 'fa-spin');
+            btn.disabled = false;
+        }
+    }
+
+    // ----------------------------------------------------------------
+    // Render
+    // ----------------------------------------------------------------
+
+    function aplicar(data) {
+        ESTADO = data;
+        poblarSelects();
+        renderKpis();
+        renderFeed();
+        renderGrafica();
+    }
+
+    function poblarSelects() {
+        const filtro = document.getElementById('filtroAtleta');
+        const selector = document.getElementById('selectorAtletaGrafica');
+        if (!filtro || !selector || !ESTADO) return;
+
+        const valorFiltro = filtro.value;
+        const valorSelector = selector.value;
+        filtro.innerHTML = '<option value="">Todos los atletas</option>';
+        selector.innerHTML = '<option value="">Equipo (promedio)</option>';
+
+        (ESTADO.atletas || []).forEach((a) => {
+            filtro.insertAdjacentHTML('beforeend',
+                `<option value="${esc(a.id)}">${esc(a.nombre)}${a.categoria ? ' · ' + esc(a.categoria) : ''}</option>`);
+            selector.insertAdjacentHTML('beforeend',
+                `<option value="${esc(a.id)}">${esc(a.nombre)}</option>`);
+        });
+
+        if ([...filtro.options].some((o) => o.value === valorFiltro)) filtro.value = valorFiltro;
+        if ([...selector.options].some((o) => o.value === valorSelector)) selector.value = valorSelector;
+        selectsPoblados = true;
+    }
+
+    function renderKpis() {
+        if (!ESTADO) return;
+        const k = ESTADO.kpis || {};
+
+        const elAlertas = document.getElementById('kpiAlertas');
+        const elRiesgo = document.getElementById('kpiAtletasRiesgo');
+        const elRecom = document.getElementById('kpiRecomVigentes');
+        const elDetalle = document.getElementById('kpiRecomDetalle');
+        const elIndice = document.getElementById('kpiIndice');
+        const elIndiceSub = document.getElementById('kpiIndiceSub');
+
+        if (elAlertas) elAlertas.textContent = k.alertas_activas ?? 0;
+        if (elRiesgo) elRiesgo.textContent = k.atletas_en_riesgo ?? 0;
+        if (elRecom) elRecom.textContent = k.recomendaciones_vigentes ?? 0;
+        if (elDetalle && k.detalle) elDetalle.textContent = k.detalle;
+        if (elIndice) elIndice.innerHTML = (k.indice_equipo ?? '--') + '<span class="text-sm font-bold text-gray-400">/100</span>';
+
+        if (elIndiceSub && k.delta_semana !== null && k.delta_semana !== undefined) {
+            const d = Number(k.delta_semana);
+            const color = d > 0 ? 'text-red-500 dark:text-red-400' : 'text-emerald-500 dark:text-emerald-400';
+            const icono = d > 0 ? 'fa-arrow-up' : 'fa-arrow-down';
+            elIndiceSub.className = `text-[10px] ${color}`;
+            elIndiceSub.innerHTML = `<i class="fas ${icono} mr-1"></i> ${d > 0 ? '+' : ''}${d}% vs semana anterior`;
+        }
     }
 
     function renderFeed() {
         const cont = document.getElementById('feedRecomendaciones');
-        if (!cont) return;
+        if (!cont || !ESTADO) return;
 
         const fAtleta = document.getElementById('filtroAtleta').value;
         const fTipo = document.getElementById('filtroTipo').value;
         const fSev = document.getElementById('filtroSeveridad').value;
 
         let visibles = 0;
-        const html = RECOMENDACIONES.map((r, i) => {
-            const at = atletaDeCard(i);
-            const st = ESTILOS_SEVERIDAD[r.severidad];
-            const visible = (!fAtleta || String(at.id || 0) === fAtleta)
-                && (!fTipo || r.tipo === fTipo)
-                && (!fSev || r.severidad === fSev);
-            if (!visible) return '';
-            visibles++;
+        const total = (ESTADO.feed || []).reduce((n, f) => n + (f.recomendaciones || []).length, 0);
+        const cards = [];
 
-            const evidencia = r.evidencia.map((e) =>
-                `<span class="text-[10px] px-2 py-1 rounded-lg bg-gray-100 dark:bg-[#252345] text-gray-600 dark:text-gray-300">${esc(e)}</span>`
-            ).join('');
+        (ESTADO.feed || []).forEach((f) => {
+            (f.recomendaciones || []).forEach((r) => {
+                if (fAtleta && String(f.id_atleta) !== fAtleta) return;
+                if (fTipo && r.tipo !== fTipo) return;
+                if (fSev && r.severidad !== fSev) return;
+                visibles++;
+                cards.push(renderCard(f, r));
+            });
+        });
 
-            return `
-            <div class="border border-gray-200 dark:border-[#252345] rounded-xl p-4 ${st.borde} hover:shadow-md transition">
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${st.iconoColor}">
-                        <i class="fas ${st.icono}"></i>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h4 class="text-sm font-bold text-gray-900 dark:text-white">${esc(r.titulo)}</h4>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${st.badge}">${st.badgeTxt}</span>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500 dark:text-indigo-300 font-bold">${esc(r.tipo)}</span>
-                            <span class="text-[10px] text-gray-400 sm:ml-auto">${esc(r.fecha)}</span>
-                        </div>
-                        <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                            <i class="fas fa-swimmer mr-1 text-gray-400"></i><strong class="text-gray-800 dark:text-gray-200">${esc(at.nombre)}</strong>
-                            <span class="text-gray-400">· ${esc(at.categoria)}</span>
-                        </p>
-                        <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">${esc(r.descripcion)}</p>
-                        <div class="flex flex-wrap gap-2 mt-2">${evidencia}</div>
-                        <div class="flex flex-wrap gap-2 mt-3">
-                            <button type="button" data-arbol="${r.arbol}" class="btnVerArbol text-[11px] font-bold px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-500 dark:text-indigo-300 hover:bg-indigo-500/20 transition">
-                                <i class="fas fa-diagram-project mr-1"></i> Ver árbol de decisión
-                            </button>
-                            <a href="index.php?p=${r.modulo}" class="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-[#252345] text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-[#3a3663] transition">
-                                <i class="fas fa-arrow-right mr-1"></i> ${esc(r.moduloTxt)}
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>`;
-        }).join('');
+        cont.innerHTML = cards.length
+            ? cards.join('')
+            : '<p class="text-xs text-gray-400 text-center py-6">Sin recomendaciones para los filtros seleccionados. Ejecuta el motor con el boton Evaluar ahora.</p>';
 
-        cont.innerHTML = html || '<p class="text-xs text-gray-400 text-center py-6">Sin recomendaciones para los filtros seleccionados.</p>';
-        document.getElementById('contadorFeed').textContent = `Mostrando ${visibles} de ${RECOMENDACIONES.length} recomendaciones`;
+        const contador = document.getElementById('contadorFeed');
+        if (contador) contador.textContent = `Mostrando ${visibles} de ${total} recomendaciones`;
 
-        cont.querySelectorAll('.btnVerArbol').forEach((b) => {
-            b.addEventListener('click', () => abrirArbol(b.dataset.arbol));
+        cont.querySelectorAll('[data-rec]').forEach((b) => {
+            b.addEventListener('click', () => abrirArbol(b.dataset.rec));
         });
     }
 
+    function renderCard(f, r) {
+        const st = ESTILOS_SEVERIDAD[r.severidad] || ESTILOS_SEVERIDAD.info;
+        const evidencia = (r.evidencia || []).map((e) =>
+            `<span class="text-[10px] px-2 py-1 rounded-lg bg-gray-100 dark:bg-[#252345] text-gray-600 dark:text-gray-300">${esc(e)}</span>`
+        ).join('');
+
+        return `
+        <div class="border border-gray-200 dark:border-[#252345] rounded-xl p-4 ${st.borde} hover:shadow-md transition">
+            <div class="flex flex-col sm:flex-row gap-4">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${st.iconoColor}">
+                    <i class="fas ${st.icono}"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h4 class="text-sm font-bold text-gray-900 dark:text-white">${esc(r.titulo || r.nombre_regla)}</h4>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${st.badge}">${st.badgeTxt}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500 dark:text-indigo-300 font-bold">${esc(r.tipo)}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 dark:bg-[#252345] text-gray-500 dark:text-gray-400 font-mono font-bold">${esc(r.codigo_regla)}</span>
+                        <span class="text-[10px] text-gray-400 sm:ml-auto">${esc(fmtFecha(f.fecha))}</span>
+                    </div>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                        <i class="fas fa-swimmer mr-1 text-gray-400"></i><strong class="text-gray-800 dark:text-gray-200">${esc(f.nombre)}</strong>
+                        <span class="text-gray-400">· ${esc(f.categoria || 'Sin categoria')}</span>
+                        <span class="text-gray-400">· Riesgo ${parseInt(f.indice_riesgo, 10)}/100</span>
+                    </p>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">${esc(r.descripcion)}</p>
+                    <div class="flex flex-wrap gap-2 mt-2">${evidencia}</div>
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        <button type="button" data-rec="${esc(r.codigo_regla + ':' + f.id_atleta)}" class="btnVerArbol text-[11px] font-bold px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-500 dark:text-indigo-300 hover:bg-indigo-500/20 transition">
+                            <i class="fas fa-diagram-project mr-1"></i> Ver arbol de decision
+                        </button>
+                        <a href="index.php?p=${esc(r.modulo || 'inicio')}" class="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-[#252345] text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-[#3a3663] transition">
+                            <i class="fas fa-arrow-right mr-1"></i> ${esc(r.modulo_txt || 'Ver modulo')}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function buscarRecomendacion(clave) {
+        if (!ESTADO) return null;
+        const [codigo, idAtleta] = clave.split(':');
+        for (const f of ESTADO.feed || []) {
+            if (String(f.id_atleta) !== idAtleta) continue;
+            for (const r of f.recomendaciones || []) {
+                if (r.codigo_regla === codigo) return r;
+            }
+        }
+        return null;
+    }
+
     function abrirArbol(clave) {
-        const arbol = ARBOLES[clave];
+        const rec = buscarRecomendacion(clave);
         const modal = document.getElementById('modalArbol');
-        if (!arbol || !modal) return;
+        if (!rec || !modal) return;
 
-        document.getElementById('modalArbolTitulo').textContent = arbol.titulo;
+        document.getElementById('modalArbolTitulo').textContent = rec.arbol?.titulo || `Arbol de decision · ${rec.codigo_regla}`;
 
-        const pasos = arbol.pasos.map((p) => `
+        const pasos = (rec.arbol?.pasos || []).map((p) => `
             <div class="arbol-nodo">
-                <p class="text-xs font-semibold text-gray-800 dark:text-gray-200">${esc(p.q)}</p>
-                <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Sí ↓</span>
-                <p class="arbol-no">No → ${esc(p.no)}</p>
+                <p class="text-xs font-semibold text-gray-800 dark:text-gray-200">${esc(p.pregunta)}</p>
+                <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Si \u2193</span>
+                <p class="arbol-no">No \u2192 ${esc(p.alternativa || 'la regla no aplicaria')}</p>
             </div>
             <div class="text-center text-gray-400 text-xs py-0.5"><i class="fas fa-arrow-down"></i></div>
         `).join('');
 
-        const colorFinal = clave === 'alerta'
+        const colorFinal = rec.severidad === 'alerta'
             ? { borde: 'border-red-500', fondo: 'bg-red-500/10', texto: 'text-red-600 dark:text-red-400', icono: 'fa-triangle-exclamation' }
-            : clave === 'aviso'
+            : rec.severidad === 'aviso'
                 ? { borde: 'border-amber-500', fondo: 'bg-amber-500/10', texto: 'text-amber-600 dark:text-amber-400', icono: 'fa-circle-exclamation' }
                 : { borde: 'border-emerald-500', fondo: 'bg-emerald-500/10', texto: 'text-emerald-600 dark:text-emerald-400', icono: 'fa-circle-check' };
 
         document.getElementById('modalArbolContenido').innerHTML = pasos + `
             <div class="arbol-nodo final ${colorFinal.borde} ${colorFinal.fondo}">
                 <p class="text-xs font-bold ${colorFinal.texto}">
-                    <i class="fas ${colorFinal.icono} mr-1"></i>${esc(arbol.final)}
+                    <i class="fas ${colorFinal.icono} mr-1"></i>${esc(rec.arbol?.final || rec.descripcion)}
                 </p>
             </div>`;
 
@@ -237,36 +284,41 @@
         modal.classList.remove('flex');
     }
 
-    function mulberry32(semilla) {
-        let a = semilla >>> 0;
-        return function() {
-            a |= 0; a = (a + 0x6D2B79F5) | 0;
-            let t = Math.imul(a ^ (a >>> 15), 1 | a);
-            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-        };
-    }
-
-    function serieRiesgo(atleta) {
-        if (!atleta) return [42, 45, 44, 48, 50, 46, 40, 34];
-        const rnd = mulberry32((atleta.id || atleta.nombre.length * 7) + 13);
-        const base = 38 + rnd() * 30;
-        return Array.from({ length: 8 }, (_, i) => {
-            const v = base + (rnd() - 0.4) * 18 + (i - 4) * (rnd() > 0.5 ? 1.5 : -1.2);
-            return Math.max(10, Math.min(92, Math.round(v)));
-        });
-    }
-
-    let graficaRiesgo = null;
-
     function renderGrafica() {
         const canvas = document.getElementById('graficaRiesgo');
-        if (!canvas || typeof Chart === 'undefined') return;
+        if (!canvas || typeof Chart === 'undefined' || !ESTADO) return;
 
-        const sel = document.getElementById('selectorAtletaGrafica');
-        const atleta = sel.value === '' ? null : atletas.find((a) => String(a.id) === sel.value);
-        const datos = serieRiesgo(atleta);
-        const ultimo = datos[datos.length - 1];
+        const sel = document.getElementById('selectorAtletaGrafica').value;
+        const historico = ESTADO.historico || [];
+
+        if (!historico.length) {
+            if (graficaRiesgo) { graficaRiesgo.destroy(); graficaRiesgo = null; }
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#9ca3af';
+            ctx.font = '13px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Sin historico todavia — ejecuta el motor para generar evaluaciones', canvas.width / 2, canvas.height / 2);
+            return;
+        }
+
+        // Agrupar por fecha: promedio del equipo o el atleta seleccionado
+        const porFecha = new Map();
+        historico.forEach((h) => {
+            if (sel && String(h.id_atleta) !== sel) return;
+            const lista = porFecha.get(h.fecha) || [];
+            lista.push(parseInt(h.indice, 10));
+            porFecha.set(h.fecha, lista);
+        });
+
+        const fechas = [...porFecha.keys()].sort();
+        const datos = fechas.map((f) => Math.round(porFecha.get(f).reduce((a, b) => a + b, 0) / porFecha.get(f).length));
+        const labels = fechas.map((f) => {
+            const d = new Date(f + 'T00:00:00');
+            return `${d.getDate()} ${MESES[d.getMonth()]}`;
+        });
+
+        const ultimo = datos[datos.length - 1] ?? 0;
         const color = ultimo >= 60 ? '#ef4444' : ultimo >= 40 ? '#f59e0b' : '#10b981';
 
         const esOscuro = document.documentElement.classList.contains('dark');
@@ -278,9 +330,9 @@
         graficaRiesgo = new Chart(canvas, {
             type: 'line',
             data: {
-                labels: ['S-7', 'S-6', 'S-5', 'S-4', 'S-3', 'S-2', 'S-1', 'Actual'],
+                labels,
                 datasets: [{
-                    label: 'Índice de riesgo',
+                    label: 'Indice de riesgo',
                     data: datos,
                     borderColor: color,
                     backgroundColor: color + '1A',
@@ -296,7 +348,7 @@
                 maintainAspectRatio: false,
                 plugins: { legend: { display: false } },
                 scales: {
-                    x: { grid: { color: colorGrid }, ticks: { color: colorTexto } },
+                    x: { grid: { color: colorGrid }, ticks: { color: colorTexto, maxTicksLimit: 8 } },
                     y: {
                         grid: { color: colorGrid },
                         ticks: { color: colorTexto },
@@ -307,33 +359,30 @@
         });
     }
 
-    function poblarSelects() {
-        const filtro = document.getElementById('filtroAtleta');
-        const selector = document.getElementById('selectorAtletaGrafica');
-        if (!filtro || !selector) return;
+    // ----------------------------------------------------------------
+    // Utilidades / eventos
+    // ----------------------------------------------------------------
 
-        atletas.forEach((a) => {
-            filtro.insertAdjacentHTML('beforeend',
-                `<option value="${esc(a.id)}">${esc(a.nombre)} · ${esc(a.categoria)}</option>`);
-            selector.insertAdjacentHTML('beforeend',
-                `<option value="${esc(a.id)}">${esc(a.nombre)}</option>`);
-        });
-    }
-
-    function mostrarToast(texto) {
+    function mostrarToast(texto, tipo) {
         const toast = document.getElementById('toastDemo');
         const span = document.getElementById('toastDemoTexto');
+        const icono = toast ? toast.querySelector('i') : null;
         if (!toast || !span) return;
         span.textContent = texto;
+        if (icono) {
+            icono.className = tipo === 'error'
+                ? 'fas fa-circle-exclamation text-red-500 mt-0.5'
+                : tipo === 'aviso'
+                    ? 'fas fa-circle-exclamation text-amber-500 mt-0.5'
+                    : 'fas fa-circle-check text-indigo-500 mt-0.5';
+        }
         toast.classList.remove('hidden');
         clearTimeout(toast._t);
-        toast._t = setTimeout(() => toast.classList.add('hidden'), 3500);
+        toast._t = setTimeout(() => toast.classList.add('hidden'), 4000);
     }
 
     function init() {
-        poblarSelects();
-        renderFeed();
-        renderGrafica();
+        cargarEstado();
 
         ['filtroAtleta', 'filtroTipo', 'filtroSeveridad'].forEach((id) => {
             const el = document.getElementById(id);
@@ -352,21 +401,7 @@
         });
 
         const btnEvaluar = document.getElementById('btnEvaluar');
-        if (btnEvaluar) {
-            btnEvaluar.addEventListener('click', () => {
-                const icono = btnEvaluar.querySelector('i');
-                btnEvaluar.disabled = true;
-                icono.classList.remove('fa-sync-alt');
-                icono.classList.add('fa-spinner', 'fa-spin');
-                setTimeout(() => {
-                    icono.classList.add('fa-sync-alt');
-                    icono.classList.remove('fa-spinner', 'fa-spin');
-                    btnEvaluar.disabled = false;
-                    renderGrafica();
-                    mostrarToast('Motor de inferencia ejecutado · 8 reglas evaluadas · 8 recomendaciones vigentes');
-                }, 900);
-            });
-        }
+        if (btnEvaluar) btnEvaluar.addEventListener('click', evaluarAhora);
     }
 
     if (document.readyState === 'loading') {

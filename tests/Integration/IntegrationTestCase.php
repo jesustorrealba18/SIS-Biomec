@@ -43,7 +43,9 @@ abstract class IntegrationTestCase extends TestCase
 
     protected function tearDown(): void
     {
-        $this->limpiarDatosDePrueba();
+        if (isset($this->pdoNatacion, $this->pdoSeguridad)) {
+            $this->limpiarDatosDePrueba();
+        }
         unset($this->pdoNatacion, $this->pdoSeguridad);
     }
 

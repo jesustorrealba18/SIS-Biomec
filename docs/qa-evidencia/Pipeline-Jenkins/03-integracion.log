@@ -4,46 +4,46 @@ SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion)
 
 □ 00 Sesion y Auth
 └ S1 Login admin QA (establece sesion)
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 162ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.76kB, 147ms]
   √  S1: login QA responde sin error de credenciales
 
 □ 01 Atleta
 └ A1 GET listar (wiring modelo-controlador-BD)
-  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 28.56kB, 24ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 28.56kB, 32ms]
   √  A1: listar responde 200 JSON array
 
 └ A2 GET categorias (catalogo FK vivo)
-  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 33ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 34ms]
   √  A2: categorias trae datos
 
 └ A3 POST guardar valido (camino feliz integracion completa)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.2kB, 53ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.2kB, 70ms]
   √  A3: atleta valido se registra (200 + success)
 
 └ A4 POST guardar cedula duplicada (restriccion UNIQUE integrada)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.23kB, 34ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.23kB, 31ms]
   √  A4: cedula duplicada rechazada con warning de cedula
 
 └ A5 CONCURRENCIA: 2 INSERT simultaneos con la misma cedula
-  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 51ms]
-  POST http://localhost/SIS-Biomec/index.php?p=atleta   POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.2kB, 63ms]
-[200 OK, 1.23kB, 67ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 34ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta   POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.2kB, 68ms]
+[200 OK, 1.23kB, 72ms]
   √  A5: exactamente 1 de los 2 INSERT concurrentes debe triunfar (UNIQUE cedula)
 
 └ A6 POST guardar sexo invalido (4xx semantico)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.21kB, 21ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.21kB, 34ms]
   √  A6: sexo invalido rechazado con warning de sexo
 
 └ A7 POST guardar cedula[] como array (input malformado)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.19kB, 19ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.19kB, 18ms]
   1. A7 (INT-01): campo array debe rechazarse con warning de validacion, no error interno
 
 └ A8 POST eliminar id inexistente (falso exito)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.2kB, 48ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.2kB, 37ms]
   2. A8 (INT-02): eliminar un id inexistente NO debe reportar success
 
 └ A9 GET obtener id inexistente (REST 404)
-  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=obtener&id=99999999 [200 OK, 1.14kB, 50ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=obtener&id=99999999 [200 OK, 1.14kB, 19ms]
   3. A9 (INT-03): recurso inexistente debe responder 404, no 200 con null
 
 └ A10 POST guardar con payload de inyeccion SQL en cedula
@@ -51,61 +51,61 @@ SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion)
   √  A10: payload SQL rechazado por validacion (sin error interno)
 
 └ A11 POST guardar con foto maliciosa (PHP en .png)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta (node:22432) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+  POST http://localhost/SIS-Biomec/index.php?p=atleta (node:15032) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
-[200 OK, 1.2kB, 22ms]
+[200 OK, 1.2kB, 31ms]
   √  A11: la foto con codigo PHP debe ser rechazada
   √  A11: el payload PHP no se ejecuto ni se reflejo
 
 □ 02 TestFisico
 └ T1 GET listarTiposTests
-  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=listarTiposTests [200 OK, 3.22kB, 35ms]
+  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=listarTiposTests [200 OK, 3.22kB, 33ms]
   √  T1: catalogo de tipos trae datos
 
 └ T2 GET obtenerVariables
-  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=obtenerVariables&id_tipo_test=1 [200 OK, 1.58kB, 37ms]
+  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=obtenerVariables&id_tipo_test=1 [200 OK, 1.58kB, 33ms]
   √  T2: variables del tipo trae datos
 
 └ T3 POST registrar valido (integracion valores_test)
-  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.2kB, 51ms]
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.2kB, 49ms]
   √  T3: test fisico valido se registra
   √  T3: el response no devuelve el id creado (hallazgo API)
 
 └ T4 POST registrar valor NO numerico (corrupcion de datos)
-  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.2kB, 21ms]
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.2kB, 52ms]
   4. T4 (INT-04): un valor no numerico debe ser rechazado, no guardarse como 0.00
 
 └ T5 POST registrar estado[] como array (entrada malformada)
-  POST http://localhost/SIS-Biomec/index.php?p=testFisico [500 Internal Server Error, 3.79kB, 33ms]
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [500 Internal Server Error, 3.79kB, 53ms]
   5. T5 (INT-05): input malformado no debe producir HTTP 5xx
 
 └ T6 POST registrar sin tipo de test
-  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.25kB, 33ms]
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.25kB, 32ms]
   √  T6: sin tipo de test responde warning tipo_test
 
 └ T7 GET obtenerDetalle id inexistente (REST 404)
-  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=obtenerDetalle&id=999999999 [200 OK, 1.14kB, 19ms]
+  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=obtenerDetalle&id=999999999 [200 OK, 1.14kB, 33ms]
   6. T7 (INT-06): detalle inexistente debe responder 404, no 200 con null
 
 └ T8 POST accion inexistente (metodo no soportado)
-  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.19kB, 37ms]
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.19kB, 31ms]
   7. T8 (INT-07): accion desconocida debe responder 4xx, no 200
 
 └ T9 GET listarTests (readback del registro de T3)
-  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=listarTests&id_atleta=1 [200 OK, 2.6kB, 34ms]
+  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=listarTests&id_atleta=1 [200 OK, 2.6kB, 32ms]
   √  T9: el registro QAPM de T3 aparece en listarTests
 
 └ T10 POST eliminar registro propio (limpieza)
-  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.15kB, 37ms]
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.15kB, 52ms]
   √  T10: el registro de prueba se elimina
 
 □ 03 ObservacionTecnica
 └ O1 GET listarAspectosTecnicos
-  GET http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas&accion=listarAspectosTecnicos [200 OK, 3.68kB, 33ms]
+  GET http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas&accion=listarAspectosTecnicos [200 OK, 3.68kB, 18ms]
   √  O1: catalogo de aspectos trae datos
 
 └ O2 POST registrar valida (camino feliz)
-  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.2kB, 70ms]
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.2kB, 126ms]
   √  O2: observacion valida se registra
 
 └ O3 POST registrar calificacion 0 (fuera de escala)
@@ -117,32 +117,32 @@ SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion)
   9. O4 (INT-09): HTML crudo no debe aceptarse como texto
 
 └ O5 GET listarObservaciones (readback del XSS)
-  GET http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas&accion=listarObservaciones&id_atleta=1 [200 OK, 5.83kB, 34ms]
+  GET http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas&accion=listarObservaciones&id_atleta=1 [200 OK, 6.22kB, 17ms]
  10. O5 (INT-09): el HTML crudo NO debe aparecer en las respuestas de la API
 
 └ O6 POST eliminar observacion propia (limpieza)
-  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.15kB, 40ms]
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.15kB, 83ms]
   √  O6: la observacion de prueba se elimina
 
 └ O7 POST actualizar id inexistente
-  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.21kB, 21ms]
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.21kB, 32ms]
   √  O7: actualizar observacion inexistente responde error
 
 └ O8 POST eliminar id=0
-  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.18kB, 32ms]
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.18kB, 49ms]
   √  O8: eliminar con id=0 responde error
 
 □ 04 Periodizacion
 └ P1 GET obtenerTemporadas
-  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerTemporadas [200 OK, 1.36kB, 34ms]
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerTemporadas [200 OK, 1.36kB, 35ms]
   √  P1: temporadas trae datos
 
 └ P2 GET obtenerGrupos
-  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerGrupos [200 OK, 1.75kB, 20ms]
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerGrupos [200 OK, 1.75kB, 33ms]
   √  P2: grupos trae datos
 
 └ P3 POST guardar macrociclo valido
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 42ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 65ms]
   √  P3: macrociclo valido se registra
 
 └ P4 GET listarMacrociclos (readback + id)
@@ -150,49 +150,49 @@ SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion)
   √  P4: el macrociclo QAPM aparece en el listado
 
 └ P5 POST generarPeriodizacion (config por defecto)
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 2.21kB, 82ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 2.21kB, 81ms]
   √  P5: el plan ATR se genera con exito
 
 └ P6 GET obtenerDetalle (consistencia fases-mesociclos-microciclos)
-  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerDetalle&id=51 [200 OK, 5.42kB, 49ms]
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerDetalle&id=57 [200 OK, 5.42kB, 59ms]
   √  P6: el detalle trae la jerarquia completa del plan
 
 └ P7 POST guardar macrociclo del ano 2999 (sin tope de fecha)
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 80ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 43ms]
  11. P7 (INT-10): un macrociclo de 973 anos debe ser rechazado por la validacion
 
 └ P8 POST generarPeriodizacion pct_realizacion=101 (config imposible)
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 2.06kB, 50ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 2.06kB, 45ms]
  12. P8 (INT-11): config con 184% de distribucion debe ser rechazada
 
 └ P9 POST actualizarEstado transicion invalida (maquina de estados)
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 24ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 36ms]
   √  P9: transicion invalida (mismo estado) responde error
 
 └ P10 POST eliminarMesociclo id inexistente (falso exito)
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.15kB, 72ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.15kB, 63ms]
  13. P10 (INT-12): eliminar mesociclo inexistente NO debe reportar success
 
 └ P11 GET listarMacrociclos (tiempo de respuesta / timeout)
-  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=listarMacrociclos [200 OK, 4.19kB, 21ms]
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=listarMacrociclos [200 OK, 4.19kB, 17ms]
   √  P11: el listado responde en menos de 5s (sin timeouts)
 
 □ 99 RBAC negativo y credenciales invalidas
 └ R0 Logout (cierra la sesion admin del jar)
-  GET http://localhost/SIS-Biomec/index.php?p=salir [200 OK, 6.03kB, 32ms]
+  GET http://localhost/SIS-Biomec/index.php?p=salir [200 OK, 6.03kB, 60ms]
   √  R0: el logout responde y la sesion queda cerrada
 
 └ S2 Login password invalida (sin sesion activa)
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 6.24kB, 66ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 6.24kB, 68ms]
   √  S2: credenciales invalidas muestran error
   √  S2: no se emite sesion valida ante fallo
 
 └ R1 Login usuario QA sin permisos
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 40.8kB, 130ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 40.8kB, 141ms]
   √  R1: el usuario sin permisos puede autenticarse
 
 └ R2 GET atleta con usuario sin permisos (403)
-  GET http://localhost/SIS-Biomec/index.php?p=atleta [403 Forbidden, 4.4kB, 16ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta [403 Forbidden, 4.4kB, 15ms]
   √  R2: pagina privada bloqueada con 403 sin permisos
 
 └ R3 POST guardar atleta con usuario sin permisos (403)
@@ -213,11 +213,11 @@ SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion)
 ├─────────────────────────┼───────────────────┼───────────────────┤
 │              assertions │                50 │                13 │
 ├─────────────────────────┴───────────────────┴───────────────────┤
-│ total run duration: 6s                                          │
+│ total run duration: 6.2s                                        │
 ├─────────────────────────────────────────────────────────────────┤
-│ total data received: 168.29kB (approx)                          │
+│ total data received: 168.68kB (approx)                          │
 ├─────────────────────────────────────────────────────────────────┤
-│ average response time: 45ms [min: 14ms, max: 162ms, s.d.: 28ms] │
+│ average response time: 49ms [min: 14ms, max: 147ms, s.d.: 30ms] │
 └─────────────────────────────────────────────────────────────────┘
 
 [31m   # [39m[31m failure        [39m[31m detail                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            [39m
@@ -273,7 +273,7 @@ SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion)
                       inside "03 ObservacionTecnica / O4 POST registrar texto con HTML (XSS almacenado)"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
 [90m     [39m[90m                [39m[90m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   [39m
  10.  AssertionError  O5 (INT-09): el HTML crudo NO debe aparecer en las respuestas de la API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
-                      INT-09: XSS almacenado visible en la API: expected '<b>HACK</b> QAPM-XSS1795746915172' to not include '<b>'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+                      INT-09: XSS almacenado visible en la API: expected '<b>HACK</b> QAPM-XSS1795780494604' to not include '<b>'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
                       at assertion:0 in test-script                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
                       inside "03 ObservacionTecnica / O5 GET listarObservaciones (readback del XSS)"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
 [90m     [39m[90m                [39m[90m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   [39m
@@ -283,7 +283,7 @@ SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion)
                       inside "04 Periodizacion / P7 POST guardar macrociclo del ano 2999 (sin tope de fecha)"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
 [90m     [39m[90m                [39m[90m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   [39m
  12.  AssertionError  P8 (INT-11): config con 184% de distribucion debe ser rechazada                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
-                      INT-11: bug PER-05 via HTTP: {"status":"success","message":"Plan de periodizacion generado exitosamente.","data":{"exito":true,"mensaje":"Plan de periodizacion generado exitosamente.","total_semanas":13,"fases":[{"nombre":"Acumulacion","semana_inicio":1,"semana_fin":1,"pct_volumen":75,"rango_intensidad":"Z1-Z3","color":"#10b981","id_fase":119,"fecha_inicio":"2026-10-28","fecha_fin":"2026-11-03"},{"nombre":"Transmutacion","semana_inicio":2,"semana_fin":5,"pct_volumen":50,"rango_intensidad":"Z3-Z4","color":"#f59e0b","id_fase":120,"fecha_inicio":"2026-11-04","fecha_fin":"2026-12-01"},{"nombre":"Realizacion","semana_inicio":6,"semana_fin":13,"pct_volumen":30,"rango_intensidad":"Z4-Z5","color":"#ef4444","id_fase":121,"fecha_inicio":"2026-12-02","fecha_fin":"2027-01-26"}],"porcentajes":{"acumulacion_generado":7.7,"transmutacion_generado":30.8,"realizacion_generado":100,"deload_generado":0},"advertencias":["Acumulacion: 7.7% (objetivo 55%)"]}}: expected 'success' to not equal 'success' 
+                      INT-11: bug PER-05 via HTTP: {"status":"success","message":"Plan de periodizacion generado exitosamente.","data":{"exito":true,"mensaje":"Plan de periodizacion generado exitosamente.","total_semanas":13,"fases":[{"nombre":"Acumulacion","semana_inicio":1,"semana_fin":1,"pct_volumen":75,"rango_intensidad":"Z1-Z3","color":"#10b981","id_fase":133,"fecha_inicio":"2026-10-28","fecha_fin":"2026-11-03"},{"nombre":"Transmutacion","semana_inicio":2,"semana_fin":5,"pct_volumen":50,"rango_intensidad":"Z3-Z4","color":"#f59e0b","id_fase":134,"fecha_inicio":"2026-11-04","fecha_fin":"2026-12-01"},{"nombre":"Realizacion","semana_inicio":6,"semana_fin":13,"pct_volumen":30,"rango_intensidad":"Z4-Z5","color":"#ef4444","id_fase":135,"fecha_inicio":"2026-12-02","fecha_fin":"2027-01-26"}],"porcentajes":{"acumulacion_generado":7.7,"transmutacion_generado":30.8,"realizacion_generado":100,"deload_generado":0},"advertencias":["Acumulacion: 7.7% (objetivo 55%)"]}}: expected 'success' to not equal 'success' 
                       at assertion:0 in test-script                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
                       inside "04 Periodizacion / P8 POST generarPeriodizacion pct_realizacion=101 (config imposible)"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
 [90m     [39m[90m                [39m[90m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   [39m
@@ -297,174 +297,174 @@ SIS-Biomec QA - BACKEND ESTRICTO (Atleta, TestFisico, ObservacionTecnica, Period
 
 □ 00 RBAC granular (usuario solo lectura)
 └ RBL1 Login usuario solo lectura (atletas.ver)
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 41.35kB, 155ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 41.35kB, 161ms]
   √  RBL1: login solo-lectura autentica
 
 └ RB1 GET listar CON permiso ver (200)
-  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 30.15kB, 28ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 30.15kB, 46ms]
   √  RB1: atletas.ver permite listar
 
 └ RB2 GET obtener — no debe exponer token ni datos medicos (BCK-02)
-  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=obtener&id=1 [200 OK, 1.84kB, 26ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=obtener&id=1 [200 OK, 1.84kB, 33ms]
   1. RB2 (BCK-02): el detalle NO debe exponer token_asistencia
   2. RB2 (BCK-02): el detalle NO debe exponer datos medicos a solo lectura
 
 └ RB3 POST guardar SIN permiso crear (403)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta [403 Forbidden, 1.2kB, 26ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [403 Forbidden, 1.2kB, 34ms]
   √  RB3: escritura bloqueada con 403 y sin success
 
 └ RB4 POST eliminar SIN permiso eliminar (403)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta [403 Forbidden, 1.2kB, 26ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [403 Forbidden, 1.2kB, 32ms]
   √  RB4: eliminacion bloqueada con 403
 
 └ RB5 GET pagina testFisico SIN permiso (403)
-  GET http://localhost/SIS-Biomec/index.php?p=testFisico [403 Forbidden, 4.4kB, 25ms]
+  GET http://localhost/SIS-Biomec/index.php?p=testFisico [403 Forbidden, 4.4kB, 33ms]
   √  RB5: modulo sin permiso bloqueado 403
 
 └ RB6 Logout lectura
-  GET http://localhost/SIS-Biomec/index.php?p=salir [200 OK, 6.03kB, 44ms]
+  GET http://localhost/SIS-Biomec/index.php?p=salir [200 OK, 6.03kB, 47ms]
   √  RB6: logout ok
 
 □ 01 Atleta backend estricto
 └ BA0 Login admin
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 150ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.76kB, 147ms]
   √  BA0: login admin ok
 
 └ BA0b GET categorias (setup id_categoria)
-  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 26ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 50ms]
   √  BA0b: categorias ok
 
 └ BA1 Boundaries cedula: 6 y 9 digitos (warning)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.25kB, 28ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.25kB, 32ms]
   √  BA1a: cedula de 6 digitos rechazada
 
 └ BA2 Boundaries: nombres 101, telefono 12, direccion 201 (warning)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.36kB, 27ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.36kB, 47ms]
   √  BA2a: nombres de 101 chars rechazado
   √  BA2b: telefono de 12 digitos rechazado
   √  BA2c: direccion de 201 chars rechazada
 
 └ BA3a CADENA Critica paso 1: guardar con foto=ruta inyectada (BCK-01a)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.2kB, 39ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.2kB, 23ms]
   3. BA3a (BCK-01a): una foto como TEXTO con ../ no debe aceptarse ni almacenarse
 
 └ BA3b CADENA paso 2: localizar id del atleta creado
-  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 31kB, 26ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 31kB, 49ms]
   √  BA3b: el atleta de la cadena existe (creado en BA3a)
 
 └ BA3c CADENA Critica paso 3: editar subiendo PNG (dispara unlink de la ruta inyectada)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta (node:21496) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+  POST http://localhost/SIS-Biomec/index.php?p=atleta (node:20908) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
-[200 OK, 1.2kB, 79ms]
+[200 OK, 1.2kB, 96ms]
   √  BA3c: la edicion con foto real completa
   √  BA3c (BCK-01b): verificacion del borrado de la victima se hace post-ejecucion (script PHP; el sandbox no permite fs)
 
 └ BA4 POST con body JSON (sin form) — contrato 400/415 (BCK-07)
-  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.19kB, 33ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.19kB, 49ms]
   4. BA4 (BCK-07): body JSON a endpoint form debe responder 4xx, no 200
 
 └ BA5 PUT sobre endpoint GET/POST — contrato 405 (BCK-08)
-  PUT http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 1.14kB, 28ms]
+  PUT http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 1.14kB, 34ms]
   5. BA5 (BCK-08): metodo no soportado debe responder 405
 
 └ BA6 HEAD sobre endpoint JSON (sin cuerpo) + cabeceras de seguridad
-  HEAD http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 1.12kB, 27ms]
+  HEAD http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 1.12kB, 48ms]
   √  BA6: HEAD responde sin cuerpo
   √  BA6: cabeceras de seguridad presentes en endpoints API
 
 □ 02 TestFisico backend estricto
 └ BT1 valores con clave NO numerica 'abc' (BCK-03)
-  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.21kB, 32ms]
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.21kB, 49ms]
   6. BT1 (BCK-03): clave de variable no numerica debe rechazarse (evita id_variable=0)
 
 └ BT2 valores con overflow decimal 99999999999 (BCK-04)
-  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.2kB, 51ms]
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.2kB, 64ms]
   7. BT2 (BCK-04): valor fuera de rango debe rechazarse con error del campo valores
   8. BT2 (BCK-04): el rechazo debe identificar el campo valores (no error generico de bd)
 
 └ BT3 observaciones de 501 chars (boundary rechazado)
-  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.24kB, 50ms]
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.24kB, 43ms]
   √  BT3: observaciones de 501 chars rechazada
 
 └ BT4 POST con body JSON (BCK-07)
-  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.19kB, 25ms]
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.19kB, 17ms]
   9. BT4 (BCK-07): body JSON debe responder 4xx
 
 □ 03 ObservacionTecnica backend estricta
 └ BO1 texto de 501 chars (boundary rechazado)
-  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.24kB, 46ms]
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.24kB, 33ms]
   √  BO1: texto de 501 chars rechazado
 
 └ BO2 texto de exactamente 500 chars (boundary aceptado)
-  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.2kB, 40ms]
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.2kB, 94ms]
   √  BO2: texto de 500 chars exactos se acepta
 
 └ BO3 calificaciones fuera de dominio: '3.7' y '03' (warning)
-  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.23kB, 28ms]
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.23kB, 47ms]
   √  BO3: calificacion 3.7 rechazada (no truncar a 3)
 
 └ BO4 id_sesion inexistente 999999 (BCK-11)
-  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.2kB, 53ms]
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.2kB, 125ms]
  10. BO4 (BCK-11): sesion inexistente debe rechazarse (sin FK que lo garantice)
 
 └ BO5 texto con byte nulo %00 (BCK-12)
-  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.2kB, 112ms]
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.2kB, 110ms]
  11. BO5 (BCK-12): el byte nulo debe sanearese/rechazarse, no almacenarse
 
 □ 04 Periodizacion backend estricta
 └ BP1 editar macrociclo INEXISTENTE (BCK-05)
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 67ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 65ms]
  12. BP1 (BCK-05): editar id inexistente debe responder error, no success
 
 └ BP2a setup: macrociclo + plan ATR propio
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 35ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 66ms]
   √  BP2a: macrociclo de setup creado
 
 └ BP2b generar plan + capturar id_fase
-  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerTemporadas [200 OK, 1.36kB, 30ms]
-  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=listarMacrociclos [200 OK, 4.56kB, 28ms]
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=generarPeriodizacion [200 OK, 2.21kB, 41ms]
-  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerDetalle&id=53 [200 OK, 5.41kB, 43ms]
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerTemporadas [200 OK, 1.36kB, 32ms]
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=listarMacrociclos [200 OK, 4.56kB, 49ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=generarPeriodizacion [200 OK, 2.21kB, 81ms]
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerDetalle&id=59 [200 OK, 5.41kB, 52ms]
   √  BP2b: plan generado y id_fase capturado
 
 └ BP2c guardarMesociclo con semanas 'abc' (BCK-06)
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 35ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 49ms]
  13. BP2c (BCK-06): semanas no numericas deben rechazarse (hoy se castea a 0)
 
 └ BP3 boundary duracion: exactamente 20 dias (warning)
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.24kB, 27ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.24kB, 48ms]
   √  BP3: macrociclo de 20 dias rechazado (minimo 21)
 
 └ BP4 estado invalido 'X' en actualizarEstado (rechazo)
-  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 25ms]
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 47ms]
   √  BP4: estado fuera de enum rechazado
 
 □ 05 Sesion concurrente y cabeceras
 └ BS1 dos requests PARALELOS con la MISMA cookie de sesion
-  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 26ms]
-  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar   GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 31.01kB, 24ms]
-[200 OK, 31.01kB, 136ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 49ms]
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar   GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 31.01kB, 32ms]
+[200 OK, 31.01kB, 79ms]
   √  BS1: ambas peticiones concurrentes completan < 5s (lock de sesion sin bloquear)
 
 └ BS1b Logout admin (para re-login limpio)
-  GET http://localhost/SIS-Biomec/index.php?p=salir [200 OK, 6.03kB, 41ms]
+  GET http://localhost/SIS-Biomec/index.php?p=salir [200 OK, 6.03kB, 46ms]
   √  BS1b: logout ok
 
 └ BS2 logout admin + cookie HttpOnly al re-login
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 115ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.76kB, 145ms]
   √  BS2: tras logout el re-login emite nueva cookie de sesion en el jar
   √  BS2 (nota): HttpOnly verificado en SmokeModulosQATest via cabeceras crudas (documentado en informe)
 
 □ 06 Fuerza bruta login
 └ BF1-6 seis intentos fallidos + BF7 login correcto (BCK-09)
-  GET http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 67ms]
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 67ms]
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 58ms]
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 42ms]
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 65ms]
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 70ms]
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 48ms]
-  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 48ms]
+  GET http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.76kB, 66ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.76kB, 81ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.76kB, 56ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.76kB, 50ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.76kB, 65ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.76kB, 46ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.76kB, 66ms]
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.76kB, 50ms]
   √  BF (BCK-09): tras 6 fallos el login correcto debe quedar BLOQUEADO 15 min (Plan Maestro, Modulo 1)
 
 ┌─────────────────────────┬───────────────────┬───────────────────┐
@@ -482,9 +482,9 @@ SIS-Biomec QA - BACKEND ESTRICTO (Atleta, TestFisico, ObservacionTecnica, Period
 ├─────────────────────────┴───────────────────┴───────────────────┤
 │ total run duration: 6.5s                                        │
 ├─────────────────────────────────────────────────────────────────┤
-│ total data received: 740.1kB (approx)                           │
+│ total data received: 740.09kB (approx)                          │
 ├─────────────────────────────────────────────────────────────────┤
-│ average response time: 49ms [min: 24ms, max: 155ms, s.d.: 32ms] │
+│ average response time: 59ms [min: 17ms, max: 161ms, s.d.: 31ms] │
 └─────────────────────────────────────────────────────────────────┘
 
 [31m   # [39m[31m failure        [39m[31m detail                                                                                                                                                                  [39m

@@ -74,6 +74,10 @@ if (!$esPruebaIntegracion) {
             }
         ');
     }
+    // NOTA: el stub de Notificacion se retiró porque secuestraba el modelo real
+    // (su enviar() exigia 6 argumentos sin defaults) y rompia
+    // NotificacionIntegracionTest cuando la corrida menciona "Integration".
+    // Con las bases sis_*_test presentes, el modelo real funciona sin stubs.
 }
 
 // 4. Cargar autoloader
@@ -128,6 +132,12 @@ spl_autoload_register(function ($class) {
 
 
 require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+// Constante RAIZ usada por los modelos (procesarFoto) y por las pruebas QA
+// (rutas de fixtures); el bootstrap anterior la definia y las pruebas la esperan.
+if (!defined('RAIZ')) {
+    define('RAIZ', str_replace('\\', '/', dirname(__DIR__)) . '/');
+}
 
 $raiz = dirname(__DIR__);
 $entorno = $_ENV['APP_ENV'] ?? getenv('APP_ENV') ?: 'desarrollo';

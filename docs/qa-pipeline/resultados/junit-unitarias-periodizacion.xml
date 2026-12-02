@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="Tests\Unit\PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" tests="8" assertions="11" errors="0" warnings="0" failures="6" skipped="0" time="0.110181">
-    <testcase name="testValidarConIdTemporadaArrayDebeRegistrarErrorNoLanzarTypeError" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="74" assertions="1" time="0.016443">
+  <testsuite name="Tests\Unit\PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" tests="8" assertions="11" errors="0" warnings="0" failures="6" skipped="0" time="0.234731">
+    <testcase name="testValidarConIdTemporadaArrayDebeRegistrarErrorNoLanzarTypeError" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="74" assertions="1" time="0.046997">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testValidarConIdTemporadaArrayDebeRegistrarErrorNoLanzarTypeError
 BUG-PER-01: validarDatosMacrociclo() con id_temporada tipo array crashea: [TypeError] GrupoProyecto\SisBiomec\modelo\Periodizacion::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php on line 44
-Failed asserting that TypeError Object &amp;0000000071e10388000000002cc6a073 (
+Failed asserting that TypeError Object &amp;000000002f776be8000000006c5b575c (
     'message' =&gt; 'GrupoProyecto\SisBiomec\modelo\Periodizacion::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php on line 44'
     'string' =&gt; ''
     'code' =&gt; 0
@@ -15,17 +15,17 @@ Failed asserting that TypeError Object &amp;0000000071e10388000000002cc6a073 (
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:84</failure>
     </testcase>
-    <testcase name="testMacrocicloDeMilAnosDebeSerRechazado" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="96" assertions="1" time="0.026280">
+    <testcase name="testMacrocicloDeMilAnosDebeSerRechazado" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="96" assertions="1" time="0.020772">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testMacrocicloDeMilAnosDebeSerRechazado
 BUG-PER-02: un macrociclo 2026-01-01 a 2999-12-31 (973 anos) pasa la validacion sin errores.
 Failed asserting that an array has the key 'fecha_fin'.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:106</failure>
     </testcase>
-    <testcase name="testRegistrarMacrocicloConDatosIncompletosDebeValidarYSinWarnings" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="118" assertions="1" time="0.003999">
+    <testcase name="testRegistrarMacrocicloConDatosIncompletosDebeValidarYSinWarnings" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="118" assertions="1" time="0.014944">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testRegistrarMacrocicloConDatosIncompletosDebeValidarYSinWarnings
 BUG-PER-03: registrarMacrociclo() con datos incompletos revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "fecha_inicio"
-Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;0000000071e10251000000002cc6a073 (
+Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000002f776a31000000006c5b575c (
     'serializableTrace' =&gt; Array &amp;0 (
         0 =&gt; Array &amp;1 (
             'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php'
@@ -120,28 +120,28 @@ Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;0000000071e102
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:133</failure>
     </testcase>
-    <testcase name="testEliminarMesocicloInexistenteNoDebeReportarExito" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="145" assertions="1" time="0.005197">
+    <testcase name="testEliminarMesocicloInexistenteNoDebeReportarExito" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="145" assertions="1" time="0.002704">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testEliminarMesocicloInexistenteNoDebeReportarExito
 BUG-PER-04: eliminarMesociclo(999999999) retorno true sin haber eliminado ninguna fila (falso exito).
 Failed asserting that true is false.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:151</failure>
     </testcase>
-    <testcase name="testConfigConPorcentajesImposiblesDebeSerRechazada" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="162" assertions="2" time="0.025425">
+    <testcase name="testConfigConPorcentajesImposiblesDebeSerRechazada" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="162" assertions="2" time="0.084075">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testConfigConPorcentajesImposiblesDebeSerRechazada
 BUG-PER-05: generarPlanPeriodizacion() acepto pct_realizacion=101 (55+28+101=184%) y genero un plan: {"acumulacion_generado":7.7,"transmutacion_generado":30.8,"realizacion_generado":100,"deload_generado":0}
 Failed asserting that true is identical to false.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:178</failure>
     </testcase>
-    <testcase name="testReglasDeDuracionMinimaDebenSerConsistentes" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="191" assertions="3" time="0.027443">
+    <testcase name="testReglasDeDuracionMinimaDebenSerConsistentes" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="191" assertions="3" time="0.020928">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testReglasDeDuracionMinimaDebenSerConsistentes
 BUG-PER-06: inconsistencia de reglas — validarDatosMacrociclo() acepta 21 dias (3 semanas) pero generarPlanPeriodizacion() lo rechaza: "Minimo 4 semanas requeridas para periodizacion."
 Failed asserting that false is identical to true.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:208</failure>
     </testcase>
-    <testcase name="testControlTransicionConIdInexistenteRetornaFalse" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="216" assertions="1" time="0.002931"/>
-    <testcase name="testControlValidacionMacrocicloValidoSinErrores" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="227" assertions="1" time="0.002463"/>
+    <testcase name="testControlTransicionConIdInexistenteRetornaFalse" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="216" assertions="1" time="0.028293"/>
+    <testcase name="testControlValidacionMacrocicloValidoSinErrores" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php" line="227" assertions="1" time="0.016018"/>
   </testsuite>
 </testsuites>

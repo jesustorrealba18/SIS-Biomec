@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="Tests\Unit\AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" tests="14" assertions="19" errors="0" warnings="0" failures="13" skipped="0" time="0.250336">
-    <testcase name="testGuardarSinSetDatosNoDebeEmitirWarningNiIntentarInsertar" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="138" assertions="1" time="0.019854">
+  <testsuite name="Tests\Unit\AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" tests="14" assertions="19" errors="0" warnings="0" failures="13" skipped="0" time="1.020919">
+    <testcase name="testGuardarSinSetDatosNoDebeEmitirWarningNiIntentarInsertar" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="138" assertions="1" time="0.468241">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testGuardarSinSetDatosNoDebeEmitirWarningNiIntentarInsertar
 BUG-01: guardar() sin setDatos() previo revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "token_asistencia"
-Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000003813afec000000006dea5b34 (
+Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000001a6ba7bb000000002e045dd6 (
     'serializableTrace' =&gt; Array &amp;0 (
         0 =&gt; Array &amp;1 (
             'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
@@ -106,24 +106,24 @@ Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000003813af
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:149</failure>
     </testcase>
-    <testcase name="testGuardarNoDebePersistirUnAtletaConTelefonoInvalido" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="161" assertions="2" time="0.009651">
+    <testcase name="testGuardarNoDebePersistirUnAtletaConTelefonoInvalido" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="161" assertions="2" time="0.063226">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testGuardarNoDebePersistirUnAtletaConTelefonoInvalido
 BUG-02: guardar() retorno true con errores de validacion activos y persistio un telefono invalido en la BD.
 Failed asserting that true is false.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:170</failure>
     </testcase>
-    <testcase name="testSetCampoNoDebePermitirAlmacenarXssEnTelefono" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="180" assertions="3" time="0.016161">
+    <testcase name="testSetCampoNoDebePermitirAlmacenarXssEnTelefono" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="180" assertions="3" time="0.124106">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testSetCampoNoDebePermitirAlmacenarXssEnTelefono
 BUG-03: XSS ALMACENADO — la BD guarda "&lt;b&gt;HACK&lt;/b&gt;123" (HTML crudo inyectado via setCampo()+guardar()).
 Failed asserting that '&lt;b&gt;HACK&lt;/b&gt;123' does not contain "&lt;b&gt;".
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:197</failure>
     </testcase>
-    <testcase name="testSetDatosConArrayEnCedulaDebeRegistrarErrorNoLanzarTypeError" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="211" assertions="1" time="0.020783">
+    <testcase name="testSetDatosConArrayEnCedulaDebeRegistrarErrorNoLanzarTypeError" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="211" assertions="1" time="0.035529">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testSetDatosConArrayEnCedulaDebeRegistrarErrorNoLanzarTypeError
 BUG-04: setDatos() crashea con input de tipo array: [TypeError] GrupoProyecto\SisBiomec\modelo\Atleta::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php on line 76
-Failed asserting that TypeError Object &amp;000000003813af38000000006dea5b34 (
+Failed asserting that TypeError Object &amp;000000001a6ba76f000000002e045dd6 (
     'message' =&gt; 'GrupoProyecto\SisBiomec\modelo\Atleta::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php on line 76'
     'string' =&gt; ''
     'code' =&gt; 0
@@ -134,31 +134,31 @@ Failed asserting that TypeError Object &amp;000000003813af38000000006dea5b34 (
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:221</failure>
     </testcase>
-    <testcase name="testIdCategoriaNoNumericoDebeGenerarErrorDeValidacion" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="233" assertions="1" time="0.017582">
+    <testcase name="testIdCategoriaNoNumericoDebeGenerarErrorDeValidacion" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="233" assertions="1" time="0.019272">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testIdCategoriaNoNumericoDebeGenerarErrorDeValidacion
 BUG-05: id_categoria="abc" pasa la validacion sin ser numerico.
 Failed asserting that an array has the key 'id_categoria'.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:240</failure>
     </testcase>
-    <testcase name="testActualizarConIdDesbordadoDebeRegistrarErrorExplicativo" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="251" assertions="2" time="0.018425">
+    <testcase name="testActualizarConIdDesbordadoDebeRegistrarErrorExplicativo" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="251" assertions="2" time="0.055779">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testActualizarConIdDesbordadoDebeRegistrarErrorExplicativo
 BUG-06: fallo de actualizar() por id desbordado no deja ningun error registrado (fallo silencioso).
 Failed asserting that an array is not empty.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:264</failure>
     </testcase>
-    <testcase name="testEliminarIdInexistenteNoDebeReportarExito" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="274" assertions="1" time="0.039954">
+    <testcase name="testEliminarIdInexistenteNoDebeReportarExito" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="274" assertions="1" time="0.030308">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testEliminarIdInexistenteNoDebeReportarExito
 BUG-07: eliminar(999999999) retorno true sin haber desactivado ninguna fila (falso exito).
 Failed asserting that true is false.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:280</failure>
     </testcase>
-    <testcase name="testProcesarFotoConArrayVacioNoDebeEmitirWarnings" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="291" assertions="1" time="0.014560">
+    <testcase name="testProcesarFotoConArrayVacioNoDebeEmitirWarnings" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="291" assertions="1" time="0.030278">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testProcesarFotoConArrayVacioNoDebeEmitirWarnings
 BUG-08: procesarFoto([]) revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "error"
-Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000003813af2b000000006dea5b34 (
+Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000001a6ba77c000000002e045dd6 (
     'serializableTrace' =&gt; Array &amp;0 (
         0 =&gt; Array &amp;1 (
             'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
@@ -253,10 +253,10 @@ Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000003813af
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:301</failure>
     </testcase>
-    <testcase name="testProcesarFotoSinClaveSizeNoDebeEmitirWarnings" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="312" assertions="1" time="0.006508">
+    <testcase name="testProcesarFotoSinClaveSizeNoDebeEmitirWarnings" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="312" assertions="1" time="0.022275">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testProcesarFotoSinClaveSizeNoDebeEmitirWarnings
 BUG-09: procesarFoto() sin clave "size" revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "size"
-Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000003813af2e000000006dea5b34 (
+Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000001a6ba779000000002e045dd6 (
     'serializableTrace' =&gt; Array &amp;0 (
         0 =&gt; Array &amp;1 (
             'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
@@ -351,34 +351,34 @@ Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000003813af
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:328</failure>
     </testcase>
-    <testcase name="testProcesarFotoNoDebeBorrarArchivosFueraDelDirectorioDeFotos" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="339" assertions="1" time="0.022773">
+    <testcase name="testProcesarFotoNoDebeBorrarArchivosFueraDelDirectorioDeFotos" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="339" assertions="1" time="0.056525">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testProcesarFotoNoDebeBorrarArchivosFueraDelDirectorioDeFotos
 BUG-10: procesarFoto() BORRO un archivo fuera de assets/uploads/fotos/ (unlink sin validar ruta; con "../" permite borrado arbitrario en el servidor).
 Failed asserting that file "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Atleta/tmp-victima-unlink.txt" exists.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:359</failure>
     </testcase>
-    <testcase name="testTelefonoCompuestoSoloDeSimbolosDebeSerRechazado" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="369" assertions="1" time="0.024893">
+    <testcase name="testTelefonoCompuestoSoloDeSimbolosDebeSerRechazado" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="369" assertions="1" time="0.040469">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testTelefonoCompuestoSoloDeSimbolosDebeSerRechazado
 BUG-11: telefono="+++++++" (sin un solo digito) pasa la validacion.
 Failed asserting that an array has the key 'telefono'.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:376</failure>
     </testcase>
-    <testcase name="testFechaNacimientoAnio1900DebeSerRechazadaPorEdadImposible" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="387" assertions="1" time="0.014566">
+    <testcase name="testFechaNacimientoAnio1900DebeSerRechazadaPorEdadImposible" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="387" assertions="1" time="0.029370">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testFechaNacimientoAnio1900DebeSerRechazadaPorEdadImposible
 BUG-12: fecha_nacimiento=1900-01-01 (126 anos) pasa la validacion; la regla edadMaxima() existe en el trait pero jamas se invoca.
 Failed asserting that an array has the key 'fecha_nacimiento'.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:394</failure>
     </testcase>
-    <testcase name="testFechaRegistroClubAnteriorAlNacimientoDebeSerRechazada" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="412" assertions="1" time="0.016117">
+    <testcase name="testFechaRegistroClubAnteriorAlNacimientoDebeSerRechazada" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="412" assertions="1" time="0.015566">
       <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testFechaRegistroClubAnteriorAlNacimientoDebeSerRechazada
 BUG-14: registro en el club (1901) anterior al nacimiento (2010) pasa la validacion.
 Failed asserting that an array has the key 'fecha_registro_club'.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:422</failure>
     </testcase>
-    <testcase name="testControlGuardarDatosValidosRetornaTrue" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="432" assertions="2" time="0.008509"/>
+    <testcase name="testControlGuardarDatosValidosRetornaTrue" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php" line="432" assertions="2" time="0.029973"/>
   </testsuite>
 </testsuites>

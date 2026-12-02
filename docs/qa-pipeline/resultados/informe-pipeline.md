@@ -1,20 +1,20 @@
 # INFORME DEL PIPELINE — SIS-Biomec QA
 
-- **Fecha:** 2026-11-27 03:40:22
+- **Fecha:** 2026-11-27 12:56:00
 - **Motor:** Jenkins (7 jobs freestyle XML encadenados, workspace C:\xampp\htdocs\SIS-Biomec)
 - **Politica:** reportar todo (el pipeline no se detiene ante fallos; los documenta)
-- **Duracion total:** 110.3 s
+- **Duracion total:** 92.6 s
 - **Resultado global:** INESTABLE_DEFECTOS_DOCUMENTADOS
 
 | Stage | Estado | Duracion (s) |
 |---|---|---|
-| 00 Setup | SUCCESS | 0.4 |
-| 01 Unitarias | WITH_FINDINGS | 1.5 |
-| 02 Humo | SUCCESS | 1.5 |
-| 03 Integracion | WITH_FINDINGS | 20.4 |
-| 04 UI | SUCCESS | 31 |
-| 05 Limpieza | SUCCESS | 0.3 |
-| 06 Reporte | SUCCESS | 0.2 |
+| 00 Setup | SUCCESS | 0.3 |
+| 01 Unitarias | WITH_FINDINGS | 4.1 |
+| 02 Humo | SUCCESS | 2 |
+| 03 Integracion | WITH_FINDINGS | 24.8 |
+| 04 UI | SUCCESS | 29.1 |
+| 05 Limpieza | SUCCESS | 0.4 |
+| 06 Reporte | NO_EJECUTADO | 0 |
 
 | Suite | Pruebas | Fallos | Errores |
 |---|---|---|---|

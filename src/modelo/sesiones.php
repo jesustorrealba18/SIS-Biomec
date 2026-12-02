@@ -84,19 +84,9 @@ public function __construct(?string $dbName = null) {
             $this->fechaValida($fecha, 'fecha');
 
             if ($fecha < date('Y-m-d')) {
-                $permitir = false;
-
-                if ($excluirId !== null) {
-                    try {
-                        $conex = $this->getConex1();
-                        $stmt = $conex->prepare("SELECT fecha FROM sesiones WHERE id_sesion = :id");
-                        $stmt->execute([':id' => (int)$excluirId]);
-                        $fechaOriginal = $stmt->fetchColumn();
-                        $permitir = ($fechaOriginal !== false && $fechaOriginal === $fecha);
-                    } catch (PDOException $e) {
-                        error_log("Error verificando fecha original: " . $e->getMessage());
-                    }
-                }
+                // Al EDITAR (excluirId presente) se permite mantener/mover a una
+                // fecha pasada: la restricción de fechas pasadas aplica al REGISTRO.
+                $permitir = ($excluirId !== null);
 
                 if (!$permitir) {
                     $this->agregarError('fecha', 'No se permite planificar sesiones para fechas pasadas.');

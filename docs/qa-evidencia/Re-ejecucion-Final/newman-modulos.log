@@ -1,0 +1,221 @@
+newman
+
+SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion)
+
+□ 00 Sesion y Auth
+└ S1 Login admin QA (establece sesion)
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 56.77kB, 160ms]
+  √  S1: login QA responde sin error de credenciales
+
+□ 01 Atleta
+└ A1 GET listar (wiring modelo-controlador-BD)
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=listar [200 OK, 35.05kB, 48ms]
+  √  A1: listar responde 200 JSON array
+
+└ A2 GET categorias (catalogo FK vivo)
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 48ms]
+  √  A2: categorias trae datos
+
+└ A3 POST guardar valido (camino feliz integracion completa)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.2kB, 65ms]
+  √  A3: atleta valido se registra (200 + success)
+
+└ A4 POST guardar cedula duplicada (restriccion UNIQUE integrada)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.23kB, 33ms]
+  √  A4: cedula duplicada rechazada con warning de cedula
+
+└ A5 CONCURRENCIA: 2 INSERT simultaneos con la misma cedula
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=categorias [200 OK, 1.58kB, 18ms]
+  POST http://localhost/SIS-Biomec/index.php?p=atleta   POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.2kB, 69ms]
+[200 OK, 1.23kB, 100ms]
+  √  A5: exactamente 1 de los 2 INSERT concurrentes debe triunfar (UNIQUE cedula)
+
+└ A6 POST guardar sexo invalido (4xx semantico)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.21kB, 33ms]
+  √  A6: sexo invalido rechazado con warning de sexo
+
+└ A7 POST guardar cedula[] como array (input malformado)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.22kB, 34ms]
+  √  A7 (INT-01): campo array debe rechazarse con warning de validacion, no error interno
+
+└ A8 POST eliminar id inexistente (falso exito)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.2kB, 35ms]
+  √  A8 (INT-02): eliminar un id inexistente NO debe reportar success
+
+└ A9 GET obtener id inexistente (REST 404)
+  GET http://localhost/SIS-Biomec/index.php?p=atleta&accion=obtener&id=99999999 [404 Not Found, 1.19kB, 49ms]
+  √  A9 (INT-03): recurso inexistente debe responder 404, no 200 con null
+
+└ A10 POST guardar con payload de inyeccion SQL en cedula
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [200 OK, 1.25kB, 49ms]
+  √  A10: payload SQL rechazado por validacion (sin error interno)
+
+└ A11 POST guardar con foto maliciosa (PHP en .png)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta (node:14340) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[200 OK, 1.2kB, 48ms]
+  √  A11: la foto con codigo PHP debe ser rechazada
+  √  A11: el payload PHP no se ejecuto ni se reflejo
+
+□ 02 TestFisico
+└ T1 GET listarTiposTests
+  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=listarTiposTests [200 OK, 3.22kB, 32ms]
+  √  T1: catalogo de tipos trae datos
+
+└ T2 GET obtenerVariables
+  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=obtenerVariables&id_tipo_test=1 [200 OK, 1.58kB, 33ms]
+  √  T2: variables del tipo trae datos
+
+└ T3 POST registrar valido (integracion valores_test)
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.2kB, 38ms]
+  √  T3: test fisico valido se registra
+  √  T3: el response no devuelve el id creado (hallazgo API)
+
+└ T4 POST registrar valor NO numerico (corrupcion de datos)
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.22kB, 48ms]
+  √  T4 (INT-04): un valor no numerico debe ser rechazado, no guardarse como 0.00
+
+└ T5 POST registrar estado[] como array (entrada malformada)
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.22kB, 17ms]
+  √  T5 (INT-05): input malformado no debe producir HTTP 5xx
+
+└ T6 POST registrar sin tipo de test
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.25kB, 35ms]
+  √  T6: sin tipo de test responde warning tipo_test
+
+└ T7 GET obtenerDetalle id inexistente (REST 404)
+  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=obtenerDetalle&id=999999999 [404 Not Found, 1.2kB, 47ms]
+  √  T7 (INT-06): detalle inexistente debe responder 404, no 200 con null
+
+└ T8 POST accion inexistente (metodo no soportado)
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [400 Bad Request, 1.16kB, 35ms]
+  √  T8 (INT-07): accion desconocida debe responder 4xx, no 200
+
+└ T9 GET listarTests (readback del registro de T3)
+  GET http://localhost/SIS-Biomec/index.php?p=testFisico&accion=listarTests&id_atleta=1 [200 OK, 2.99kB, 36ms]
+  √  T9: el registro QAPM de T3 aparece en listarTests
+
+└ T10 POST eliminar registro propio (limpieza)
+  POST http://localhost/SIS-Biomec/index.php?p=testFisico [200 OK, 1.15kB, 65ms]
+  √  T10: el registro de prueba se elimina
+
+□ 03 ObservacionTecnica
+└ O1 GET listarAspectosTecnicos
+  GET http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas&accion=listarAspectosTecnicos [200 OK, 3.68kB, 50ms]
+  √  O1: catalogo de aspectos trae datos
+
+└ O2 POST registrar valida (camino feliz)
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.2kB, 80ms]
+  √  O2: observacion valida se registra
+
+└ O3 POST registrar calificacion 0 (fuera de escala)
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.23kB, 33ms]
+  √  O3 (INT-08): calificacion 0 debe rechazarse (escala 1-5)
+
+└ O4 POST registrar texto con HTML (XSS almacenado)
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.25kB, 34ms]
+  √  O4 (INT-09): HTML crudo no debe aceptarse como texto
+
+└ O5 GET listarObservaciones (readback del XSS)
+  GET http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas&accion=listarObservaciones&id_atleta=1 [200 OK, 14.17kB, 33ms]
+  √  O5 (INT-09): el HTML crudo NO debe aparecer en las respuestas de la API
+
+└ O6 POST eliminar observacion propia (limpieza)
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.15kB, 49ms]
+  √  O6: la observacion de prueba se elimina
+
+└ O7 POST actualizar id inexistente
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.21kB, 32ms]
+  √  O7: actualizar observacion inexistente responde error
+
+└ O8 POST eliminar id=0
+  POST http://localhost/SIS-Biomec/index.php?p=observacionesTecnicas [200 OK, 1.18kB, 50ms]
+  √  O8: eliminar con id=0 responde error
+
+□ 04 Periodizacion
+└ P1 GET obtenerTemporadas
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerTemporadas [200 OK, 1.36kB, 32ms]
+  √  P1: temporadas trae datos
+
+└ P2 GET obtenerGrupos
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerGrupos [200 OK, 1.75kB, 49ms]
+  √  P2: grupos trae datos
+
+└ P3 POST guardar macrociclo valido
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 66ms]
+  √  P3: macrociclo valido se registra
+
+└ P4 GET listarMacrociclos (readback + id)
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=listarMacrociclos [200 OK, 6.06kB, 48ms]
+  √  P4: el macrociclo QAPM aparece en el listado
+
+└ P5 POST generarPeriodizacion (config por defecto)
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 2.21kB, 65ms]
+  √  P5: el plan ATR se genera con exito
+
+└ P6 GET obtenerDetalle (consistencia fases-mesociclos-microciclos)
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=obtenerDetalle&id=85 [200 OK, 5.42kB, 43ms]
+  √  P6: el detalle trae la jerarquia completa del plan
+
+└ P7 POST guardar macrociclo del ano 2999 (sin tope de fecha)
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.25kB, 48ms]
+  √  P7 (INT-10): un macrociclo de 973 anos debe ser rechazado por la validacion
+
+└ P8 POST generarPeriodizacion pct_realizacion=101 (config imposible)
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.25kB, 33ms]
+  √  P8 (INT-11): config con 184% de distribucion debe ser rechazada
+
+└ P9 POST actualizarEstado transicion invalida (maquina de estados)
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 37ms]
+  √  P9: transicion invalida (mismo estado) responde error
+
+└ P10 POST eliminarMesociclo id inexistente (falso exito)
+  POST http://localhost/SIS-Biomec/index.php?p=periodizacion [200 OK, 1.2kB, 18ms]
+  √  P10 (INT-12): eliminar mesociclo inexistente NO debe reportar success
+
+└ P11 GET listarMacrociclos (tiempo de respuesta / timeout)
+  GET http://localhost/SIS-Biomec/index.php?p=periodizacion&accion=listarMacrociclos [200 OK, 6.07kB, 19ms]
+  √  P11: el listado responde en menos de 5s (sin timeouts)
+
+□ 99 RBAC negativo y credenciales invalidas
+└ R0 Logout (cierra la sesion admin del jar)
+  GET http://localhost/SIS-Biomec/index.php?p=salir [200 OK, 6.03kB, 29ms]
+  √  R0: el logout responde y la sesion queda cerrada
+
+└ S2 Login password invalida (sin sesion activa)
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 6.24kB, 66ms]
+  √  S2: credenciales invalidas muestran error
+  √  S2: no se emite sesion valida ante fallo
+
+└ R1 Login usuario QA sin permisos
+  POST http://localhost/SIS-Biomec/index.php?p=login [200 OK, 40.8kB, 113ms]
+  √  R1: el usuario sin permisos puede autenticarse
+
+└ R2 GET atleta con usuario sin permisos (403)
+  GET http://localhost/SIS-Biomec/index.php?p=atleta [403 Forbidden, 4.4kB, 16ms]
+  √  R2: pagina privada bloqueada con 403 sin permisos
+
+└ R3 POST guardar atleta con usuario sin permisos (403)
+  POST http://localhost/SIS-Biomec/index.php?p=atleta [403 Forbidden, 4.4kB, 16ms]
+  √  R3: escritura bloqueada con 403 sin permisos (no basta enviar el POST)
+  √  R3: ninguna fila debe crearse (verificado en limpieza del informe)
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                48 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                46 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 2 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                50 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 6.1s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 184.57kB (approx)                          │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 46ms [min: 16ms, max: 160ms, s.d.: 25ms] │
+└─────────────────────────────────────────────────────────────────┘

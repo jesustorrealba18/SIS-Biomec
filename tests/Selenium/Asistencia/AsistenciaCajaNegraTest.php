@@ -4,8 +4,6 @@ namespace Tests\Selenium\Asistencia;
 
 use Facebook\WebDriver\WebDriverBy;
 use Facebook\WebDriver\WebDriverExpectedCondition;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\Attributes\TestDox;
 use Tests\Selenium\BaseSeleniumTestCase;
 use Tests\Selenium\Pages\AsistenciaPage;
 
@@ -22,9 +20,9 @@ class AsistenciaCajaNegraTest extends BaseSeleniumTestCase
         $this->driver->executeScript('sessionStorage.clear();');
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-03.01: Atleta QR + Presente bloquea los 3 botones manuales con candado y disabled')]
-    public function cp_cn_03_01_atleta_qr_presente_bloquea_tres_botones_manuales(): void
+    public function test_cp_cn_03_01_atleta_qr_presente_bloquea_tres_botones_manuales(): void
     {
         $this->page->configurarEntornoMock(
             [
@@ -72,9 +70,9 @@ class AsistenciaCajaNegraTest extends BaseSeleniumTestCase
         }
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-03.02: Cancelar UI.pedirJustificacion() en Justificado no envía request al servidor')]
-    public function cp_cn_03_02_cancelar_justificacion_no_envia_peticion_al_servidor(): void
+    public function test_cp_cn_03_02_cancelar_justificacion_no_envia_peticion_al_servidor(): void
     {
         $this->page->configurarEntornoMock(
             [
@@ -129,9 +127,9 @@ class AsistenciaCajaNegraTest extends BaseSeleniumTestCase
         );
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-03.03: Atleta Presente con tipo Manual mantiene habilitadas las opciones sin candado QR')]
-    public function cp_cn_03_03_atleta_manual_presente_no_aplica_inmutabilidad_qr(): void
+    public function test_cp_cn_03_03_atleta_manual_presente_no_aplica_inmutabilidad_qr(): void
     {
         $this->page->configurarEntornoMock(
             [
@@ -176,9 +174,9 @@ class AsistenciaCajaNegraTest extends BaseSeleniumTestCase
         );
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-03.04: Badge (QR) se muestra solo en tipo QR y se omite en tipo Manual')]
-    public function cp_cn_03_04_badge_qr_se_muestra_solo_en_tipo_qr(): void
+    public function test_cp_cn_03_04_badge_qr_se_muestra_solo_en_tipo_qr(): void
     {
         $this->page->configurarEntornoMock(
             [
@@ -268,9 +266,9 @@ $textoCeldaManual = (string) $this->driver->executeScript(
 $this->assertStringNotContainsString('(QR)', $textoCeldaManual);
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-03.05: Evaluar 100% de la lista (4/4) dispara Swal y redirige a Marcas con sesión')]
-    public function cp_cn_03_05_evaluar_cien_por_ciento_lista_dispara_swal_y_redirige_a_marcas(): void
+    public function test_cp_cn_03_05_evaluar_cien_por_ciento_lista_dispara_swal_y_redirige_a_marcas(): void
     {
         $this->page->configurarEntornoMock(
             [
@@ -311,9 +309,9 @@ $this->assertStringNotContainsString('(QR)', $textoCeldaManual);
         );
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-03.06: Boundary evaluar 3 de 4 atletas (lista parcial) NO dispara el Swal de redirección')]
-    public function cp_cn_03_06_lista_parcial_tres_de_cuatro_no_dispara_swal(): void
+    public function test_cp_cn_03_06_lista_parcial_tres_de_cuatro_no_dispara_swal(): void
     {
         $this->page->configurarEntornoMock(
             [
@@ -342,9 +340,9 @@ $this->assertStringNotContainsString('(QR)', $textoCeldaManual);
         );
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-03.07: Sesión sin atletas activos (0 convocados) muestra mensaje vacío y bloquea el Swal')]
-    public function cp_cn_03_07_sesion_sin_atletas_activos_muestra_mensaje_vacio_y_no_dispara_swal(): void
+    public function test_cp_cn_03_07_sesion_sin_atletas_activos_muestra_mensaje_vacio_y_no_dispara_swal(): void
     {
         $this->page->configurarEntornoMock(
             [
@@ -370,9 +368,9 @@ $this->assertStringNotContainsString('(QR)', $textoCeldaManual);
         $this->assertSame(['total' => '0', 'presentes' => '0', 'ausentes' => '0'], $this->page->obtenerStats());
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-03.08: Recargar la página (F5) tras visualizar el Swal no lo vuelve a disparar (sessionStorage)')]
-    public function cp_cn_03_08_recargar_pagina_no_vuelve_a_mostrar_swal_lista_completada(): void
+    public function test_cp_cn_03_08_recargar_pagina_no_vuelve_a_mostrar_swal_lista_completada(): void
     {
         $sesiones = [
             ['id_sesion' => 101, 'grupo_nombre' => 'Juvenil A', 'fecha' => '2026-12-01', 'estado' => 'Parcial']
@@ -414,9 +412,9 @@ $this->assertStringNotContainsString('(QR)', $textoCeldaManual);
         );
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-03.09: Intentar activar cámara sin sesión seleccionada muestra advertencia y no enciende cámara')]
-    public function cp_cn_03_09_activar_camara_sin_sesion_muestra_advertencia_y_no_activa_escaner(): void
+    public function test_cp_cn_03_09_activar_camara_sin_sesion_muestra_advertencia_y_no_activa_escaner(): void
     {
         $this->page->clickActivarCamara();
 
@@ -431,9 +429,9 @@ $this->assertStringNotContainsString('(QR)', $textoCeldaManual);
         );
     }
 
-    #[Test]
+    /** @test */
     #[TestDox('CP-CN-03.10: Cambiar de sesión A a sesión B limpia tabla, apaga cámara activa y recalcula stats')]
-    public function cp_cn_03_10_cambiar_de_sesion_limpia_tabla_apaga_camara_y_recalcula_stats(): void
+    public function test_cp_cn_03_10_cambiar_de_sesion_limpia_tabla_apaga_camara_y_recalcula_stats(): void
     {
         $this->page->configurarEntornoMock(
             [

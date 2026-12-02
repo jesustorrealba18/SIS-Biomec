@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         cacheResult="false">
+    <!--
+        CONFIG "REAL": ejecuta los modulos cuyas pruebas mezclan un PDO propio
+        contra la BD de DESARROLLO (sis_natacion) con la conexion del modelo.
+        NO define APP_ENV=testing, por lo que los modelos resuelven la BD de
+        .env (desarrollo) y todo el modulo opera sobre la misma base.
+
+        Uso:  vendor\bin\phpunit -c phpunit-modulos-real.xml
+        Requisitos: semilla aplicada a sis_natacion
+        (docs/qa-pipeline/seed-bd-pruebas.sql) y migraciones 009/010 aplicadas.
+    -->
+    <testsuites>
+        <testsuite name="Modulos-Real-Integration">
+            <directory>tests/Integration/Antropometria</directory>
+            <directory>tests/Integration/CargaBienestar</directory>
+            <directory>tests/Integration/Lesiones</directory>
+        </testsuite>
+        <testsuite name="Modulos-Real-Smoke">
+            <file>tests/Smoke/Antropometria/AntropometriaSmokeTest.php</file>
+            <file>tests/Smoke/Asistencia/AsistenciaSmokeTest.php</file>
+            <file>tests/Smoke/CargaBienestar/CargaBienestarSmokeTest.php</file>
+            <file>tests/Smoke/Lesiones/LesionesSmokeTest.php</file>
+            <file>tests/Smoke/Marcas/MarcasSmokeTest.php</file>
+        </testsuite>
+    </testsuites>
+    <php>
+        <env name="APP_ENV" value="desarrollo" force="true"/>
+    </php>
+</phpunit>

@@ -3,12 +3,12 @@ C:\xampp\htdocs\SIS-Biomec\docs\qa-selenium\selenium_ui_tests.py:2: SyntaxWarnin
 [OK]  UI-01 Acceso sin sesion redirige al login -> URL final: http://localhost/SIS-Biomec/index.php?p=login
 [OK]  UI-02 Login con password invalida muestra error -> Mensaje de credenciales incorrectas visible
 [OK]  UI-03 Login admin QA entra al inicio -> URL: http://localhost/SIS-Biomec/index.php?p=inicio
-[OK]  UI-04 Atleta: listado carga con datos -> Filas en tabla: 10 | 39 Registrados
+[OK]  UI-04 Atleta: listado carga con datos -> Filas en tabla: 10 | 0 Registrados
 [OK]  UI-05 Atleta: envio vacio dispara validacion visible -> Swal: 'Datos Incompletos o Inválidos' - El campo Cédula es obligatorio.
 - El campo Nombres es obligatorio.
 - El campo 
 [OK]  UI-06 Atleta: registro completo via interfaz -> Swal: 'Transacción Exitosa' Atleta registrado correctamente.
-[OK]  UI-07 Atleta: el nuevo atleta aparece en el listado -> Cedula V-76962502 visible en tabla
+[OK]  UI-07 Atleta: el nuevo atleta aparece en el listado -> Cedula V-20536312 visible en tabla
 [OK]  UI-08 TestFisico: pagina y tabla cargan -> Tabla #tablaTests presente
 [OK]  UI-09 TestFisico: envio vacio dispara validacion -> Swal: 'Datos Incompletos' Corrige lo siguiente:
 

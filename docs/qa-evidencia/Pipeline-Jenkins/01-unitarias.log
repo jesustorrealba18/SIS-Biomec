@@ -3,13 +3,13 @@ PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
 FFFFFError en Atleta::actualizarAtleta(): SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`sis_natacion`.`atleta_datos_medicos`, CONSTRAINT `fk_dm_atleta` FOREIGN KEY (`id_atleta`) REFERENCES `atletas` (`id_atleta`) ON DELETE CASCADE)
 FFFFFFFF.                                                    14 / 14 (100%)
 
-Time: 00:00.287, Memory: 8.00 MB
+Time: 00:01.531, Memory: 8.00 MB
 
 There were 13 failures:
 
 1) Tests\Unit\AtletaCasosEsquinaQATest::testGuardarSinSetDatosNoDebeEmitirWarningNiIntentarInsertar
 BUG-01: guardar() sin setDatos() previo revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "token_asistencia"
-Failed asserting that PHPUnit\Framework\Error\Warning Object &000000003813afec000000006dea5b34 (
+Failed asserting that PHPUnit\Framework\Error\Warning Object &000000001a6ba7bb000000002e045dd6 (
     'serializableTrace' => Array &0 (
         0 => Array &1 (
             'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
@@ -125,7 +125,7 @@ C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:197
 
 4) Tests\Unit\AtletaCasosEsquinaQATest::testSetDatosConArrayEnCedulaDebeRegistrarErrorNoLanzarTypeError
 BUG-04: setDatos() crashea con input de tipo array: [TypeError] GrupoProyecto\SisBiomec\modelo\Atleta::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php on line 76
-Failed asserting that TypeError Object &000000003813af38000000006dea5b34 (
+Failed asserting that TypeError Object &000000001a6ba76f000000002e045dd6 (
     'message' => 'GrupoProyecto\SisBiomec\modelo\Atleta::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php on line 76'
     'string' => ''
     'code' => 0
@@ -156,7 +156,7 @@ C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:280
 
 8) Tests\Unit\AtletaCasosEsquinaQATest::testProcesarFotoConArrayVacioNoDebeEmitirWarnings
 BUG-08: procesarFoto([]) revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "error"
-Failed asserting that PHPUnit\Framework\Error\Warning Object &000000003813af2b000000006dea5b34 (
+Failed asserting that PHPUnit\Framework\Error\Warning Object &000000001a6ba77c000000002e045dd6 (
     'serializableTrace' => Array &0 (
         0 => Array &1 (
             'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
@@ -253,7 +253,7 @@ C:\xampp\htdocs\SIS-Biomec\tests\Unit\AtletaCasosEsquinaQATest.php:301
 
 9) Tests\Unit\AtletaCasosEsquinaQATest::testProcesarFotoSinClaveSizeNoDebeEmitirWarnings
 BUG-09: procesarFoto() sin clave "size" revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "size"
-Failed asserting that PHPUnit\Framework\Error\Warning Object &000000003813af2e000000006dea5b34 (
+Failed asserting that PHPUnit\Framework\Error\Warning Object &000000001a6ba779000000002e045dd6 (
     'serializableTrace' => Array &0 (
         0 => Array &1 (
             'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
@@ -379,13 +379,13 @@ PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
 FError en registrarTestBD: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'fecha' cannot be null
 FFFFFFFF.                                                        10 / 10 (100%)
 
-Time: 00:00.226, Memory: 6.00 MB
+Time: 00:00.389, Memory: 6.00 MB
 
 There were 9 failures:
 
 1) Tests\Unit\TestFisicoCasosEsquinaQATest::testEstadoComoArrayDebeRegistrarErrorNoLanzarTypeError
 BUG-TF-01: getRegistrarTest() con estado tipo array crashea: [TypeError] GrupoProyecto\SisBiomec\modelo\TestFisico::enEnum(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php on line 53
-Failed asserting that TypeError Object &0000000068481a99000000004a5dffcf (
+Failed asserting that TypeError Object &000000002bb31ff60000000067ef118f (
     'message' => 'GrupoProyecto\SisBiomec\modelo\TestFisico::enEnum(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php on line 53'
     'string' => ''
     'code' => 0
@@ -415,7 +415,7 @@ Failed asserting that true is false.
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:164
 
 5) Tests\Unit\TestFisicoCasosEsquinaQATest::testActualizacionSinCambiosNoDebeReportarRegistroInexistente
-BUG-TF-05: actualizar el registro existente #278 con los mismos valores retorno false con error "No se encontro el registro a actualizar." — rowCount()=0 se confunde con inexistencia.
+BUG-TF-05: actualizar el registro existente #287 con los mismos valores retorno false con error "No se encontro el registro a actualizar." — rowCount()=0 se confunde con inexistencia.
 Failed asserting that false is true.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:193
@@ -428,7 +428,7 @@ C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:216
 
 7) Tests\Unit\TestFisicoCasosEsquinaQATest::testNombreVariableComoArrayDebeRegistrarErrorNoLanzarTypeError
 BUG-TF-07: crearTipoPredefinido() con nombre_variable tipo array crashea: [TypeError] trim(): Argument #1 ($string) must be of type string, array given
-Failed asserting that TypeError Object &0000000068481b81000000004a5dffcf (
+Failed asserting that TypeError Object &000000002bb31eee0000000067ef118f (
     'message' => 'trim(): Argument #1 ($string) must be of type string, array given'
     'string' => ''
     'code' => 0
@@ -441,7 +441,7 @@ C:\xampp\htdocs\SIS-Biomec\tests\Unit\TestFisicoCasosEsquinaQATest.php:240
 
 8) Tests\Unit\TestFisicoCasosEsquinaQATest::testCrearTestPersonalizadoSinCreadorNoDebeEmitirWarningNiAceptarCero
 BUG-TF-08: crearTestPersonalizado() sin id_usuario_creador revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "id_usuario_creador"
-Failed asserting that PHPUnit\Framework\Error\Warning Object &0000000068481b8f000000004a5dffcf (
+Failed asserting that PHPUnit\Framework\Error\Warning Object &000000002bb31ee00000000067ef118f (
     'serializableTrace' => Array &0 (
         0 => Array &1 (
             'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php'
@@ -549,13 +549,13 @@ PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
 FFError en registrarObservacionBD: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'id_usuario' cannot be null
 FFFF.                                                             7 / 7 (100%)
 
-Time: 00:00.159, Memory: 6.00 MB
+Time: 00:00.236, Memory: 6.00 MB
 
 There were 6 failures:
 
 1) Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testTextoComoArrayDebeRegistrarErrorNoLanzarTypeError
 BUG-OT-01: getRegistrarObservacion() con observacion_texto tipo array crashea: [TypeError] GrupoProyecto\SisBiomec\modelo\ObservacionTecnica::longitud(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\ObservacionTecnica.php on line 61
-Failed asserting that TypeError Object &000000006886146200000000570c6020 (
+Failed asserting that TypeError Object &00000000582dc1a900000000783ef428 (
     'message' => 'GrupoProyecto\SisBiomec\modelo\ObservacionTecnica::longitud(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\ObservacionTecnica.php on line 61'
     'string' => ''
     'code' => 0
@@ -567,8 +567,8 @@ Failed asserting that TypeError Object &000000006886146200000000570c6020 (
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:74
 
 2) Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testTextoConHtmlNoDebeAlmacenarseCrudo
-BUG-OT-02: XSS ALMACENADO — la BD guarda "<b>HACK</b> QAOT-XSS-bf1c8414" (HTML crudo sin saneamiento).
-Failed asserting that '<b>HACK</b> QAOT-XSS-bf1c8414' does not contain "<b>".
+BUG-OT-02: XSS ALMACENADO — la BD guarda "<b>HACK</b> QAOT-XSS-83bcbf53" (HTML crudo sin saneamiento).
+Failed asserting that '<b>HACK</b> QAOT-XSS-83bcbf53' does not contain "<b>".
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:103
 
@@ -579,7 +579,7 @@ Failed asserting that an array has the key 'id_usuario'.
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:122
 
 4) Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testActualizacionSinCambiosNoDebeReportarObservacionInexistente
-BUG-OT-04: actualizar la observacion existente #217 con los mismos valores retorno false con error "No se encontro la observacion a actualizar." — rowCount()=0 se confunde con inexistencia.
+BUG-OT-04: actualizar la observacion existente #229 con los mismos valores retorno false con error "No se encontro la observacion a actualizar." — rowCount()=0 se confunde con inexistencia.
 Failed asserting that false is true.
 
 C:\xampp\htdocs\SIS-Biomec\tests\Unit\ObservacionTecnicaCasosEsquinaQATest.php:148
@@ -602,13 +602,13 @@ PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
 
 FFFFFF..                                                            8 / 8 (100%)
 
-Time: 00:00.134, Memory: 6.00 MB
+Time: 00:00.250, Memory: 6.00 MB
 
 There were 6 failures:
 
 1) Tests\Unit\PeriodizacionCasosEsquinaQATest::testValidarConIdTemporadaArrayDebeRegistrarErrorNoLanzarTypeError
 BUG-PER-01: validarDatosMacrociclo() con id_temporada tipo array crashea: [TypeError] GrupoProyecto\SisBiomec\modelo\Periodizacion::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php on line 44
-Failed asserting that TypeError Object &0000000071e10388000000002cc6a073 (
+Failed asserting that TypeError Object &000000002f776be8000000006c5b575c (
     'message' => 'GrupoProyecto\SisBiomec\modelo\Periodizacion::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php on line 44'
     'string' => ''
     'code' => 0
@@ -627,7 +627,7 @@ C:\xampp\htdocs\SIS-Biomec\tests\Unit\PeriodizacionCasosEsquinaQATest.php:106
 
 3) Tests\Unit\PeriodizacionCasosEsquinaQATest::testRegistrarMacrocicloConDatosIncompletosDebeValidarYSinWarnings
 BUG-PER-03: registrarMacrociclo() con datos incompletos revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "fecha_inicio"
-Failed asserting that PHPUnit\Framework\Error\Warning Object &0000000071e10251000000002cc6a073 (
+Failed asserting that PHPUnit\Framework\Error\Warning Object &000000002f776a31000000006c5b575c (
     'serializableTrace' => Array &0 (
         0 => Array &1 (
             'file' => 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php'

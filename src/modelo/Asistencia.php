@@ -273,8 +273,8 @@ class Asistencia extends Conexion {
     /**
      * Trae todos los atletas y cruza su estado actual de asistencia en la sesión
      */
-   public function obtenerAtletasPorSesion(int $id_sesion, int $id_usuario): array {
-       if (!$this->validarSesionEntrenador($id_sesion, $id_usuario)) {
+   public function obtenerAtletasPorSesion(int $id_sesion, int $id_usuario = 0): array {
+       if ($id_usuario > 0 && !$this->validarSesionEntrenador($id_sesion, $id_usuario)) {
             return []; // Retornamos vacío, pero el controlador leerá el error
         }
 

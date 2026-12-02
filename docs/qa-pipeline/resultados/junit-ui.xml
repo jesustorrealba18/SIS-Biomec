@@ -11,7 +11,7 @@
       <system-out>OK: URL: http://localhost/SIS-Biomec/index.php?p=inicio | Evidencia: 03-login-admin-inicio.png</system-out>
     </testcase>
     <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-04] Atleta: listado carga con datos" time="0">
-      <system-out>OK: Filas en tabla: 10 | 39 Registrados | Evidencia: 04-atleta-listado.png</system-out>
+      <system-out>OK: Filas en tabla: 10 | 0 Registrados | Evidencia: 04-atleta-listado.png</system-out>
     </testcase>
     <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-05] Atleta: envio vacio dispara validacion visible" time="0">
       <system-out>OK: Swal: &apos;Datos Incompletos o Inválidos&apos; - El campo Cédula es obligatorio.
@@ -22,7 +22,7 @@
       <system-out>OK: Swal: &apos;Transacción Exitosa&apos; Atleta registrado correctamente. | Evidencia: 08-atleta-registro-exitoso.png</system-out>
     </testcase>
     <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-07] Atleta: el nuevo atleta aparece en el listado" time="0">
-      <system-out>OK: Cedula V-76962502 visible en tabla | Evidencia: 09-atleta-fila-en-tabla.png</system-out>
+      <system-out>OK: Cedula V-20536312 visible en tabla | Evidencia: 09-atleta-fila-en-tabla.png</system-out>
     </testcase>
     <testcase classname="SISBiomec.Interfaz.Selenium" name="[UI-08] TestFisico: pagina y tabla cargan" time="0">
       <system-out>OK: Tabla #tablaTests presente | Evidencia: 10-testfisico-pagina.png</system-out>

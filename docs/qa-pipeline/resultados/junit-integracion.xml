@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion)" tests="46" time="2.076">
-  <testsuite name="00 Sesion y Auth / S1 Login admin QA (establece sesion)" id="b77942c8-c49a-4dbc-86ca-78f14f73d411" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.162">
-    <testcase name="S1: login QA responde sin error de credenciales" time="0.162" classname="00SesionYAuthS1LoginAdminQaEstableceSesion"/>
+<testsuites name="SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion)" tests="46" time="2.269">
+  <testsuite name="00 Sesion y Auth / S1 Login admin QA (establece sesion)" id="b9715bc5-59e6-4d9a-832b-8e4badd823d8" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.147">
+    <testcase name="S1: login QA responde sin error de credenciales" time="0.147" classname="00SesionYAuthS1LoginAdminQaEstableceSesion"/>
   </testsuite>
-  <testsuite name="01 Atleta / A1 GET listar (wiring modelo-controlador-BD)" id="fa7ebbee-2711-4d66-a77f-b5638237ce42" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.024">
-    <testcase name="A1: listar responde 200 JSON array" time="0.024" classname="01AtletaA1GetListarWiringModeloControladorBd"/>
+  <testsuite name="01 Atleta / A1 GET listar (wiring modelo-controlador-BD)" id="6f14e1fa-6e3c-4abb-a914-66910cbac890" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="A1: listar responde 200 JSON array" time="0.032" classname="01AtletaA1GetListarWiringModeloControladorBd"/>
   </testsuite>
-  <testsuite name="01 Atleta / A2 GET categorias (catalogo FK vivo)" id="4221d3fe-7e33-4fd9-a0c2-3dd9bf5f4d15" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.033">
-    <testcase name="A2: categorias trae datos" time="0.033" classname="01AtletaA2GetCategoriasCatalogoFkVivo"/>
+  <testsuite name="01 Atleta / A2 GET categorias (catalogo FK vivo)" id="8ab444ca-a209-4ab2-bbc6-8ab1979dd2b8" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.034">
+    <testcase name="A2: categorias trae datos" time="0.034" classname="01AtletaA2GetCategoriasCatalogoFkVivo"/>
   </testsuite>
-  <testsuite name="01 Atleta / A3 POST guardar valido (camino feliz integracion completa)" id="e109bcf2-b4be-4350-8a70-48ef9da100c9" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.053">
-    <testcase name="A3: atleta valido se registra (200 + success)" time="0.053" classname="01AtletaA3PostGuardarValidoCaminoFelizIntegracionCompleta"/>
+  <testsuite name="01 Atleta / A3 POST guardar valido (camino feliz integracion completa)" id="65a14e0b-3c17-4088-adf5-693a0409d064" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.070">
+    <testcase name="A3: atleta valido se registra (200 + success)" time="0.070" classname="01AtletaA3PostGuardarValidoCaminoFelizIntegracionCompleta"/>
   </testsuite>
-  <testsuite name="01 Atleta / A4 POST guardar cedula duplicada (restriccion UNIQUE integrada)" id="a22395cc-44ae-4b52-8c4b-c684a6755f8c" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.034">
-    <testcase name="A4: cedula duplicada rechazada con warning de cedula" time="0.034" classname="01AtletaA4PostGuardarCedulaDuplicadaRestriccionUniqueIntegrada"/>
+  <testsuite name="01 Atleta / A4 POST guardar cedula duplicada (restriccion UNIQUE integrada)" id="f835a953-67f4-4f7e-a5f3-08691d4a098a" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.031">
+    <testcase name="A4: cedula duplicada rechazada con warning de cedula" time="0.031" classname="01AtletaA4PostGuardarCedulaDuplicadaRestriccionUniqueIntegrada"/>
   </testsuite>
-  <testsuite name="01 Atleta / A5 CONCURRENCIA: 2 INSERT simultaneos con la misma cedula" id="c525daea-658e-4975-b222-7ba0826b8f37" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.067">
-    <testcase name="A5: exactamente 1 de los 2 INSERT concurrentes debe triunfar (UNIQUE cedula)" time="0.067" classname="01AtletaA5Concurrencia2InsertSimultaneosConLaMismaCedula"/>
+  <testsuite name="01 Atleta / A5 CONCURRENCIA: 2 INSERT simultaneos con la misma cedula" id="b28859e8-6c32-49ad-aa13-0baadc148790" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.072">
+    <testcase name="A5: exactamente 1 de los 2 INSERT concurrentes debe triunfar (UNIQUE cedula)" time="0.072" classname="01AtletaA5Concurrencia2InsertSimultaneosConLaMismaCedula"/>
   </testsuite>
-  <testsuite name="01 Atleta / A6 POST guardar sexo invalido (4xx semantico)" id="3ff85ac5-e28e-45a7-9a2c-4158e5339fb0" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.021">
-    <testcase name="A6: sexo invalido rechazado con warning de sexo" time="0.021" classname="01AtletaA6PostGuardarSexoInvalido4XxSemantico"/>
+  <testsuite name="01 Atleta / A6 POST guardar sexo invalido (4xx semantico)" id="16c7905c-36d1-4a3a-9502-d6b60b478bdd" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.034">
+    <testcase name="A6: sexo invalido rechazado con warning de sexo" time="0.034" classname="01AtletaA6PostGuardarSexoInvalido4XxSemantico"/>
   </testsuite>
-  <testsuite name="01 Atleta / A7 POST guardar cedula[] como array (input malformado)" id="5149bb5b-c719-4090-83d6-07438a48a368" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.019">
-    <testcase name="A7 (INT-01): campo array debe rechazarse con warning de validacion, no error interno" time="0.019" classname="01AtletaA7PostGuardarCedulaComoArrayInputMalformado">
+  <testsuite name="01 Atleta / A7 POST guardar cedula[] como array (input malformado)" id="92d8b677-d0ce-4986-ac56-a2b0c40ccb02" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.018">
+    <testcase name="A7 (INT-01): campo array debe rechazarse con warning de validacion, no error interno" time="0.018" classname="01AtletaA7PostGuardarCedulaComoArrayInputMalformado">
       <failure type="AssertionFailure" message="INT-01: el servidor respondio {&quot;status&quot;:&quot;error&quot;,&quot;message&quot;:&quot;Error interno del servidor.&quot;}: expected 'error' to equal 'warning'">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 01 Atleta / A7 POST guardar cedula[] como array (input malformado).]]>
         <![CDATA[Test description: A7 (INT-01): campo array debe rechazarse con warning de validacion, no error interno.]]>
@@ -35,11 +35,11 @@
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="01 Atleta / A8 POST eliminar id inexistente (falso exito)" id="4ffa662b-31a4-4897-ba7b-3f2198b8ea4e" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.048">
-    <testcase name="A8 (INT-02): eliminar un id inexistente NO debe reportar success" time="0.048" classname="01AtletaA8PostEliminarIdInexistenteFalsoExito">
+  <testsuite name="01 Atleta / A8 POST eliminar id inexistente (falso exito)" id="e70c603b-9b9f-4ca0-85d2-e97b0bc4aad6" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.037">
+    <testcase name="A8 (INT-02): eliminar un id inexistente NO debe reportar success" time="0.037" classname="01AtletaA8PostEliminarIdInexistenteFalsoExito">
       <failure type="AssertionFailure" message="INT-02: bug PER/ATL-07 via HTTP: {&quot;status&quot;:&quot;success&quot;,&quot;message&quot;:&quot;Atleta desactivado correctamente.&quot;}: expected 'success' to not equal 'success'">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 01 Atleta / A8 POST eliminar id inexistente (falso exito).]]>
         <![CDATA[Test description: A8 (INT-02): eliminar un id inexistente NO debe reportar success.]]>
@@ -49,11 +49,11 @@
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="01 Atleta / A9 GET obtener id inexistente (REST 404)" id="35ab24f9-abb4-464b-ab5a-a06bbabfa5ef" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.050">
-    <testcase name="A9 (INT-03): recurso inexistente debe responder 404, no 200 con null" time="0.050" classname="01AtletaA9GetObtenerIdInexistenteRest404">
+  <testsuite name="01 Atleta / A9 GET obtener id inexistente (REST 404)" id="e71478c5-e09e-4d64-a421-837a3652635b" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.019">
+    <testcase name="A9 (INT-03): recurso inexistente debe responder 404, no 200 con null" time="0.019" classname="01AtletaA9GetObtenerIdInexistenteRest404">
       <failure type="AssertionFailure" message="INT-03: respuesta = null: expected 200 to equal 404">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 01 Atleta / A9 GET obtener id inexistente (REST 404).]]>
         <![CDATA[Test description: A9 (INT-03): recurso inexistente debe responder 404, no 200 con null.]]>
@@ -63,28 +63,28 @@
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="01 Atleta / A10 POST guardar con payload de inyeccion SQL en cedula" id="6bde9989-5b50-4526-9840-acb1f237f5c2" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.034">
+  <testsuite name="01 Atleta / A10 POST guardar con payload de inyeccion SQL en cedula" id="200aead3-c43f-4e21-93a7-c6536888fb3f" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.034">
     <testcase name="A10: payload SQL rechazado por validacion (sin error interno)" time="0.034" classname="01AtletaA10PostGuardarConPayloadDeInyeccionSqlEnCedula"/>
   </testsuite>
-  <testsuite name="01 Atleta / A11 POST guardar con foto maliciosa (PHP en .png)" id="0e97ff64-3b62-4553-b0aa-13b42bdeb168" timestamp="2026-11-27T02:35:15.146Z" tests="2" failures="0" errors="0" time="0.022">
-    <testcase name="A11: la foto con codigo PHP debe ser rechazada" time="0.022" classname="01AtletaA11PostGuardarConFotoMaliciosaPhpEnPng"/>
-    <testcase name="A11: el payload PHP no se ejecuto ni se reflejo" time="0.022" classname="01AtletaA11PostGuardarConFotoMaliciosaPhpEnPng"/>
+  <testsuite name="01 Atleta / A11 POST guardar con foto maliciosa (PHP en .png)" id="a429b302-74e9-4a60-b059-1e8ff54a8cca" timestamp="2026-11-27T11:54:54.592Z" tests="2" failures="0" errors="0" time="0.031">
+    <testcase name="A11: la foto con codigo PHP debe ser rechazada" time="0.031" classname="01AtletaA11PostGuardarConFotoMaliciosaPhpEnPng"/>
+    <testcase name="A11: el payload PHP no se ejecuto ni se reflejo" time="0.031" classname="01AtletaA11PostGuardarConFotoMaliciosaPhpEnPng"/>
   </testsuite>
-  <testsuite name="02 TestFisico / T1 GET listarTiposTests" id="97124f3f-0bf8-4bc2-883b-3b0819058629" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.035">
-    <testcase name="T1: catalogo de tipos trae datos" time="0.035" classname="02TestFisicoT1GetListarTiposTests"/>
+  <testsuite name="02 TestFisico / T1 GET listarTiposTests" id="f25b73b6-cc65-41a8-bfbc-cff0b2102938" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.033">
+    <testcase name="T1: catalogo de tipos trae datos" time="0.033" classname="02TestFisicoT1GetListarTiposTests"/>
   </testsuite>
-  <testsuite name="02 TestFisico / T2 GET obtenerVariables" id="66e7a46e-50af-4a0f-8a1f-b22483a3ddf8" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.037">
-    <testcase name="T2: variables del tipo trae datos" time="0.037" classname="02TestFisicoT2GetObtenerVariables"/>
+  <testsuite name="02 TestFisico / T2 GET obtenerVariables" id="f67b3aff-02ea-4d2e-adaf-934b5866dbbe" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.033">
+    <testcase name="T2: variables del tipo trae datos" time="0.033" classname="02TestFisicoT2GetObtenerVariables"/>
   </testsuite>
-  <testsuite name="02 TestFisico / T3 POST registrar valido (integracion valores_test)" id="529b8699-5b9b-4379-8931-5287808ec96e" timestamp="2026-11-27T02:35:15.146Z" tests="2" failures="0" errors="0" time="0.051">
-    <testcase name="T3: test fisico valido se registra" time="0.051" classname="02TestFisicoT3PostRegistrarValidoIntegracionValoresTest"/>
-    <testcase name="T3: el response no devuelve el id creado (hallazgo API)" time="0.051" classname="02TestFisicoT3PostRegistrarValidoIntegracionValoresTest"/>
+  <testsuite name="02 TestFisico / T3 POST registrar valido (integracion valores_test)" id="75797607-57b2-410d-aa86-ab5f7c5bce30" timestamp="2026-11-27T11:54:54.592Z" tests="2" failures="0" errors="0" time="0.049">
+    <testcase name="T3: test fisico valido se registra" time="0.049" classname="02TestFisicoT3PostRegistrarValidoIntegracionValoresTest"/>
+    <testcase name="T3: el response no devuelve el id creado (hallazgo API)" time="0.049" classname="02TestFisicoT3PostRegistrarValidoIntegracionValoresTest"/>
   </testsuite>
-  <testsuite name="02 TestFisico / T4 POST registrar valor NO numerico (corrupcion de datos)" id="72ec214e-2513-4dc9-9897-c1ce42a5091f" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.021">
-    <testcase name="T4 (INT-04): un valor no numerico debe ser rechazado, no guardarse como 0.00" time="0.021" classname="02TestFisicoT4PostRegistrarValorNoNumericoCorrupcionDeDatos">
+  <testsuite name="02 TestFisico / T4 POST registrar valor NO numerico (corrupcion de datos)" id="b6162c1a-5a38-47d4-9a17-96a986f50032" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.052">
+    <testcase name="T4 (INT-04): un valor no numerico debe ser rechazado, no guardarse como 0.00" time="0.052" classname="02TestFisicoT4PostRegistrarValorNoNumericoCorrupcionDeDatos">
       <failure type="AssertionFailure" message="INT-04: bug TF-03 via HTTP: {&quot;status&quot;:&quot;success&quot;,&quot;message&quot;:&quot;Test fisico registrado correctamente.&quot;}: expected 'success' to not equal 'success'">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 02 TestFisico / T4 POST registrar valor NO numerico (corrupcion de datos).]]>
         <![CDATA[Test description: T4 (INT-04): un valor no numerico debe ser rechazado, no guardarse como 0.00.]]>
@@ -94,11 +94,11 @@
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="02 TestFisico / T5 POST registrar estado[] como array (entrada malformada)" id="d667c080-f19b-4765-9a8a-fe54528124e8" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.033">
-    <testcase name="T5 (INT-05): input malformado no debe producir HTTP 5xx" time="0.033" classname="02TestFisicoT5PostRegistrarEstadoComoArrayEntradaMalformada">
+  <testsuite name="02 TestFisico / T5 POST registrar estado[] como array (entrada malformada)" id="63e37a5b-0293-46bf-880d-a59c3e55d6a7" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.053">
+    <testcase name="T5 (INT-05): input malformado no debe producir HTTP 5xx" time="0.053" classname="02TestFisicoT5PostRegistrarEstadoComoArrayEntradaMalformada">
       <failure type="AssertionFailure" message="INT-05: el servidor reviento con 500: &lt;!DOCTYPE html>&#xD;&#xA;&lt;html lang=&quot;es&quot;>&#xD;&#xA;&lt;head>&#xD;&#xA;    &lt;meta charset=&quot;UTF-8&quot;>&#xD;&#xA;    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>&#xD;&#xA;    &lt;link rel=&quot;icon&quot; type=&quot;image/png&quot; href=&quot;assets/im: expected 500 to be below 500">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 02 TestFisico / T5 POST registrar estado[] como array (entrada malformada).]]>
         <![CDATA[Test description: T5 (INT-05): input malformado no debe producir HTTP 5xx.]]>
@@ -118,14 +118,14 @@
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="02 TestFisico / T6 POST registrar sin tipo de test" id="dce1cb41-f4ac-46b2-bf8a-25b19375b0bf" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.033">
-    <testcase name="T6: sin tipo de test responde warning tipo_test" time="0.033" classname="02TestFisicoT6PostRegistrarSinTipoDeTest"/>
+  <testsuite name="02 TestFisico / T6 POST registrar sin tipo de test" id="fc00870c-2353-4241-ba67-63eabc1b65a8" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="T6: sin tipo de test responde warning tipo_test" time="0.032" classname="02TestFisicoT6PostRegistrarSinTipoDeTest"/>
   </testsuite>
-  <testsuite name="02 TestFisico / T7 GET obtenerDetalle id inexistente (REST 404)" id="eebdc716-30a2-4cfc-b3ec-c197ffeb2502" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.019">
-    <testcase name="T7 (INT-06): detalle inexistente debe responder 404, no 200 con null" time="0.019" classname="02TestFisicoT7GetObtenerDetalleIdInexistenteRest404">
+  <testsuite name="02 TestFisico / T7 GET obtenerDetalle id inexistente (REST 404)" id="92e995f5-eb95-4e24-a3cf-2a6a60075648" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.033">
+    <testcase name="T7 (INT-06): detalle inexistente debe responder 404, no 200 con null" time="0.033" classname="02TestFisicoT7GetObtenerDetalleIdInexistenteRest404">
       <failure type="AssertionFailure" message="INT-06: respuesta = null: expected 200 to equal 404">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 02 TestFisico / T7 GET obtenerDetalle id inexistente (REST 404).]]>
         <![CDATA[Test description: T7 (INT-06): detalle inexistente debe responder 404, no 200 con null.]]>
@@ -135,11 +135,11 @@
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="02 TestFisico / T8 POST accion inexistente (metodo no soportado)" id="a10cb0c9-18c5-4218-b86f-5d080f5bed8c" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.037">
-    <testcase name="T8 (INT-07): accion desconocida debe responder 4xx, no 200" time="0.037" classname="02TestFisicoT8PostAccionInexistenteMetodoNoSoportado">
+  <testsuite name="02 TestFisico / T8 POST accion inexistente (metodo no soportado)" id="7d1e6d17-bcb9-4558-933c-ca8908a9512a" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.031">
+    <testcase name="T8 (INT-07): accion desconocida debe responder 4xx, no 200" time="0.031" classname="02TestFisicoT8PostAccionInexistenteMetodoNoSoportado">
       <failure type="AssertionFailure" message="INT-07: respuesta = {&quot;status&quot;:&quot;error&quot;,&quot;message&quot;:&quot;Accion no soportada.&quot;}: expected 200 to be within 400..499">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 02 TestFisico / T8 POST accion inexistente (metodo no soportado).]]>
         <![CDATA[Test description: T8 (INT-07): accion desconocida debe responder 4xx, no 200.]]>
@@ -149,23 +149,23 @@
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="02 TestFisico / T9 GET listarTests (readback del registro de T3)" id="b554a025-5bd7-4046-91a2-8ca569848d52" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.034">
-    <testcase name="T9: el registro QAPM de T3 aparece en listarTests" time="0.034" classname="02TestFisicoT9GetListarTestsReadbackDelRegistroDeT3"/>
+  <testsuite name="02 TestFisico / T9 GET listarTests (readback del registro de T3)" id="2ca4364c-9093-484a-ad0d-71a3891dd67a" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="T9: el registro QAPM de T3 aparece en listarTests" time="0.032" classname="02TestFisicoT9GetListarTestsReadbackDelRegistroDeT3"/>
   </testsuite>
-  <testsuite name="02 TestFisico / T10 POST eliminar registro propio (limpieza)" id="830ad374-d5f7-4e88-9a38-1ac1ecf1a23c" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.037">
-    <testcase name="T10: el registro de prueba se elimina" time="0.037" classname="02TestFisicoT10PostEliminarRegistroPropioLimpieza"/>
+  <testsuite name="02 TestFisico / T10 POST eliminar registro propio (limpieza)" id="1f4694bc-60fb-4dcf-a5fe-1f96ae9ee67e" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.052">
+    <testcase name="T10: el registro de prueba se elimina" time="0.052" classname="02TestFisicoT10PostEliminarRegistroPropioLimpieza"/>
   </testsuite>
-  <testsuite name="03 ObservacionTecnica / O1 GET listarAspectosTecnicos" id="6b48a8e2-f33b-4b04-9924-0958d93c8051" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.033">
-    <testcase name="O1: catalogo de aspectos trae datos" time="0.033" classname="03ObservacionTecnicaO1GetListarAspectosTecnicos"/>
+  <testsuite name="03 ObservacionTecnica / O1 GET listarAspectosTecnicos" id="fdeaac2d-b9ac-41c5-89fa-9d8e9b097799" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.018">
+    <testcase name="O1: catalogo de aspectos trae datos" time="0.018" classname="03ObservacionTecnicaO1GetListarAspectosTecnicos"/>
   </testsuite>
-  <testsuite name="03 ObservacionTecnica / O2 POST registrar valida (camino feliz)" id="5bcd4ce4-a013-4928-99a1-414f432705d2" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.070">
-    <testcase name="O2: observacion valida se registra" time="0.070" classname="03ObservacionTecnicaO2PostRegistrarValidaCaminoFeliz"/>
+  <testsuite name="03 ObservacionTecnica / O2 POST registrar valida (camino feliz)" id="b004a14e-33d7-4d46-992b-160ce2f28748" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.126">
+    <testcase name="O2: observacion valida se registra" time="0.126" classname="03ObservacionTecnicaO2PostRegistrarValidaCaminoFeliz"/>
   </testsuite>
-  <testsuite name="03 ObservacionTecnica / O3 POST registrar calificacion 0 (fuera de escala)" id="73b573fc-0d34-43f1-a65b-72939e201366" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.096">
+  <testsuite name="03 ObservacionTecnica / O3 POST registrar calificacion 0 (fuera de escala)" id="fa4924f4-e2b4-4032-9849-1b8eaefc37ea" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.096">
     <testcase name="O3 (INT-08): calificacion 0 debe rechazarse (escala 1-5)" time="0.096" classname="03ObservacionTecnicaO3PostRegistrarCalificacion0FueraDeEscala">
       <failure type="AssertionFailure" message="INT-08: bug OT-06 via HTTP: {&quot;status&quot;:&quot;success&quot;,&quot;message&quot;:&quot;Observacion registrada correctamente.&quot;}: expected 'success' to not equal 'success'">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 03 ObservacionTecnica / O3 POST registrar calificacion 0 (fuera de escala).]]>
         <![CDATA[Test description: O3 (INT-08): calificacion 0 debe rechazarse (escala 1-5).]]>
@@ -175,11 +175,11 @@
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="03 ObservacionTecnica / O4 POST registrar texto con HTML (XSS almacenado)" id="a314ece1-a6b3-453b-8001-22ce770a7f45" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.079">
+  <testsuite name="03 ObservacionTecnica / O4 POST registrar texto con HTML (XSS almacenado)" id="599af47f-6226-48d1-a483-0f5cc7ad445c" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.079">
     <testcase name="O4 (INT-09): HTML crudo no debe aceptarse como texto" time="0.079" classname="03ObservacionTecnicaO4PostRegistrarTextoConHtmlXssAlmacenado">
       <failure type="AssertionFailure" message="INT-09: XSS almacenado via API: {&quot;status&quot;:&quot;success&quot;,&quot;message&quot;:&quot;Observacion registrada correctamente.&quot;}: expected 'success' to not equal 'success'">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 03 ObservacionTecnica / O4 POST registrar texto con HTML (XSS almacenado).]]>
         <![CDATA[Test description: O4 (INT-09): HTML crudo no debe aceptarse como texto.]]>
@@ -189,52 +189,52 @@
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="03 ObservacionTecnica / O5 GET listarObservaciones (readback del XSS)" id="3ab8cf98-7006-43ea-b4d7-1d9f6c7cb03e" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.034">
-    <testcase name="O5 (INT-09): el HTML crudo NO debe aparecer en las respuestas de la API" time="0.034" classname="03ObservacionTecnicaO5GetListarObservacionesReadbackDelXss">
-      <failure type="AssertionFailure" message="INT-09: XSS almacenado visible en la API: expected '&lt;b>HACK&lt;/b> QAPM-XSS1795746915172' to not include '&lt;b>'">
+  <testsuite name="03 ObservacionTecnica / O5 GET listarObservaciones (readback del XSS)" id="83536a22-fdb8-4d50-ae65-c3b7cf4f5d74" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.017">
+    <testcase name="O5 (INT-09): el HTML crudo NO debe aparecer en las respuestas de la API" time="0.017" classname="03ObservacionTecnicaO5GetListarObservacionesReadbackDelXss">
+      <failure type="AssertionFailure" message="INT-09: XSS almacenado visible en la API: expected '&lt;b>HACK&lt;/b> QAPM-XSS1795780494604' to not include '&lt;b>'">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 03 ObservacionTecnica / O5 GET listarObservaciones (readback del XSS).]]>
         <![CDATA[Test description: O5 (INT-09): el HTML crudo NO debe aparecer en las respuestas de la API.]]>
-        <![CDATA[Error message: INT-09: XSS almacenado visible en la API: expected '<b>HACK</b> QAPM-XSS1795746915172' to not include '<b>'.]]>
-        <![CDATA[Stacktrace: AssertionError: INT-09: XSS almacenado visible en la API: expected '<b>HACK</b> QAPM-XSS1795746915172' to not include '<b>'
+        <![CDATA[Error message: INT-09: XSS almacenado visible en la API: expected '<b>HACK</b> QAPM-XSS1795780494604' to not include '<b>'.]]>
+        <![CDATA[Stacktrace: AssertionError: INT-09: XSS almacenado visible en la API: expected '<b>HACK</b> QAPM-XSS1795780494604' to not include '<b>'
    at Object.eval sandbox-script.js:1:27).]]>
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="03 ObservacionTecnica / O6 POST eliminar observacion propia (limpieza)" id="27b4eb8a-f814-4686-a05e-1a136395a36c" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.040">
-    <testcase name="O6: la observacion de prueba se elimina" time="0.040" classname="03ObservacionTecnicaO6PostEliminarObservacionPropiaLimpieza"/>
+  <testsuite name="03 ObservacionTecnica / O6 POST eliminar observacion propia (limpieza)" id="de8d2c70-4fe8-4296-b593-f283f6c80f3d" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.083">
+    <testcase name="O6: la observacion de prueba se elimina" time="0.083" classname="03ObservacionTecnicaO6PostEliminarObservacionPropiaLimpieza"/>
   </testsuite>
-  <testsuite name="03 ObservacionTecnica / O7 POST actualizar id inexistente" id="0b6c7d75-4614-445c-b157-0e06de8f957f" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.021">
-    <testcase name="O7: actualizar observacion inexistente responde error" time="0.021" classname="03ObservacionTecnicaO7PostActualizarIdInexistente"/>
+  <testsuite name="03 ObservacionTecnica / O7 POST actualizar id inexistente" id="2f5cc510-c1e2-4175-b706-8498b999e525" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="O7: actualizar observacion inexistente responde error" time="0.032" classname="03ObservacionTecnicaO7PostActualizarIdInexistente"/>
   </testsuite>
-  <testsuite name="03 ObservacionTecnica / O8 POST eliminar id=0" id="42a4b137-961c-45fb-82fb-077e5cd21834" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.032">
-    <testcase name="O8: eliminar con id=0 responde error" time="0.032" classname="03ObservacionTecnicaO8PostEliminarId0"/>
+  <testsuite name="03 ObservacionTecnica / O8 POST eliminar id=0" id="f7302083-52bb-4923-abcf-389ff9869a82" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.049">
+    <testcase name="O8: eliminar con id=0 responde error" time="0.049" classname="03ObservacionTecnicaO8PostEliminarId0"/>
   </testsuite>
-  <testsuite name="04 Periodizacion / P1 GET obtenerTemporadas" id="804fedb5-ceec-4cff-8f68-5aa6d72e35ba" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.034">
-    <testcase name="P1: temporadas trae datos" time="0.034" classname="04PeriodizacionP1GetObtenerTemporadas"/>
+  <testsuite name="04 Periodizacion / P1 GET obtenerTemporadas" id="69018518-8f3a-4550-852c-4d7eaebfae9b" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.035">
+    <testcase name="P1: temporadas trae datos" time="0.035" classname="04PeriodizacionP1GetObtenerTemporadas"/>
   </testsuite>
-  <testsuite name="04 Periodizacion / P2 GET obtenerGrupos" id="e5f11fa5-cb42-4610-8d5f-3cf39c659804" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.020">
-    <testcase name="P2: grupos trae datos" time="0.020" classname="04PeriodizacionP2GetObtenerGrupos"/>
+  <testsuite name="04 Periodizacion / P2 GET obtenerGrupos" id="bd725563-2082-45a1-98a0-5efabf80343a" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.033">
+    <testcase name="P2: grupos trae datos" time="0.033" classname="04PeriodizacionP2GetObtenerGrupos"/>
   </testsuite>
-  <testsuite name="04 Periodizacion / P3 POST guardar macrociclo valido" id="5b5e0dfc-2f4c-4800-8081-c9a79b4c4149" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.042">
-    <testcase name="P3: macrociclo valido se registra" time="0.042" classname="04PeriodizacionP3PostGuardarMacrocicloValido"/>
+  <testsuite name="04 Periodizacion / P3 POST guardar macrociclo valido" id="0d6eb61d-7e40-4915-805b-6941346410a2" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.065">
+    <testcase name="P3: macrociclo valido se registra" time="0.065" classname="04PeriodizacionP3PostGuardarMacrocicloValido"/>
   </testsuite>
-  <testsuite name="04 Periodizacion / P4 GET listarMacrociclos (readback + id)" id="f4158885-bfc0-40d4-8600-084f0cd08775" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.035">
+  <testsuite name="04 Periodizacion / P4 GET listarMacrociclos (readback + id)" id="45f2e4fb-4ea5-47f5-ac85-9f435754867f" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.035">
     <testcase name="P4: el macrociclo QAPM aparece en el listado" time="0.035" classname="04PeriodizacionP4GetListarMacrociclosReadbackId"/>
   </testsuite>
-  <testsuite name="04 Periodizacion / P5 POST generarPeriodizacion (config por defecto)" id="98caab62-7d2e-44bf-badc-384fde5240ea" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.082">
-    <testcase name="P5: el plan ATR se genera con exito" time="0.082" classname="04PeriodizacionP5PostGenerarPeriodizacionConfigPorDefecto"/>
+  <testsuite name="04 Periodizacion / P5 POST generarPeriodizacion (config por defecto)" id="a4634427-b8b3-4f63-9f4f-839bf9600073" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.081">
+    <testcase name="P5: el plan ATR se genera con exito" time="0.081" classname="04PeriodizacionP5PostGenerarPeriodizacionConfigPorDefecto"/>
   </testsuite>
-  <testsuite name="04 Periodizacion / P6 GET obtenerDetalle (consistencia fases-mesociclos-microciclos)" id="8e8296e5-36df-4cda-a22e-3b24b1a9459d" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.049">
-    <testcase name="P6: el detalle trae la jerarquia completa del plan" time="0.049" classname="04PeriodizacionP6GetObtenerDetalleConsistenciaFasesMesociclosMicrociclos"/>
+  <testsuite name="04 Periodizacion / P6 GET obtenerDetalle (consistencia fases-mesociclos-microciclos)" id="5a679873-a573-443f-8161-4fc61d989383" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.059">
+    <testcase name="P6: el detalle trae la jerarquia completa del plan" time="0.059" classname="04PeriodizacionP6GetObtenerDetalleConsistenciaFasesMesociclosMicrociclos"/>
   </testsuite>
-  <testsuite name="04 Periodizacion / P7 POST guardar macrociclo del ano 2999 (sin tope de fecha)" id="3d9553fa-ee5b-490b-ad3b-000b23fb8a6c" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.080">
-    <testcase name="P7 (INT-10): un macrociclo de 973 anos debe ser rechazado por la validacion" time="0.080" classname="04PeriodizacionP7PostGuardarMacrocicloDelAno2999SinTopeDeFecha">
+  <testsuite name="04 Periodizacion / P7 POST guardar macrociclo del ano 2999 (sin tope de fecha)" id="fd42274a-43ea-4dc6-ad5f-2704b78d0fd9" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.043">
+    <testcase name="P7 (INT-10): un macrociclo de 973 anos debe ser rechazado por la validacion" time="0.043" classname="04PeriodizacionP7PostGuardarMacrocicloDelAno2999SinTopeDeFecha">
       <failure type="AssertionFailure" message="INT-10: bug PER-02 via HTTP: {&quot;status&quot;:&quot;success&quot;,&quot;message&quot;:&quot;Macrociclo registrado exitosamente.&quot;}: expected 'success' to not equal 'success'">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 04 Periodizacion / P7 POST guardar macrociclo del ano 2999 (sin tope de fecha).]]>
         <![CDATA[Test description: P7 (INT-10): un macrociclo de 973 anos debe ser rechazado por la validacion.]]>
@@ -244,28 +244,28 @@
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="04 Periodizacion / P8 POST generarPeriodizacion pct_realizacion=101 (config imposible)" id="803cfba1-ac09-4d79-a2e7-103d3fdb17db" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.050">
-    <testcase name="P8 (INT-11): config con 184% de distribucion debe ser rechazada" time="0.050" classname="04PeriodizacionP8PostGenerarPeriodizacionPctRealizacion101ConfigImposible">
-      <failure type="AssertionFailure" message="INT-11: bug PER-05 via HTTP: {&quot;status&quot;:&quot;success&quot;,&quot;message&quot;:&quot;Plan de periodizacion generado exitosamente.&quot;,&quot;data&quot;:{&quot;exito&quot;:true,&quot;mensaje&quot;:&quot;Plan de periodizacion generado exitosamente.&quot;,&quot;total_semanas&quot;:13,&quot;fases&quot;:[{&quot;nombre&quot;:&quot;Acumulacion&quot;,&quot;semana_inicio&quot;:1,&quot;semana_fin&quot;:1,&quot;pct_volumen&quot;:75,&quot;rango_intensidad&quot;:&quot;Z1-Z3&quot;,&quot;color&quot;:&quot;#10b981&quot;,&quot;id_fase&quot;:119,&quot;fecha_inicio&quot;:&quot;2026-10-28&quot;,&quot;fecha_fin&quot;:&quot;2026-11-03&quot;},{&quot;nombre&quot;:&quot;Transmutacion&quot;,&quot;semana_inicio&quot;:2,&quot;semana_fin&quot;:5,&quot;pct_volumen&quot;:50,&quot;rango_intensidad&quot;:&quot;Z3-Z4&quot;,&quot;color&quot;:&quot;#f59e0b&quot;,&quot;id_fase&quot;:120,&quot;fecha_inicio&quot;:&quot;2026-11-04&quot;,&quot;fecha_fin&quot;:&quot;2026-12-01&quot;},{&quot;nombre&quot;:&quot;Realizacion&quot;,&quot;semana_inicio&quot;:6,&quot;semana_fin&quot;:13,&quot;pct_volumen&quot;:30,&quot;rango_intensidad&quot;:&quot;Z4-Z5&quot;,&quot;color&quot;:&quot;#ef4444&quot;,&quot;id_fase&quot;:121,&quot;fecha_inicio&quot;:&quot;2026-12-02&quot;,&quot;fecha_fin&quot;:&quot;2027-01-26&quot;}],&quot;porcentajes&quot;:{&quot;acumulacion_generado&quot;:7.7,&quot;transmutacion_generado&quot;:30.8,&quot;realizacion_generado&quot;:100,&quot;deload_generado&quot;:0},&quot;advertencias&quot;:[&quot;Acumulacion: 7.7% (objetivo 55%)&quot;]}}: expected 'success' to not equal 'success'">
+  <testsuite name="04 Periodizacion / P8 POST generarPeriodizacion pct_realizacion=101 (config imposible)" id="9ec65bd8-f97b-4250-9e15-739c90361b7f" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.045">
+    <testcase name="P8 (INT-11): config con 184% de distribucion debe ser rechazada" time="0.045" classname="04PeriodizacionP8PostGenerarPeriodizacionPctRealizacion101ConfigImposible">
+      <failure type="AssertionFailure" message="INT-11: bug PER-05 via HTTP: {&quot;status&quot;:&quot;success&quot;,&quot;message&quot;:&quot;Plan de periodizacion generado exitosamente.&quot;,&quot;data&quot;:{&quot;exito&quot;:true,&quot;mensaje&quot;:&quot;Plan de periodizacion generado exitosamente.&quot;,&quot;total_semanas&quot;:13,&quot;fases&quot;:[{&quot;nombre&quot;:&quot;Acumulacion&quot;,&quot;semana_inicio&quot;:1,&quot;semana_fin&quot;:1,&quot;pct_volumen&quot;:75,&quot;rango_intensidad&quot;:&quot;Z1-Z3&quot;,&quot;color&quot;:&quot;#10b981&quot;,&quot;id_fase&quot;:133,&quot;fecha_inicio&quot;:&quot;2026-10-28&quot;,&quot;fecha_fin&quot;:&quot;2026-11-03&quot;},{&quot;nombre&quot;:&quot;Transmutacion&quot;,&quot;semana_inicio&quot;:2,&quot;semana_fin&quot;:5,&quot;pct_volumen&quot;:50,&quot;rango_intensidad&quot;:&quot;Z3-Z4&quot;,&quot;color&quot;:&quot;#f59e0b&quot;,&quot;id_fase&quot;:134,&quot;fecha_inicio&quot;:&quot;2026-11-04&quot;,&quot;fecha_fin&quot;:&quot;2026-12-01&quot;},{&quot;nombre&quot;:&quot;Realizacion&quot;,&quot;semana_inicio&quot;:6,&quot;semana_fin&quot;:13,&quot;pct_volumen&quot;:30,&quot;rango_intensidad&quot;:&quot;Z4-Z5&quot;,&quot;color&quot;:&quot;#ef4444&quot;,&quot;id_fase&quot;:135,&quot;fecha_inicio&quot;:&quot;2026-12-02&quot;,&quot;fecha_fin&quot;:&quot;2027-01-26&quot;}],&quot;porcentajes&quot;:{&quot;acumulacion_generado&quot;:7.7,&quot;transmutacion_generado&quot;:30.8,&quot;realizacion_generado&quot;:100,&quot;deload_generado&quot;:0},&quot;advertencias&quot;:[&quot;Acumulacion: 7.7% (objetivo 55%)&quot;]}}: expected 'success' to not equal 'success'">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 04 Periodizacion / P8 POST generarPeriodizacion pct_realizacion=101 (config imposible).]]>
         <![CDATA[Test description: P8 (INT-11): config con 184% de distribucion debe ser rechazada.]]>
-        <![CDATA[Error message: INT-11: bug PER-05 via HTTP: {"status":"success","message":"Plan de periodizacion generado exitosamente.","data":{"exito":true,"mensaje":"Plan de periodizacion generado exitosamente.","total_semanas":13,"fases":[{"nombre":"Acumulacion","semana_inicio":1,"semana_fin":1,"pct_volumen":75,"rango_intensidad":"Z1-Z3","color":"#10b981","id_fase":119,"fecha_inicio":"2026-10-28","fecha_fin":"2026-11-03"},{"nombre":"Transmutacion","semana_inicio":2,"semana_fin":5,"pct_volumen":50,"rango_intensidad":"Z3-Z4","color":"#f59e0b","id_fase":120,"fecha_inicio":"2026-11-04","fecha_fin":"2026-12-01"},{"nombre":"Realizacion","semana_inicio":6,"semana_fin":13,"pct_volumen":30,"rango_intensidad":"Z4-Z5","color":"#ef4444","id_fase":121,"fecha_inicio":"2026-12-02","fecha_fin":"2027-01-26"}],"porcentajes":{"acumulacion_generado":7.7,"transmutacion_generado":30.8,"realizacion_generado":100,"deload_generado":0},"advertencias":["Acumulacion: 7.7% (objetivo 55%)"]}}: expected 'success' to not equal 'success'.]]>
-        <![CDATA[Stacktrace: AssertionError: INT-11: bug PER-05 via HTTP: {"status":"success","message":"Plan de periodizacion generado exitosamente.","data":{"exito":true,"mensaje":"Plan de periodizacion generado exitosamente.","total_semanas":13,"fases":[{"nombre":"Acumulacion","semana_inicio":1,"semana_fin":1,"pct_volumen":75,"rango_intensidad":"Z1-Z3","color":"#10b981","id_fase":119,"fecha_inicio":"2026-10-28","fecha_fin":"2026-11-03"},{"nombre":"Transmutacion","semana_inicio":2,"semana_fin":5,"pct_volumen":50,"rango_intensidad":"Z3-Z4","color":"#f59e0b","id_fase":120,"fecha_inicio":"2026-11-04","fecha_fin":"2026-12-01"},{"nombre":"Realizacion","semana_inicio":6,"semana_fin":13,"pct_volumen":30,"rango_intensidad":"Z4-Z5","color":"#ef4444","id_fase":121,"fecha_inicio":"2026-12-02","fecha_fin":"2027-01-26"}],"porcentajes":{"acumulacion_generado":7.7,"transmutacion_generado":30.8,"realizacion_generado":100,"deload_generado":0},"advertencias":["Acumulacion: 7.7% (objetivo 55%)"]}}: expected 'success' to not equal 'success'
+        <![CDATA[Error message: INT-11: bug PER-05 via HTTP: {"status":"success","message":"Plan de periodizacion generado exitosamente.","data":{"exito":true,"mensaje":"Plan de periodizacion generado exitosamente.","total_semanas":13,"fases":[{"nombre":"Acumulacion","semana_inicio":1,"semana_fin":1,"pct_volumen":75,"rango_intensidad":"Z1-Z3","color":"#10b981","id_fase":133,"fecha_inicio":"2026-10-28","fecha_fin":"2026-11-03"},{"nombre":"Transmutacion","semana_inicio":2,"semana_fin":5,"pct_volumen":50,"rango_intensidad":"Z3-Z4","color":"#f59e0b","id_fase":134,"fecha_inicio":"2026-11-04","fecha_fin":"2026-12-01"},{"nombre":"Realizacion","semana_inicio":6,"semana_fin":13,"pct_volumen":30,"rango_intensidad":"Z4-Z5","color":"#ef4444","id_fase":135,"fecha_inicio":"2026-12-02","fecha_fin":"2027-01-26"}],"porcentajes":{"acumulacion_generado":7.7,"transmutacion_generado":30.8,"realizacion_generado":100,"deload_generado":0},"advertencias":["Acumulacion: 7.7% (objetivo 55%)"]}}: expected 'success' to not equal 'success'.]]>
+        <![CDATA[Stacktrace: AssertionError: INT-11: bug PER-05 via HTTP: {"status":"success","message":"Plan de periodizacion generado exitosamente.","data":{"exito":true,"mensaje":"Plan de periodizacion generado exitosamente.","total_semanas":13,"fases":[{"nombre":"Acumulacion","semana_inicio":1,"semana_fin":1,"pct_volumen":75,"rango_intensidad":"Z1-Z3","color":"#10b981","id_fase":133,"fecha_inicio":"2026-10-28","fecha_fin":"2026-11-03"},{"nombre":"Transmutacion","semana_inicio":2,"semana_fin":5,"pct_volumen":50,"rango_intensidad":"Z3-Z4","color":"#f59e0b","id_fase":134,"fecha_inicio":"2026-11-04","fecha_fin":"2026-12-01"},{"nombre":"Realizacion","semana_inicio":6,"semana_fin":13,"pct_volumen":30,"rango_intensidad":"Z4-Z5","color":"#ef4444","id_fase":135,"fecha_inicio":"2026-12-02","fecha_fin":"2027-01-26"}],"porcentajes":{"acumulacion_generado":7.7,"transmutacion_generado":30.8,"realizacion_generado":100,"deload_generado":0},"advertencias":["Acumulacion: 7.7% (objetivo 55%)"]}}: expected 'success' to not equal 'success'
    at Object.eval sandbox-script.js:1:38).]]>
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="04 Periodizacion / P9 POST actualizarEstado transicion invalida (maquina de estados)" id="159d372e-ea53-47fc-a283-d1576dd25312" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.024">
-    <testcase name="P9: transicion invalida (mismo estado) responde error" time="0.024" classname="04PeriodizacionP9PostActualizarEstadoTransicionInvalidaMaquinaDeEstados"/>
+  <testsuite name="04 Periodizacion / P9 POST actualizarEstado transicion invalida (maquina de estados)" id="a1e3ad45-8429-43da-83b7-40cf08e4e0a8" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.036">
+    <testcase name="P9: transicion invalida (mismo estado) responde error" time="0.036" classname="04PeriodizacionP9PostActualizarEstadoTransicionInvalidaMaquinaDeEstados"/>
   </testsuite>
-  <testsuite name="04 Periodizacion / P10 POST eliminarMesociclo id inexistente (falso exito)" id="8ffde00b-3650-4a22-9a63-63add2a4963d" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="1" errors="0" time="0.072">
-    <testcase name="P10 (INT-12): eliminar mesociclo inexistente NO debe reportar success" time="0.072" classname="04PeriodizacionP10PostEliminarMesocicloIdInexistenteFalsoExito">
+  <testsuite name="04 Periodizacion / P10 POST eliminarMesociclo id inexistente (falso exito)" id="d2ef39b5-068e-496a-91e1-74e20e2938e4" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="1" errors="0" time="0.063">
+    <testcase name="P10 (INT-12): eliminar mesociclo inexistente NO debe reportar success" time="0.063" classname="04PeriodizacionP10PostEliminarMesocicloIdInexistenteFalsoExito">
       <failure type="AssertionFailure" message="INT-12: bug PER-04 via HTTP: {&quot;status&quot;:&quot;success&quot;}: expected 'success' to not equal 'success'">
         <![CDATA[Failed 1 times.]]>
-        <![CDATA[Collection JSON ID: d0d28148-2578-406a-b8e1-c533ad7bba0e.]]>
+        <![CDATA[Collection JSON ID: b7d03eac-a4c4-4926-966a-795572fa73a9.]]>
         <![CDATA[Collection name: SIS-Biomec QA - Modulos (Atleta, TestFisico, ObservacionTecnica, Periodizacion).]]>
         <![CDATA[Request name: 04 Periodizacion / P10 POST eliminarMesociclo id inexistente (falso exito).]]>
         <![CDATA[Test description: P10 (INT-12): eliminar mesociclo inexistente NO debe reportar success.]]>
@@ -275,23 +275,23 @@
       </failure>
     </testcase>
   </testsuite>
-  <testsuite name="04 Periodizacion / P11 GET listarMacrociclos (tiempo de respuesta / timeout)" id="6a1db417-5b7e-49e5-93ad-0e34214d5671" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.021">
-    <testcase name="P11: el listado responde en menos de 5s (sin timeouts)" time="0.021" classname="04PeriodizacionP11GetListarMacrociclosTiempoDeRespuestaTimeout"/>
+  <testsuite name="04 Periodizacion / P11 GET listarMacrociclos (tiempo de respuesta / timeout)" id="d226666f-d67c-491c-9201-81257f635f5a" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.017">
+    <testcase name="P11: el listado responde en menos de 5s (sin timeouts)" time="0.017" classname="04PeriodizacionP11GetListarMacrociclosTiempoDeRespuestaTimeout"/>
   </testsuite>
-  <testsuite name="99 RBAC negativo y credenciales invalidas / R0 Logout (cierra la sesion admin del jar)" id="59292cd2-adb5-4873-bd38-d8149a7a6b51" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.032">
-    <testcase name="R0: el logout responde y la sesion queda cerrada" time="0.032" classname="99RbacNegativoYCredencialesInvalidasR0LogoutCierraLaSesionAdminDelJar"/>
+  <testsuite name="99 RBAC negativo y credenciales invalidas / R0 Logout (cierra la sesion admin del jar)" id="993a0279-5e0c-44d3-8ae6-594df660265e" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.060">
+    <testcase name="R0: el logout responde y la sesion queda cerrada" time="0.060" classname="99RbacNegativoYCredencialesInvalidasR0LogoutCierraLaSesionAdminDelJar"/>
   </testsuite>
-  <testsuite name="99 RBAC negativo y credenciales invalidas / S2 Login password invalida (sin sesion activa)" id="c9fc0b14-3914-4614-bb74-bd32543d8f6f" timestamp="2026-11-27T02:35:15.146Z" tests="2" failures="0" errors="0" time="0.066">
-    <testcase name="S2: credenciales invalidas muestran error" time="0.066" classname="99RbacNegativoYCredencialesInvalidasS2LoginPasswordInvalidaSinSesionActiva"/>
-    <testcase name="S2: no se emite sesion valida ante fallo" time="0.066" classname="99RbacNegativoYCredencialesInvalidasS2LoginPasswordInvalidaSinSesionActiva"/>
+  <testsuite name="99 RBAC negativo y credenciales invalidas / S2 Login password invalida (sin sesion activa)" id="0c872760-5da0-4cae-9dd1-0ea579768ad2" timestamp="2026-11-27T11:54:54.592Z" tests="2" failures="0" errors="0" time="0.068">
+    <testcase name="S2: credenciales invalidas muestran error" time="0.068" classname="99RbacNegativoYCredencialesInvalidasS2LoginPasswordInvalidaSinSesionActiva"/>
+    <testcase name="S2: no se emite sesion valida ante fallo" time="0.068" classname="99RbacNegativoYCredencialesInvalidasS2LoginPasswordInvalidaSinSesionActiva"/>
   </testsuite>
-  <testsuite name="99 RBAC negativo y credenciales invalidas / R1 Login usuario QA sin permisos" id="626e6ac6-f168-4a30-a1dd-b39ec450e56a" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.130">
-    <testcase name="R1: el usuario sin permisos puede autenticarse" time="0.130" classname="99RbacNegativoYCredencialesInvalidasR1LoginUsuarioQaSinPermisos"/>
+  <testsuite name="99 RBAC negativo y credenciales invalidas / R1 Login usuario QA sin permisos" id="c7f6a416-8dd3-4d3a-b0f1-285261c8f574" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.141">
+    <testcase name="R1: el usuario sin permisos puede autenticarse" time="0.141" classname="99RbacNegativoYCredencialesInvalidasR1LoginUsuarioQaSinPermisos"/>
   </testsuite>
-  <testsuite name="99 RBAC negativo y credenciales invalidas / R2 GET atleta con usuario sin permisos (403)" id="cdd77f84-6adf-4e7e-81d9-1fedaa736320" timestamp="2026-11-27T02:35:15.146Z" tests="1" failures="0" errors="0" time="0.016">
-    <testcase name="R2: pagina privada bloqueada con 403 sin permisos" time="0.016" classname="99RbacNegativoYCredencialesInvalidasR2GetAtletaConUsuarioSinPermisos403"/>
+  <testsuite name="99 RBAC negativo y credenciales invalidas / R2 GET atleta con usuario sin permisos (403)" id="24de6ff1-124a-42a5-aa35-00d598367795" timestamp="2026-11-27T11:54:54.592Z" tests="1" failures="0" errors="0" time="0.015">
+    <testcase name="R2: pagina privada bloqueada con 403 sin permisos" time="0.015" classname="99RbacNegativoYCredencialesInvalidasR2GetAtletaConUsuarioSinPermisos403"/>
   </testsuite>
-  <testsuite name="99 RBAC negativo y credenciales invalidas / R3 POST guardar atleta con usuario sin permisos (403)" id="cfbd0d86-ab47-4ee2-8cec-2d9d9405d6aa" timestamp="2026-11-27T02:35:15.146Z" tests="2" failures="0" errors="0" time="0.014">
+  <testsuite name="99 RBAC negativo y credenciales invalidas / R3 POST guardar atleta con usuario sin permisos (403)" id="253d24ac-b53f-42de-a46f-e185d5016163" timestamp="2026-11-27T11:54:54.592Z" tests="2" failures="0" errors="0" time="0.014">
     <testcase name="R3: escritura bloqueada con 403 sin permisos (no basta enviar el POST)" time="0.014" classname="99RbacNegativoYCredencialesInvalidasR3PostGuardarAtletaConUsuarioSinPermisos403"/>
     <testcase name="R3: ninguna fila debe crearse (verificado en limpieza del informe)" time="0.014" classname="99RbacNegativoYCredencialesInvalidasR3PostGuardarAtletaConUsuarioSinPermisos403"/>
   </testsuite>

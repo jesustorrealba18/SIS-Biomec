@@ -1,0 +1,881 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\xampp\htdocs\SIS-Biomec\tests\Unitario" tests="118" assertions="222" errors="0" warnings="0" failures="34" skipped="0" time="2.603002">
+    <testsuite name="Tests\Unit\AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" tests="14" assertions="19" errors="0" warnings="0" failures="13" skipped="0" time="1.150125">
+      <testcase name="testGuardarSinSetDatosNoDebeEmitirWarningNiIntentarInsertar" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="138" assertions="1" time="0.553500">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testGuardarSinSetDatosNoDebeEmitirWarningNiIntentarInsertar
+BUG-01: guardar() sin setDatos() previo revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "token_asistencia"
+Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000004db392d3000000001c05ebee (
+    'serializableTrace' =&gt; Array &amp;0 (
+        0 =&gt; Array &amp;1 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+            'line' =&gt; 192
+            'function' =&gt; '__invoke'
+            'class' =&gt; 'PHPUnit\Util\ErrorHandler'
+            'type' =&gt; '-&gt;'
+        )
+        1 =&gt; Array &amp;2 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+            'line' =&gt; 166
+            'function' =&gt; 'guardarAtleta'
+            'class' =&gt; 'GrupoProyecto\SisBiomec\modelo\Atleta'
+            'type' =&gt; '-&gt;'
+        )
+        2 =&gt; Array &amp;3 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php'
+            'line' =&gt; 142
+            'function' =&gt; 'guardar'
+            'class' =&gt; 'GrupoProyecto\SisBiomec\modelo\Atleta'
+            'type' =&gt; '-&gt;'
+        )
+        3 =&gt; Array &amp;4 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 1617
+            'function' =&gt; 'testGuardarSinSetDatosNoDebeEmitirWarningNiIntentarInsertar'
+            'class' =&gt; 'Tests\Unit\AtletaCasosEsquinaQATest'
+            'type' =&gt; '-&gt;'
+        )
+        4 =&gt; Array &amp;5 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 1223
+            'function' =&gt; 'runTest'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        5 =&gt; Array &amp;6 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestResult.php'
+            'line' =&gt; 729
+            'function' =&gt; 'runBare'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        6 =&gt; Array &amp;7 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 973
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestResult'
+            'type' =&gt; '-&gt;'
+        )
+        7 =&gt; Array &amp;8 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' =&gt; 685
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        8 =&gt; Array &amp;9 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' =&gt; 685
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestSuite'
+            'type' =&gt; '-&gt;'
+        )
+        9 =&gt; Array &amp;10 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\TestRunner.php'
+            'line' =&gt; 651
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestSuite'
+            'type' =&gt; '-&gt;'
+        )
+        10 =&gt; Array &amp;11 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' =&gt; 146
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\TextUI\TestRunner'
+            'type' =&gt; '-&gt;'
+        )
+        11 =&gt; Array &amp;12 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' =&gt; 99
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\TextUI\Command'
+            'type' =&gt; '-&gt;'
+        )
+        12 =&gt; Array &amp;13 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\phpunit'
+            'line' =&gt; 107
+            'function' =&gt; 'main'
+            'class' =&gt; 'PHPUnit\TextUI\Command'
+            'type' =&gt; '::'
+        )
+        13 =&gt; Array &amp;14 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\bin\phpunit'
+            'line' =&gt; 122
+            'function' =&gt; 'include'
+        )
+    )
+    'message' =&gt; 'Undefined array key "token_asistencia"'
+    'string' =&gt; ''
+    'code' =&gt; 2
+    'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+    'line' =&gt; 192
+    'previous' =&gt; null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:149</failure>
+      </testcase>
+      <testcase name="testGuardarNoDebePersistirUnAtletaConTelefonoInvalido" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="161" assertions="2" time="0.065483">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testGuardarNoDebePersistirUnAtletaConTelefonoInvalido
+BUG-02: guardar() retorno true con errores de validacion activos y persistio un telefono invalido en la BD.
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:170</failure>
+      </testcase>
+      <testcase name="testSetCampoNoDebePermitirAlmacenarXssEnTelefono" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="180" assertions="3" time="0.137463">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testSetCampoNoDebePermitirAlmacenarXssEnTelefono
+BUG-03: XSS ALMACENADO — la BD guarda "&lt;b&gt;HACK&lt;/b&gt;123" (HTML crudo inyectado via setCampo()+guardar()).
+Failed asserting that '&lt;b&gt;HACK&lt;/b&gt;123' does not contain "&lt;b&gt;".
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:197</failure>
+      </testcase>
+      <testcase name="testSetDatosConArrayEnCedulaDebeRegistrarErrorNoLanzarTypeError" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="211" assertions="1" time="0.041932">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testSetDatosConArrayEnCedulaDebeRegistrarErrorNoLanzarTypeError
+BUG-04: setDatos() crashea con input de tipo array: [TypeError] GrupoProyecto\SisBiomec\modelo\Atleta::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php on line 76
+Failed asserting that TypeError Object &amp;000000004db39130000000001c05ebee (
+    'message' =&gt; 'GrupoProyecto\SisBiomec\modelo\Atleta::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php on line 76'
+    'string' =&gt; ''
+    'code' =&gt; 0
+    'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\ValidacionesTrait.php'
+    'line' =&gt; 22
+    'previous' =&gt; null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:221</failure>
+      </testcase>
+      <testcase name="testIdCategoriaNoNumericoDebeGenerarErrorDeValidacion" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="233" assertions="1" time="0.046240">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testIdCategoriaNoNumericoDebeGenerarErrorDeValidacion
+BUG-05: id_categoria="abc" pasa la validacion sin ser numerico.
+Failed asserting that an array has the key 'id_categoria'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:240</failure>
+      </testcase>
+      <testcase name="testActualizarConIdDesbordadoDebeRegistrarErrorExplicativo" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="251" assertions="2" time="0.046233">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testActualizarConIdDesbordadoDebeRegistrarErrorExplicativo
+BUG-06: fallo de actualizar() por id desbordado no deja ningun error registrado (fallo silencioso).
+Failed asserting that an array is not empty.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:264</failure>
+      </testcase>
+      <testcase name="testEliminarIdInexistenteNoDebeReportarExito" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="274" assertions="1" time="0.016523">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testEliminarIdInexistenteNoDebeReportarExito
+BUG-07: eliminar(999999999) retorno true sin haber desactivado ninguna fila (falso exito).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:280</failure>
+      </testcase>
+      <testcase name="testProcesarFotoConArrayVacioNoDebeEmitirWarnings" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="291" assertions="1" time="0.028038">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testProcesarFotoConArrayVacioNoDebeEmitirWarnings
+BUG-08: procesarFoto([]) revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "error"
+Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000004db39121000000001c05ebee (
+    'serializableTrace' =&gt; Array &amp;0 (
+        0 =&gt; Array &amp;1 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+            'line' =&gt; 557
+            'function' =&gt; '__invoke'
+            'class' =&gt; 'PHPUnit\Util\ErrorHandler'
+            'type' =&gt; '-&gt;'
+        )
+        1 =&gt; Array &amp;2 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php'
+            'line' =&gt; 295
+            'function' =&gt; 'procesarFoto'
+            'class' =&gt; 'GrupoProyecto\SisBiomec\modelo\Atleta'
+            'type' =&gt; '-&gt;'
+        )
+        2 =&gt; Array &amp;3 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 1617
+            'function' =&gt; 'testProcesarFotoConArrayVacioNoDebeEmitirWarnings'
+            'class' =&gt; 'Tests\Unit\AtletaCasosEsquinaQATest'
+            'type' =&gt; '-&gt;'
+        )
+        3 =&gt; Array &amp;4 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 1223
+            'function' =&gt; 'runTest'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        4 =&gt; Array &amp;5 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestResult.php'
+            'line' =&gt; 729
+            'function' =&gt; 'runBare'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        5 =&gt; Array &amp;6 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 973
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestResult'
+            'type' =&gt; '-&gt;'
+        )
+        6 =&gt; Array &amp;7 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' =&gt; 685
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        7 =&gt; Array &amp;8 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' =&gt; 685
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestSuite'
+            'type' =&gt; '-&gt;'
+        )
+        8 =&gt; Array &amp;9 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\TestRunner.php'
+            'line' =&gt; 651
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestSuite'
+            'type' =&gt; '-&gt;'
+        )
+        9 =&gt; Array &amp;10 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' =&gt; 146
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\TextUI\TestRunner'
+            'type' =&gt; '-&gt;'
+        )
+        10 =&gt; Array &amp;11 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' =&gt; 99
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\TextUI\Command'
+            'type' =&gt; '-&gt;'
+        )
+        11 =&gt; Array &amp;12 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\phpunit'
+            'line' =&gt; 107
+            'function' =&gt; 'main'
+            'class' =&gt; 'PHPUnit\TextUI\Command'
+            'type' =&gt; '::'
+        )
+        12 =&gt; Array &amp;13 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\bin\phpunit'
+            'line' =&gt; 122
+            'function' =&gt; 'include'
+        )
+    )
+    'message' =&gt; 'Undefined array key "error"'
+    'string' =&gt; ''
+    'code' =&gt; 2
+    'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+    'line' =&gt; 557
+    'previous' =&gt; null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:301</failure>
+      </testcase>
+      <testcase name="testProcesarFotoSinClaveSizeNoDebeEmitirWarnings" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="312" assertions="1" time="0.029989">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testProcesarFotoSinClaveSizeNoDebeEmitirWarnings
+BUG-09: procesarFoto() sin clave "size" revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "size"
+Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000004db3912a000000001c05ebee (
+    'serializableTrace' =&gt; Array &amp;0 (
+        0 =&gt; Array &amp;1 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+            'line' =&gt; 572
+            'function' =&gt; '__invoke'
+            'class' =&gt; 'PHPUnit\Util\ErrorHandler'
+            'type' =&gt; '-&gt;'
+        )
+        1 =&gt; Array &amp;2 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php'
+            'line' =&gt; 320
+            'function' =&gt; 'procesarFoto'
+            'class' =&gt; 'GrupoProyecto\SisBiomec\modelo\Atleta'
+            'type' =&gt; '-&gt;'
+        )
+        2 =&gt; Array &amp;3 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 1617
+            'function' =&gt; 'testProcesarFotoSinClaveSizeNoDebeEmitirWarnings'
+            'class' =&gt; 'Tests\Unit\AtletaCasosEsquinaQATest'
+            'type' =&gt; '-&gt;'
+        )
+        3 =&gt; Array &amp;4 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 1223
+            'function' =&gt; 'runTest'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        4 =&gt; Array &amp;5 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestResult.php'
+            'line' =&gt; 729
+            'function' =&gt; 'runBare'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        5 =&gt; Array &amp;6 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 973
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestResult'
+            'type' =&gt; '-&gt;'
+        )
+        6 =&gt; Array &amp;7 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' =&gt; 685
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        7 =&gt; Array &amp;8 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' =&gt; 685
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestSuite'
+            'type' =&gt; '-&gt;'
+        )
+        8 =&gt; Array &amp;9 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\TestRunner.php'
+            'line' =&gt; 651
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestSuite'
+            'type' =&gt; '-&gt;'
+        )
+        9 =&gt; Array &amp;10 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' =&gt; 146
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\TextUI\TestRunner'
+            'type' =&gt; '-&gt;'
+        )
+        10 =&gt; Array &amp;11 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' =&gt; 99
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\TextUI\Command'
+            'type' =&gt; '-&gt;'
+        )
+        11 =&gt; Array &amp;12 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\phpunit'
+            'line' =&gt; 107
+            'function' =&gt; 'main'
+            'class' =&gt; 'PHPUnit\TextUI\Command'
+            'type' =&gt; '::'
+        )
+        12 =&gt; Array &amp;13 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\bin\phpunit'
+            'line' =&gt; 122
+            'function' =&gt; 'include'
+        )
+    )
+    'message' =&gt; 'Undefined array key "size"'
+    'string' =&gt; ''
+    'code' =&gt; 2
+    'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Atleta.php'
+    'line' =&gt; 572
+    'previous' =&gt; null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:328</failure>
+      </testcase>
+      <testcase name="testProcesarFotoNoDebeBorrarArchivosFueraDelDirectorioDeFotos" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="339" assertions="1" time="0.061897">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testProcesarFotoNoDebeBorrarArchivosFueraDelDirectorioDeFotos
+BUG-10: procesarFoto() BORRO un archivo fuera de assets/uploads/fotos/ (unlink sin validar ruta; con "../" permite borrado arbitrario en el servidor).
+Failed asserting that file "C:/xampp/htdocs/SIS-Biomec/docs/qa-evidencia/Atleta/tmp-victima-unlink.txt" exists.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:359</failure>
+      </testcase>
+      <testcase name="testTelefonoCompuestoSoloDeSimbolosDebeSerRechazado" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="369" assertions="1" time="0.028798">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testTelefonoCompuestoSoloDeSimbolosDebeSerRechazado
+BUG-11: telefono="+++++++" (sin un solo digito) pasa la validacion.
+Failed asserting that an array has the key 'telefono'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:376</failure>
+      </testcase>
+      <testcase name="testFechaNacimientoAnio1900DebeSerRechazadaPorEdadImposible" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="387" assertions="1" time="0.031277">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testFechaNacimientoAnio1900DebeSerRechazadaPorEdadImposible
+BUG-12: fecha_nacimiento=1900-01-01 (126 anos) pasa la validacion; la regla edadMaxima() existe en el trait pero jamas se invoca.
+Failed asserting that an array has the key 'fecha_nacimiento'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:394</failure>
+      </testcase>
+      <testcase name="testFechaRegistroClubAnteriorAlNacimientoDebeSerRechazada" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="412" assertions="1" time="0.031021">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\AtletaCasosEsquinaQATest::testFechaRegistroClubAnteriorAlNacimientoDebeSerRechazada
+BUG-14: registro en el club (1901) anterior al nacimiento (2010) pasa la validacion.
+Failed asserting that an array has the key 'fecha_registro_club'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php:422</failure>
+      </testcase>
+      <testcase name="testControlGuardarDatosValidosRetornaTrue" class="Tests\Unit\AtletaCasosEsquinaQATest" classname="Tests.Unit.AtletaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AtletaCasosEsquinaQATest.php" line="432" assertions="2" time="0.031730"/>
+    </testsuite>
+    <testsuite name="Tests\Unit\AutorizacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AutorizacionTest.php" tests="6" assertions="14" errors="0" warnings="0" failures="0" skipped="0" time="0.015019">
+      <testcase name="testPaginasPublicasPermitenAccesoSinSesion" class="Tests\Unit\AutorizacionTest" classname="Tests.Unit.AutorizacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AutorizacionTest.php" line="25" assertions="3" time="0.014677"/>
+      <testcase name="testPaginaNoMapeadaSeDeniega" class="Tests\Unit\AutorizacionTest" classname="Tests.Unit.AutorizacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AutorizacionTest.php" line="33" assertions="1" time="0.000111"/>
+      <testcase name="testVerificarSinPermisosEnSesionEsFalso" class="Tests\Unit\AutorizacionTest" classname="Tests.Unit.AutorizacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AutorizacionTest.php" line="39" assertions="2" time="0.000061"/>
+      <testcase name="testVerificarConPermisoCorrectoEnSesion" class="Tests\Unit\AutorizacionTest" classname="Tests.Unit.AutorizacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AutorizacionTest.php" line="46" assertions="3" time="0.000060"/>
+      <testcase name="testVerificacionDePermisosEsEstricta" class="Tests\Unit\AutorizacionTest" classname="Tests.Unit.AutorizacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AutorizacionTest.php" line="55" assertions="1" time="0.000054"/>
+      <testcase name="testTieneRolEvaluaListaCsv" class="Tests\Unit\AutorizacionTest" classname="Tests.Unit.AutorizacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\AutorizacionTest.php" line="62" assertions="4" time="0.000057"/>
+    </testsuite>
+    <testsuite name="Tests\Unit\EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" tests="13" assertions="19" errors="0" warnings="0" failures="0" skipped="0" time="0.200736">
+      <testcase name="testEventoCompletoNoGeneraErrores" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="36" assertions="1" time="0.054176"/>
+      <testcase name="testEventoVacioMarcaSoloLosCamposObligatorios" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="42" assertions="6" time="0.023016"/>
+      <testcase name="testTipoFueraDelCatalogoSeRechaza" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="54" assertions="1" time="0.000900"/>
+      <testcase name="testEstadoInvalidoSeRechaza" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="63" assertions="1" time="0.014368"/>
+      <testcase name="testNivelInvalidoSeRechaza" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="72" assertions="1" time="0.014988"/>
+      <testcase name="testFechaFinAnteriorAInicioSeRechaza" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="81" assertions="2" time="0.015901"/>
+      <testcase name="testFechaInicioConFormatoInvalidoSeRechaza" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="91" assertions="1" time="0.000904"/>
+      <testcase name="testMetaValidaNoGeneraErrores" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="100" assertions="1" time="0.000699"/>
+      <testcase name="testMetaConAtletaNoNumericoSeRechaza" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="112" assertions="1" time="0.014137"/>
+      <testcase name="testMetaConMarcaNegativaSeRechaza" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="124" assertions="1" time="0.014874"/>
+      <testcase name="testMetaConMarcaCeroSeAceptaComportamientoActual" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="133" assertions="1" time="0.015593"/>
+      <testcase name="testMetaConEstiloInvalidoSeRechaza" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="141" assertions="1" time="0.015251"/>
+      <testcase name="testMetaConDistanciaNoNumericaSeRechaza" class="Tests\Unit\EventoValidacionTest" classname="Tests.Unit.EventoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\EventoValidacionTest.php" line="153" assertions="1" time="0.015929"/>
+    </testsuite>
+    <testsuite name="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php" tests="7" assertions="9" errors="0" warnings="0" failures="6" skipped="0" time="0.278299">
+      <testcase name="testTextoComoArrayDebeRegistrarErrorNoLanzarTypeError" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php" line="63" assertions="1" time="0.072289">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testTextoComoArrayDebeRegistrarErrorNoLanzarTypeError
+BUG-OT-01: getRegistrarObservacion() con observacion_texto tipo array crashea: [TypeError] GrupoProyecto\SisBiomec\modelo\ObservacionTecnica::longitud(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\ObservacionTecnica.php on line 61
+Failed asserting that TypeError Object &amp;000000004db39092000000001c05ebee (
+    'message' =&gt; 'GrupoProyecto\SisBiomec\modelo\ObservacionTecnica::longitud(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\ObservacionTecnica.php on line 61'
+    'string' =&gt; ''
+    'code' =&gt; 0
+    'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\ValidacionesTrait.php'
+    'line' =&gt; 30
+    'previous' =&gt; null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php:74</failure>
+      </testcase>
+      <testcase name="testTextoConHtmlNoDebeAlmacenarseCrudo" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php" line="85" assertions="1" time="0.042082">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testTextoConHtmlNoDebeAlmacenarseCrudo
+BUG-OT-02: XSS ALMACENADO — la BD guarda "&lt;b&gt;HACK&lt;/b&gt; QAOT-XSS-7e55a928" (HTML crudo sin saneamiento).
+Failed asserting that '&lt;b&gt;HACK&lt;/b&gt; QAOT-XSS-7e55a928' does not contain "&lt;b&gt;".
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php:103</failure>
+      </testcase>
+      <testcase name="testRegistroSinIdUsuarioDebeGenerarErrorDeValidacionExplicito" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php" line="113" assertions="2" time="0.042774">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testRegistroSinIdUsuarioDebeGenerarErrorDeValidacionExplicito
+BUG-OT-03: el fallo se reporta solo como error generico de BD: {"bd":"Error interno al registrar la observacion."}
+Failed asserting that an array has the key 'id_usuario'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php:122</failure>
+      </testcase>
+      <testcase name="testActualizacionSinCambiosNoDebeReportarObservacionInexistente" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php" line="132" assertions="2" time="0.018296">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testActualizacionSinCambiosNoDebeReportarObservacionInexistente
+BUG-OT-04: actualizar la observacion existente #273 con los mismos valores retorno false con error "No se encontro la observacion a actualizar." — rowCount()=0 se confunde con inexistencia.
+Failed asserting that false is true.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php:148</failure>
+      </testcase>
+      <testcase name="testIdAtletaInexistenteNoDebePermitirObservacionHuerfana" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php" line="159" assertions="1" time="0.047566">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testIdAtletaInexistenteNoDebePermitirObservacionHuerfana
+BUG-OT-05: getRegistrarObservacion() retorno true para id_atleta=99999999 (inexistente): observacion huerfana persistida.
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php:166</failure>
+      </testcase>
+      <testcase name="testCalificacionCeroDebeSerRechazada" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php" line="177" assertions="1" time="0.026137">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\ObservacionTecnicaCasosEsquinaQATest::testCalificacionCeroDebeSerRechazada
+BUG-OT-06: getRegistrarObservacion() retorno true con calificacion=0 y la BD guarda calificacion='0' (fuera de la escala 1-5).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php:192</failure>
+      </testcase>
+      <testcase name="testControlRegistroValidoRetornaTrue" class="Tests\Unit\ObservacionTecnicaCasosEsquinaQATest" classname="Tests.Unit.ObservacionTecnicaCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionTecnicaCasosEsquinaQATest.php" line="199" assertions="1" time="0.029155"/>
+    </testsuite>
+    <testsuite name="Tests\Unit\ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" tests="13" assertions="24" errors="0" warnings="0" failures="0" skipped="0" time="0.057908">
+      <testcase name="testObservacionCompletaValidaNoGeneraErrores" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="49" assertions="1" time="0.011086"/>
+      <testcase name="testRegistroVacioExigeCamposObligatorios" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="56" assertions="5" time="0.000959"/>
+      <testcase name="testIdAtletaNoNumericoSeRechaza" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="68" assertions="1" time="0.014580"/>
+      <testcase name="testAspectoNoNumericoSeRechaza" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="77" assertions="1" time="0.001302"/>
+      <testcase name="testCalificacionFueraDeRangoSeRechaza" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="86" assertions="1" time="0.013312"/>
+      <testcase name="testCalificacionCeroSeAceptaComportamientoActual" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="96" assertions="1" time="0.000974"/>
+      <testcase name="testCalificacionesValidasSeAceptan" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="105" assertions="5" time="0.000737"/>
+      <testcase name="testTextoExcesivoSeRechaza" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="116" assertions="1" time="0.000648"/>
+      <testcase name="testIdSesionNoNumericoSeRechaza" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="125" assertions="1" time="0.000636"/>
+      <testcase name="testRegistrarSinDatosRetornaFalse" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="134" assertions="2" time="0.000611"/>
+      <testcase name="testActualizarSinIdSeRechaza" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="142" assertions="2" time="0.000684"/>
+      <testcase name="testEliminarConIdInvalidoSeRechaza" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="150" assertions="2" time="0.011239"/>
+      <testcase name="testActualizacionPermiteCamposOmitidos" class="Tests\Unit\ObservacionValidacionTest" classname="Tests.Unit.ObservacionValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ObservacionValidacionTest.php" line="157" assertions="1" time="0.001140"/>
+    </testsuite>
+    <testsuite name="Tests\Unit\PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php" tests="8" assertions="11" errors="0" warnings="0" failures="6" skipped="0" time="0.257128">
+      <testcase name="testValidarConIdTemporadaArrayDebeRegistrarErrorNoLanzarTypeError" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php" line="74" assertions="1" time="0.043287">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testValidarConIdTemporadaArrayDebeRegistrarErrorNoLanzarTypeError
+BUG-PER-01: validarDatosMacrociclo() con id_temporada tipo array crashea: [TypeError] GrupoProyecto\SisBiomec\modelo\Periodizacion::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php on line 44
+Failed asserting that TypeError Object &amp;000000004db39099000000001c05ebee (
+    'message' =&gt; 'GrupoProyecto\SisBiomec\modelo\Periodizacion::requerido(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php on line 44'
+    'string' =&gt; ''
+    'code' =&gt; 0
+    'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\ValidacionesTrait.php'
+    'line' =&gt; 22
+    'previous' =&gt; null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php:84</failure>
+      </testcase>
+      <testcase name="testMacrocicloDeMilAnosDebeSerRechazado" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php" line="96" assertions="1" time="0.032650">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testMacrocicloDeMilAnosDebeSerRechazado
+BUG-PER-02: un macrociclo 2026-01-01 a 2999-12-31 (973 anos) pasa la validacion sin errores.
+Failed asserting that an array has the key 'fecha_fin'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php:106</failure>
+      </testcase>
+      <testcase name="testRegistrarMacrocicloConDatosIncompletosDebeValidarYSinWarnings" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php" line="118" assertions="1" time="0.030292">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testRegistrarMacrocicloConDatosIncompletosDebeValidarYSinWarnings
+BUG-PER-03: registrarMacrociclo() con datos incompletos revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "fecha_inicio"
+Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000004db39088000000001c05ebee (
+    'serializableTrace' =&gt; Array &amp;0 (
+        0 =&gt; Array &amp;1 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php'
+            'line' =&gt; 141
+            'function' =&gt; '__invoke'
+            'class' =&gt; 'PHPUnit\Util\ErrorHandler'
+            'type' =&gt; '-&gt;'
+        )
+        1 =&gt; Array &amp;2 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php'
+            'line' =&gt; 124
+            'function' =&gt; 'registrarMacrociclo'
+            'class' =&gt; 'GrupoProyecto\SisBiomec\modelo\Periodizacion'
+            'type' =&gt; '-&gt;'
+        )
+        2 =&gt; Array &amp;3 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 1617
+            'function' =&gt; 'testRegistrarMacrocicloConDatosIncompletosDebeValidarYSinWarnings'
+            'class' =&gt; 'Tests\Unit\PeriodizacionCasosEsquinaQATest'
+            'type' =&gt; '-&gt;'
+        )
+        3 =&gt; Array &amp;4 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 1223
+            'function' =&gt; 'runTest'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        4 =&gt; Array &amp;5 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestResult.php'
+            'line' =&gt; 729
+            'function' =&gt; 'runBare'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        5 =&gt; Array &amp;6 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 973
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestResult'
+            'type' =&gt; '-&gt;'
+        )
+        6 =&gt; Array &amp;7 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' =&gt; 685
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        7 =&gt; Array &amp;8 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' =&gt; 685
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestSuite'
+            'type' =&gt; '-&gt;'
+        )
+        8 =&gt; Array &amp;9 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\TestRunner.php'
+            'line' =&gt; 651
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestSuite'
+            'type' =&gt; '-&gt;'
+        )
+        9 =&gt; Array &amp;10 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' =&gt; 146
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\TextUI\TestRunner'
+            'type' =&gt; '-&gt;'
+        )
+        10 =&gt; Array &amp;11 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' =&gt; 99
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\TextUI\Command'
+            'type' =&gt; '-&gt;'
+        )
+        11 =&gt; Array &amp;12 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\phpunit'
+            'line' =&gt; 107
+            'function' =&gt; 'main'
+            'class' =&gt; 'PHPUnit\TextUI\Command'
+            'type' =&gt; '::'
+        )
+        12 =&gt; Array &amp;13 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\bin\phpunit'
+            'line' =&gt; 122
+            'function' =&gt; 'include'
+        )
+    )
+    'message' =&gt; 'Undefined array key "fecha_inicio"'
+    'string' =&gt; ''
+    'code' =&gt; 2
+    'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\Periodizacion.php'
+    'line' =&gt; 141
+    'previous' =&gt; null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php:133</failure>
+      </testcase>
+      <testcase name="testEliminarMesocicloInexistenteNoDebeReportarExito" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php" line="145" assertions="1" time="0.030430">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testEliminarMesocicloInexistenteNoDebeReportarExito
+BUG-PER-04: eliminarMesociclo(999999999) retorno true sin haber eliminado ninguna fila (falso exito).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php:151</failure>
+      </testcase>
+      <testcase name="testConfigConPorcentajesImposiblesDebeSerRechazada" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php" line="162" assertions="2" time="0.040024">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testConfigConPorcentajesImposiblesDebeSerRechazada
+BUG-PER-05: generarPlanPeriodizacion() acepto pct_realizacion=101 (55+28+101=184%) y genero un plan: {"acumulacion_generado":7.7,"transmutacion_generado":30.8,"realizacion_generado":100,"deload_generado":0}
+Failed asserting that true is identical to false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php:178</failure>
+      </testcase>
+      <testcase name="testReglasDeDuracionMinimaDebenSerConsistentes" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php" line="191" assertions="3" time="0.037518">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\PeriodizacionCasosEsquinaQATest::testReglasDeDuracionMinimaDebenSerConsistentes
+BUG-PER-06: inconsistencia de reglas — validarDatosMacrociclo() acepta 21 dias (3 semanas) pero generarPlanPeriodizacion() lo rechaza: "Minimo 4 semanas requeridas para periodizacion."
+Failed asserting that false is identical to true.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php:208</failure>
+      </testcase>
+      <testcase name="testControlTransicionConIdInexistenteRetornaFalse" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php" line="216" assertions="1" time="0.027307"/>
+      <testcase name="testControlValidacionMacrocicloValidoSinErrores" class="Tests\Unit\PeriodizacionCasosEsquinaQATest" classname="Tests.Unit.PeriodizacionCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\PeriodizacionCasosEsquinaQATest.php" line="227" assertions="1" time="0.015619"/>
+    </testsuite>
+    <testsuite name="Tests\Unit\RespuestaTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\RespuestaTest.php" tests="4" assertions="16" errors="0" warnings="0" failures="0" skipped="0" time="0.023009">
+      <testcase name="testCatalogoContieneLasClavesDelSistema" class="Tests\Unit\RespuestaTest" classname="Tests.Unit.RespuestaTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\RespuestaTest.php" line="33" assertions="4" time="0.000144"/>
+      <testcase name="testTodosLosMensajesSonTextosNoVacios" class="Tests\Unit\RespuestaTest" classname="Tests.Unit.RespuestaTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\RespuestaTest.php" line="43" assertions="8" time="0.022697"/>
+      <testcase name="testMensajeDeDuplicadoEsClaroParaElUsuario" class="Tests\Unit\RespuestaTest" classname="Tests.Unit.RespuestaTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\RespuestaTest.php" line="52" assertions="1" time="0.000112"/>
+      <testcase name="testMensajeDeErrorTecnicoNoFiltraDetallesInternos" class="Tests\Unit\RespuestaTest" classname="Tests.Unit.RespuestaTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\RespuestaTest.php" line="59" assertions="3" time="0.000056"/>
+    </testsuite>
+    <testsuite name="Tests\Unit\TestFisicoCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php" tests="10" assertions="12" errors="0" warnings="0" failures="9" skipped="0" time="0.356693">
+      <testcase name="testEstadoComoArrayDebeRegistrarErrorNoLanzarTypeError" class="Tests\Unit\TestFisicoCasosEsquinaQATest" classname="Tests.Unit.TestFisicoCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php" line="86" assertions="1" time="0.056095">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\TestFisicoCasosEsquinaQATest::testEstadoComoArrayDebeRegistrarErrorNoLanzarTypeError
+BUG-TF-01: getRegistrarTest() con estado tipo array crashea: [TypeError] GrupoProyecto\SisBiomec\modelo\TestFisico::enEnum(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php on line 53
+Failed asserting that TypeError Object &amp;000000004db390f3000000001c05ebee (
+    'message' =&gt; 'GrupoProyecto\SisBiomec\modelo\TestFisico::enEnum(): Argument #1 ($valor) must be of type string, array given, called in C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php on line 53'
+    'string' =&gt; ''
+    'code' =&gt; 0
+    'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\ValidacionesTrait.php'
+    'line' =&gt; 120
+    'previous' =&gt; null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php:97</failure>
+      </testcase>
+      <testcase name="testRegistroSinFechaDebeGenerarErrorDeValidacionExplicito" class="Tests\Unit\TestFisicoCasosEsquinaQATest" classname="Tests.Unit.TestFisicoCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php" line="109" assertions="2" time="0.038209">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\TestFisicoCasosEsquinaQATest::testRegistroSinFechaDebeGenerarErrorDeValidacionExplicito
+BUG-TF-02: sin fecha el fallo se reporta solo como error generico de BD: {"bd":"Error interno al registrar el test."}
+Failed asserting that an array has the key 'fecha'.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php:118</failure>
+      </testcase>
+      <testcase name="testValorNoNumericoNoDebeRegistrarseComoCero" class="Tests\Unit\TestFisicoCasosEsquinaQATest" classname="Tests.Unit.TestFisicoCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php" line="128" assertions="1" time="0.036761">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\TestFisicoCasosEsquinaQATest::testValorNoNumericoNoDebeRegistrarseComoCero
+BUG-TF-03: getRegistrarTest() retorno true y la BD guardo la medicion "'0.00'" (coercion silenciosa (float)"no-es-un-numero" = 0.0).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php:145</failure>
+      </testcase>
+      <testcase name="testIdAtletaInexistenteNoDebePermitirRegistroHuerfano" class="Tests\Unit\TestFisicoCasosEsquinaQATest" classname="Tests.Unit.TestFisicoCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php" line="157" assertions="1" time="0.041852">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\TestFisicoCasosEsquinaQATest::testIdAtletaInexistenteNoDebePermitirRegistroHuerfano
+BUG-TF-04: getRegistrarTest() retorno true para id_atleta=99999999 (inexistente): registro huerfano persistido (sin FK que lo impida).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php:164</failure>
+      </testcase>
+      <testcase name="testActualizacionSinCambiosNoDebeReportarRegistroInexistente" class="Tests\Unit\TestFisicoCasosEsquinaQATest" classname="Tests.Unit.TestFisicoCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php" line="175" assertions="2" time="0.018256">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\TestFisicoCasosEsquinaQATest::testActualizacionSinCambiosNoDebeReportarRegistroInexistente
+BUG-TF-05: actualizar el registro existente #340 con los mismos valores retorno false con error "No se encontro el registro a actualizar." — rowCount()=0 se confunde con inexistencia.
+Failed asserting that false is true.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php:193</failure>
+      </testcase>
+      <testcase name="testReferenciaMinMayorQueMaxDebeSerRechazada" class="Tests\Unit\TestFisicoCasosEsquinaQATest" classname="Tests.Unit.TestFisicoCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php" line="203" assertions="1" time="0.028260">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\TestFisicoCasosEsquinaQATest::testReferenciaMinMayorQueMaxDebeSerRechazada
+BUG-TF-06: crearTipoPredefinido() acepto valor_referencia_min=100 &gt; valor_referencia_max=10 y creo el tipo de test.
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php:216</failure>
+      </testcase>
+      <testcase name="testNombreVariableComoArrayDebeRegistrarErrorNoLanzarTypeError" class="Tests\Unit\TestFisicoCasosEsquinaQATest" classname="Tests.Unit.TestFisicoCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php" line="227" assertions="1" time="0.042207">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\TestFisicoCasosEsquinaQATest::testNombreVariableComoArrayDebeRegistrarErrorNoLanzarTypeError
+BUG-TF-07: crearTipoPredefinido() con nombre_variable tipo array crashea: [TypeError] trim(): Argument #1 ($string) must be of type string, array given
+Failed asserting that TypeError Object &amp;000000004db390eb000000001c05ebee (
+    'message' =&gt; 'trim(): Argument #1 ($string) must be of type string, array given'
+    'string' =&gt; ''
+    'code' =&gt; 0
+    'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php'
+    'line' =&gt; 477
+    'previous' =&gt; null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php:240</failure>
+      </testcase>
+      <testcase name="testCrearTestPersonalizadoSinCreadorNoDebeEmitirWarningNiAceptarCero" class="Tests\Unit\TestFisicoCasosEsquinaQATest" classname="Tests.Unit.TestFisicoCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php" line="251" assertions="1" time="0.016180">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\TestFisicoCasosEsquinaQATest::testCrearTestPersonalizadoSinCreadorNoDebeEmitirWarningNiAceptarCero
+BUG-TF-08: crearTestPersonalizado() sin id_usuario_creador revienta con: [PHPUnit\Framework\Error\Warning] Undefined array key "id_usuario_creador"
+Failed asserting that PHPUnit\Framework\Error\Warning Object &amp;000000004db390d5000000001c05ebee (
+    'serializableTrace' =&gt; Array &amp;0 (
+        0 =&gt; Array &amp;1 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php'
+            'line' =&gt; 724
+            'function' =&gt; '__invoke'
+            'class' =&gt; 'PHPUnit\Util\ErrorHandler'
+            'type' =&gt; '-&gt;'
+        )
+        1 =&gt; Array &amp;2 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php'
+            'line' =&gt; 258
+            'function' =&gt; 'crearTestPersonalizado'
+            'class' =&gt; 'GrupoProyecto\SisBiomec\modelo\TestFisico'
+            'type' =&gt; '-&gt;'
+        )
+        2 =&gt; Array &amp;3 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 1617
+            'function' =&gt; 'testCrearTestPersonalizadoSinCreadorNoDebeEmitirWarningNiAceptarCero'
+            'class' =&gt; 'Tests\Unit\TestFisicoCasosEsquinaQATest'
+            'type' =&gt; '-&gt;'
+        )
+        3 =&gt; Array &amp;4 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 1223
+            'function' =&gt; 'runTest'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        4 =&gt; Array &amp;5 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestResult.php'
+            'line' =&gt; 729
+            'function' =&gt; 'runBare'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        5 =&gt; Array &amp;6 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestCase.php'
+            'line' =&gt; 973
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestResult'
+            'type' =&gt; '-&gt;'
+        )
+        6 =&gt; Array &amp;7 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' =&gt; 685
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestCase'
+            'type' =&gt; '-&gt;'
+        )
+        7 =&gt; Array &amp;8 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\Framework\TestSuite.php'
+            'line' =&gt; 685
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestSuite'
+            'type' =&gt; '-&gt;'
+        )
+        8 =&gt; Array &amp;9 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\TestRunner.php'
+            'line' =&gt; 651
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\Framework\TestSuite'
+            'type' =&gt; '-&gt;'
+        )
+        9 =&gt; Array &amp;10 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' =&gt; 146
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\TextUI\TestRunner'
+            'type' =&gt; '-&gt;'
+        )
+        10 =&gt; Array &amp;11 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\src\TextUI\Command.php'
+            'line' =&gt; 99
+            'function' =&gt; 'run'
+            'class' =&gt; 'PHPUnit\TextUI\Command'
+            'type' =&gt; '-&gt;'
+        )
+        11 =&gt; Array &amp;12 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\phpunit\phpunit\phpunit'
+            'line' =&gt; 107
+            'function' =&gt; 'main'
+            'class' =&gt; 'PHPUnit\TextUI\Command'
+            'type' =&gt; '::'
+        )
+        12 =&gt; Array &amp;13 (
+            'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\vendor\bin\phpunit'
+            'line' =&gt; 122
+            'function' =&gt; 'include'
+        )
+    )
+    'message' =&gt; 'Undefined array key "id_usuario_creador"'
+    'string' =&gt; ''
+    'code' =&gt; 2
+    'file' =&gt; 'C:\xampp\htdocs\SIS-Biomec\src\modelo\TestFisico.php'
+    'line' =&gt; 724
+    'previous' =&gt; null
+) is null.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php:265</failure>
+      </testcase>
+      <testcase name="testNombreDeTipoDeTestDuplicadoDebeSerRechazado" class="Tests\Unit\TestFisicoCasosEsquinaQATest" classname="Tests.Unit.TestFisicoCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php" line="281" assertions="1" time="0.035437">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Unit\TestFisicoCasosEsquinaQATest::testNombreDeTipoDeTestDuplicadoDebeSerRechazado
+BUG-TF-09: crearTipoPredefinido() creo un duplicado exacto del tipo "Lactato 4x200 Acum" (sin unique ni validacion de nombre).
+Failed asserting that true is false.
+
+C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php:297</failure>
+      </testcase>
+      <testcase name="testControlRegistroValidoRetornaTrue" class="Tests\Unit\TestFisicoCasosEsquinaQATest" classname="Tests.Unit.TestFisicoCasosEsquinaQATest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoCasosEsquinaQATest.php" line="304" assertions="1" time="0.043436"/>
+    </testsuite>
+    <testsuite name="Tests\Unit\TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" tests="18" assertions="32" errors="0" warnings="0" failures="0" skipped="0" time="0.165973">
+      <testcase name="testRegistroCompletoValidoNoGeneraErrores" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="68" assertions="1" time="0.025422"/>
+      <testcase name="testRegistroVacioSoloExigeIdAtleta" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="75" assertions="3" time="0.000904"/>
+      <testcase name="testIdAtletaNoNumericoSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="85" assertions="1" time="0.000726"/>
+      <testcase name="testFechaInvalidaSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="94" assertions="1" time="0.000671"/>
+      <testcase name="testObservacionesExcesivasSeRechazan" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="103" assertions="1" time="0.013257"/>
+      <testcase name="testEstadoFueraDeEnumSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="112" assertions="1" time="0.000760"/>
+      <testcase name="testEstadosValidosSeAceptan" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="121" assertions="3" time="0.014640"/>
+      <testcase name="testRegistrarSinTipoTestSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="132" assertions="2" time="0.015820"/>
+      <testcase name="testRegistrarSinValoresSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="140" assertions="2" time="0.014457"/>
+      <testcase name="testRegistrarValoresNoArraySeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="148" assertions="2" time="0.015541"/>
+      <testcase name="testActualizarSinIdSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="156" assertions="2" time="0.000952"/>
+      <testcase name="testActualizacionPermiteOmitirIdAtleta" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="164" assertions="1" time="0.000777"/>
+      <testcase name="testEliminarConIdInvalidoSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="171" assertions="2" time="0.014024"/>
+      <testcase name="testCrearTipoSinNombreSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="178" assertions="2" time="0.000895"/>
+      <testcase name="testCrearTipoNombreCortoSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="187" assertions="2" time="0.014467"/>
+      <testcase name="testCrearTipoSinVariablesSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="196" assertions="2" time="0.015835"/>
+      <testcase name="testCrearTipoConVariableSinNombreSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="203" assertions="2" time="0.015998"/>
+      <testcase name="testCrearTipoReferenciaNoDecimalSeRechaza" class="Tests\Unit\TestFisicoValidacionTest" classname="Tests.Unit.TestFisicoValidacionTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\TestFisicoValidacionTest.php" line="211" assertions="2" time="0.000827"/>
+    </testsuite>
+    <testsuite name="Tests\Unit\UsuarioModeloTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\UsuarioModeloTest.php" tests="8" assertions="15" errors="0" warnings="0" failures="0" skipped="0" time="0.075715">
+      <testcase name="testContrasenaDemasiadoCortaDebeFallar" class="Tests\Unit\UsuarioModeloTest" classname="Tests.Unit.UsuarioModeloTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\UsuarioModeloTest.php" line="10" assertions="3" time="0.019035"/>
+      <testcase name="testContrasenaSinNumerosDebeFallar" class="Tests\Unit\UsuarioModeloTest" classname="Tests.Unit.UsuarioModeloTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\UsuarioModeloTest.php" line="22" assertions="2" time="0.000921"/>
+      <testcase name="testContrasenaValidaDebePasar" class="Tests\Unit\UsuarioModeloTest" classname="Tests.Unit.UsuarioModeloTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\UsuarioModeloTest.php" line="33" assertions="1" time="0.000743"/>
+      <testcase name="testContrasenaSoloNumerosDebeFallar" class="Tests\Unit\UsuarioModeloTest" classname="Tests.Unit.UsuarioModeloTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\UsuarioModeloTest.php" line="42" assertions="2" time="0.024471"/>
+      <testcase name="testContrasenaSoloLetrasDebeFallar" class="Tests\Unit\UsuarioModeloTest" classname="Tests.Unit.UsuarioModeloTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\UsuarioModeloTest.php" line="51" assertions="2" time="0.014868"/>
+      <testcase name="testContrasenaEnElLimiteMinimoDebePasar" class="Tests\Unit\UsuarioModeloTest" classname="Tests.Unit.UsuarioModeloTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\UsuarioModeloTest.php" line="60" assertions="1" time="0.000880"/>
+      <testcase name="testContrasenaExcesivamenteLargaDebeFallar" class="Tests\Unit\UsuarioModeloTest" classname="Tests.Unit.UsuarioModeloTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\UsuarioModeloTest.php" line="67" assertions="2" time="0.000655"/>
+      <testcase name="testContrasenaVaciaDebeFallar" class="Tests\Unit\UsuarioModeloTest" classname="Tests.Unit.UsuarioModeloTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\UsuarioModeloTest.php" line="77" assertions="2" time="0.014142"/>
+    </testsuite>
+    <testsuite name="Tests\Unit\ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" tests="17" assertions="51" errors="0" warnings="0" failures="0" skipped="0" time="0.022398">
+      <testcase name="testRequeridoRechazaVacioYEspacios" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="125" assertions="4" time="0.000082"/>
+      <testcase name="testRequeridoAceptaValorConContenido" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="134" assertions="2" time="0.000068"/>
+      <testcase name="testLongitudValidaLimitesInclusivos" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="141" assertions="5" time="0.000055"/>
+      <testcase name="testSoloLetrasAceptaAcentosYRechazaNumeros" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="151" assertions="3" time="0.000053"/>
+      <testcase name="testSoloLetrasyNumerosAceptaSimbolosBasicos" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="159" assertions="2" time="0.000083"/>
+      <testcase name="testFechaValidaExigeFormatoYCalendarioReal" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="166" assertions="5" time="0.000056"/>
+      <testcase name="testFechaNoFuturaRechazaElManana" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="178" assertions="2" time="0.000065"/>
+      <testcase name="testEdadMinimaRechazaMenoresDeEdad" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="187" assertions="4" time="0.000367"/>
+      <testcase name="testEdadMaximaRechazaFechasMuyAntiguas" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="198" assertions="3" time="0.000067"/>
+      <testcase name="testEnEnumEsSensibleAMayusculas" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="206" assertions="3" time="0.000054"/>
+      <testcase name="testSoloNumerosRechazaLetras" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="214" assertions="2" time="0.000046"/>
+      <testcase name="testCorreoValidoDetectaFormatosInvalidos" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="221" assertions="3" time="0.000053"/>
+      <testcase name="testCedulaAceptaFormatoVenezolano" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="229" assertions="4" time="0.000047"/>
+      <testcase name="testTelefonoValidaRangoDeLongitud" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="238" assertions="3" time="0.000045"/>
+      <testcase name="testDecimalValidoExigePuntoDecimal" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="246" assertions="4" time="0.000046"/>
+      <testcase name="testAgregarErrorNoSobrescribeElPrimero" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="255" assertions="1" time="0.000043"/>
+      <testcase name="testErroresAcumulanCamposDistintos" class="Tests\Unit\ValidacionesTraitTest" classname="Tests.Unit.ValidacionesTraitTest" file="C:\xampp\htdocs\SIS-Biomec\tests\Unitario\ValidacionesTraitTest.php" line="263" assertions="1" time="0.021168"/>
+    </testsuite>
+  </testsuite>
+</testsuites>
