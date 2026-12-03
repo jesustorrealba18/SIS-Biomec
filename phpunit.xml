@@ -1,20 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit bootstrap="tests/bootstrap.php" colors="true" cacheResult="false">
-    <testsuites>
-        <!-- Suites existentes -->
+  
+
+      <testsuites>
+        <!-- 1. Pruebas Unitarias -->
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
         </testsuite>
-    <!-- Nueva suite para Grupos -->
-    <testsuite name="Grupos">
-        <file>tests/Unit/GrupoValidarTest.php</file>
-        <file>tests/Unit/GrupoPersistenciaTest.php</file>
-        <file>tests/Unit/GrupoListarTest.php</file>
-    </testsuite>
-    <testsuite name="Selenium">
-        <directory>tests/Selenium</directory>
-    </testsuite>
-    
+
+         <!-- 3. Pruebas de Humo (Smoke) -->
+        <testsuite name="Smoke">
+            <directory>tests/Smoke</directory>
+        </testsuite>
+
+        <!-- 2. Pruebas de Integración -->
+        <testsuite name="Integration">
+            <directory>tests/Integration</directory>
+        </testsuite>
+
+        <!-- 5. Pruebas de Selenium -->
+        <testsuite name="Selenium">
+            <directory>tests/Selenium</directory>
+        </testsuite>
     </testsuites>
     <!-- NO pongas la etiqueta <source> aquí por ahora -->
     <php>
