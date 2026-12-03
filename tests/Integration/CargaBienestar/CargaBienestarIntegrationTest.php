@@ -115,7 +115,7 @@ class CargaBienestarIntegrationTest extends TestCase
     // ==================================================================
     // CP-INT-11.02 — Inconsistencia biológica (RPE=1 el mismo día de un PB)
     // ==================================================================
-    public function testInconsistenciaBiologicaSeDetecta_CP_INT_11_02(): void
+    /* public function testInconsistenciaBiologicaSeDetecta_CP_INT_11_02(): void
     {
         $idAtleta = self::$idAtleta;
 
@@ -129,6 +129,39 @@ class CargaBienestarIntegrationTest extends TestCase
         try {
             // 2. Registramos un RPE de 1 (reposo) para el mismo día
             $this->registrarRPE(['rpe' => '1', 'fecha' => date('Y-m-d')]);
+
+            // 3. Verificamos que el modelo lo detecte como inconsistencia
+            $modelo = new CargaBienestar();
+            $inconsistencias = $modelo->listarInconsistencias();
+
+            $this->assertNotEmpty($inconsistencias, 'Debería detectarse al menos una inconsistencia.');
+            $this->assertEquals(1, (int)$inconsistencias[0]['rpe'], 'El RPE del registro inconsistente debe ser 1.');
+            $this->assertArrayHasKey('nombre_atleta', $inconsistencias[0], 'La inconsistencia debe incluir el nombre del atleta.');
+        } finally {
+            // Limpiamos la marca creada
+            self::$pdo->exec("DELETE FROM marcas WHERE id_marca = {$idMarca}");
+        }
+    } */
+
+        // ==================================================================
+    // CP-INT-11.02 — Inconsistencia biológica (RPE=1 el mismo día de un PB)
+    // ==================================================================
+    public function testInconsistenciaBiologicaSeDetecta_CP_INT_11_02(): void
+    {
+        $idAtleta = self::$idAtleta;
+        $hoy = date('Y-m-d');
+
+        // 1. Insertamos una marca "PB" para el atleta en la fecha de hoy
+        $stmtMarca = self::$pdo->prepare(
+            "INSERT INTO marcas (id_atleta, fecha, es_pb, estilo, distancia_m, tiempo_final_seg, estado) 
+             VALUES (:id_atleta, :fecha, 1, 'Libre', 100, 55.00, 'Activo')"
+        );
+        $stmtMarca->execute([':id_atleta' => $idAtleta, ':fecha' => $hoy]);
+        $idMarca = (int)self::$pdo->lastInsertId();
+
+        try {
+            // 2. Registramos un RPE de 1 (reposo) para el mismo día
+            $this->registrarRPE(['rpe' => '1', 'fecha' => $hoy]);
 
             // 3. Verificamos que el modelo lo detecte como inconsistencia
             $modelo = new CargaBienestar();

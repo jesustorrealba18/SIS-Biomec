@@ -536,7 +536,7 @@ public function test_CP_INT_05_12_atleta_solo_ve_sus_datos(): void
         $idAtleta = (int)self::$pdo->lastInsertId();
         $this->assertGreaterThan(0, $idAtleta, 'No se insertó el atleta de prueba.');
 
-        try {
+       /*  try {
             $stmt = self::$pdo->prepare(
                 "SELECT c.nombre FROM atletas a
                  INNER JOIN categorias_feveda c ON a.id_categoria = c.id_categoria
@@ -548,6 +548,23 @@ public function test_CP_INT_05_12_atleta_solo_ve_sus_datos(): void
             $this->assertSame('Infantil A', $cat,
                 'Trigger trg_asignar_categoria_insert no asignó Infantil A.');
         } finally {
+            self::$pdo->prepare("DELETE FROM atletas WHERE id_atleta = :id")
+                     ->execute([':id' => $idAtleta]);
+        } */
+       try {
+            $stmt = self::$pdo->prepare(
+                "SELECT c.nombre FROM atletas a
+                 INNER JOIN categorias_feveda c ON a.id_categoria = c.id_categoria
+                 WHERE a.id_atleta = :id"
+            );
+            $stmt->execute([':id' => $idAtleta]);
+            $cat = $stmt->fetchColumn();
+
+            $this->assertSame('Infantil A', $cat,
+                'Trigger trg_asignar_categoria_insert no asignó Infantil A.');
+        } finally {
+            self::$pdo->prepare("DELETE FROM asistencia WHERE id_atleta = :id")
+                     ->execute([':id' => $idAtleta]);
             self::$pdo->prepare("DELETE FROM atletas WHERE id_atleta = :id")
                      ->execute([':id' => $idAtleta]);
         }

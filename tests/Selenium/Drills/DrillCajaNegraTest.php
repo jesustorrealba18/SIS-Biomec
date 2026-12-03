@@ -52,7 +52,7 @@ class DrillCajaNegraTest extends BaseSeleniumTestCase
         $this->page->abrir();
     }
 
-    protected function tearDown(): void
+   /*  protected function tearDown(): void
     {
         try {
             $pdo = self::conectarBdDrills();
@@ -61,6 +61,21 @@ class DrillCajaNegraTest extends BaseSeleniumTestCase
                 $stmt->execute([':maxId' => self::$maxIdDrillInicial]);
             }
             $stmtNombre = $pdo->prepare("DELETE FROM drills WHERE nombre LIKE 'Ejercicio Test Auto%'");
+            $stmtNombre->execute();
+        } catch (\Throwable $e) {
+            // No bloquear el cierre del navegador si falla la limpieza
+        }
+
+        parent::tearDown();
+    } */
+   protected function tearDown(): void
+    {
+        try {
+            $pdo = self::conectarBdDrills();
+            $stmt = $pdo->prepare('DELETE FROM drills WHERE id_drill > :maxId');
+            $stmt->execute([':maxId' => self::$maxIdDrillInicial]);
+
+            $stmtNombre = $pdo->prepare("DELETE FROM drills WHERE nombre LIKE 'Ejercicio Test%'");
             $stmtNombre->execute();
         } catch (\Throwable $e) {
             // No bloquear el cierre del navegador si falla la limpieza
