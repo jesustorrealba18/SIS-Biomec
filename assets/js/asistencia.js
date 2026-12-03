@@ -357,6 +357,9 @@ document.getElementById('selectSesion').addEventListener('change', async (e) => 
             }
         } catch (err) {
             console.error("Error al detener la cámara al cambiar de sesión", err);
+        }finally {
+            html5QrCode = null; // <-- Garantiza instancia limpia al volver a encender
+            Asistencia.camaraActiva = false;
         }
 
         Asistencia.camaraActiva = false;
