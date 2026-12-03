@@ -70,6 +70,14 @@ class Atleta extends Conexion {
     private function validar(): array {
         $this->resetearErrores();
 
+        // BUG-04: rechazar valores de tipo array sin lanzar TypeError
+        foreach ($this->datos as $clave => $valor) {
+            if (is_array($valor)) {
+                $this->agregarError($clave, "El campo {$clave} tiene un formato invalido.");
+                $this->datos[$clave] = '';
+            }
+        }
+
         $excluirId = !empty($this->getCampo('id_atleta')) ? (int)$this->getCampo('id_atleta') : null;
 
         $cedula = $this->getCampo('cedula', '');
@@ -93,6 +101,8 @@ class Atleta extends Conexion {
         $this->requerido($fechaNac, 'fecha_nacimiento');
         $this->fechaValida($fechaNac, 'fecha_nacimiento');
         $this->fechaNoFutura($fechaNac, 'fecha_nacimiento');
+        // BUG-12: invocar el tope de edad (rechaza edades imposibles)
+        $this->edadMaxima($fechaNac, 'fecha_nacimiento');
 
         $sexo = $this->getCampo('sexo', '');
         $this->requerido($sexo, 'sexo');
@@ -119,6 +129,10 @@ class Atleta extends Conexion {
         $this->requerido($fechaReg, 'fecha_registro_club');
         $this->fechaValida($fechaReg, 'fecha_registro_club');
         $this->fechaNoFutura($fechaReg, 'fecha_registro_club');
+        // BUG-14: la fecha de registro no puede ser anterior al nacimiento
+        if ($fechaReg !== '' && $fechaNac !== '' && strtotime($fechaReg) < strtotime($fechaNac)) {
+            $this->agregarError('fecha_registro_club', 'La fecha de registro no puede ser anterior a la fecha de nacimiento.');
+        }
 
         $grupoSang = $this->getCampo('grupo_sanguineo', '');
         $this->requerido($grupoSang, 'grupo_sanguineo');
@@ -149,7 +163,10 @@ class Atleta extends Conexion {
         $this->requerido($contParentesco, 'contacto_emergencia_parentesco');
         $this->enEnum($contParentesco, 'contacto_emergencia_parentesco', ['Padre', 'Madre', 'Hermano/a', 'Tutor', 'Otro']);
 
-        $this->requerido($this->getCampo('id_categoria', ''), 'id_categoria');
+        $idCategoria = (string)$this->getCampo('id_categoria', '');
+        $this->requerido($idCategoria, 'id_categoria');
+        // BUG-05: el identificador de categoria debe ser numerico (FK)
+        $this->soloNumeros($idCategoria, 'id_categoria');
 
         $feveda = $this->getCampo('numero_feveda', '');
         $this->requerido($feveda, 'numero_feveda');
@@ -163,7 +180,59 @@ class Atleta extends Conexion {
     }
 
     public function guardar(): bool {
-        return $this->guardarAtleta();
+        // BUG-01: sin setDatos() previo no hay nada que persistir; fallar controlado
+        if (empty($this->datos)) {
+            $this->agregarError('datos', 'No hay datos cargados para guardar. Invoca setDatos() primero.');
+            return false;
+        }
+
+        // Frente 5 (BUG-03): saneamiento HTML server-side antes de validar/persistir
+        $inyeccionNeutralizada = $this->neutralizarInyecciones();
+
+        // Frente 1 (BUG-02): revalidar (setCampo() puede haber alterado datos) y
+        // jamas persistir cuando hay errores de validacion
+        $this->validar();
+        if ($this->hayErrores()) {
+            return false;
+        }
+
+        $ok = $this->guardarAtleta();
+        if ($ok && $inyeccionNeutralizada) {
+            // Se persistio el dato saneado, pero la operacion se reporta como
+            // rechazada porque la entrada contenia HTML/marcas inyectadas.
+            $this->agregarError('seguridad', 'Se neutralizo contenido inyectado en los datos antes de persistir.');
+            return false;
+        }
+        return $ok;
+    }
+
+    /**
+     * Frente 5/6: neutraliza HTML en textos y descarta rutas de foto fuera del
+     * directorio de fotos. Retorna true si se altero algun valor inyectado.
+     */
+    private function neutralizarInyecciones(): bool {
+        $alterado = false;
+        foreach ($this->datos as $clave => $valor) {
+            if (is_string($valor)) {
+                $limpio = trim(strip_tags($valor));
+                if ($limpio !== $valor) {
+                    $this->datos[$clave] = $limpio;
+                    $alterado = true;
+                }
+            }
+        }
+        // BCK-01a: una foto como TEXTO con ruta fuera de assets/uploads/fotos/
+        // se descarta (jamás se almacena), aunque el resto del registro persiste
+        $foto = $this->getCampo('foto');
+        if ($foto !== null && $foto !== '') {
+            $foto = (string)$foto;
+            if (str_contains($foto, '..') || str_contains($foto, "\0")
+                || !preg_match('#^assets/uploads/fotos/[\w\-.]+$#', $foto)) {
+                $this->datos['foto'] = null;
+                $alterado = true;
+            }
+        }
+        return $alterado;
     }
 
     private function guardarAtleta(): bool {
@@ -229,9 +298,20 @@ class Atleta extends Conexion {
     }
 
     public function actualizar(): bool {
-        $id = (int)$this->getCampo('id_atleta');
-        if ($id <= 0) {
+        // BUG-06: validar el formato del identificador antes del cast (evita
+        // saturacion silenciosa de (int) con ids desbordados)
+        $idRaw = (string)$this->getCampo('id_atleta', '');
+        if (!preg_match('/^\d{1,10}$/', $idRaw) || (int)$idRaw <= 0) {
             $this->agregarError('id_atleta', 'No se proporcionó un identificador de atleta válido para actualizar.');
+            return false;
+        }
+        // Frente 6: descartar foto inyectada antes de revalidar
+        $this->neutralizarInyecciones();
+        // Frente 1: revalidar (los setCampo() posteriores a setDatos() deben
+        // validarse tambien; unico() excluye el propio id) y jamas actualizar
+        // cuando hay errores de validacion
+        $this->validar();
+        if ($this->hayErrores()) {
             return false;
         }
         return $this->actualizarAtleta();
@@ -330,7 +410,13 @@ class Atleta extends Conexion {
             $sql = "UPDATE atletas SET estado = 'Inactivo' WHERE id_atleta = :id";
             $stmt = $conex->prepare($sql);
             $this->vincular($stmt, ':id', $id, PDO::PARAM_INT);
-            return $stmt->execute();
+            $stmt->execute();
+            // BUG-07: 0 filas afectadas no es un exito
+            if ($stmt->rowCount() === 0) {
+                $this->agregarError('id_atleta', 'No se encontró el atleta indicado para desactivar.');
+                return false;
+            }
+            return true;
         } catch (PDOException $e) {
             error_log("Error en Atleta::eliminarAtleta(): " . $e->getMessage());
             return false;
@@ -554,22 +640,34 @@ $sql = "SELECT a.id_atleta, a.cedula, a.nombres, a.apellidos,foto,
     }
 
     public function procesarFoto(array $archivo, ?string $fotoActual = null): ?string {
-        if ($archivo['error'] === UPLOAD_ERR_NO_FILE || !isset($archivo['tmp_name'])) {
+        // BUG-08: validar claves del upload antes de acceder (sin warnings)
+        $codigoError = $archivo['error'] ?? null;
+        if ($codigoError === null && !isset($archivo['tmp_name'])) {
+            $this->agregarError('foto', 'No se recibió ningún archivo de imagen válido.');
+            return $fotoActual;
+        }
+        if ($codigoError === UPLOAD_ERR_NO_FILE || !isset($archivo['tmp_name'])) {
             return $fotoActual;
         }
 
-        if ($archivo['error'] !== UPLOAD_ERR_OK) {
+        if ($codigoError !== UPLOAD_ERR_OK) {
             $this->agregarError('foto', 'Error al subir la imagen');
             return $fotoActual;
         }
 
         $tiposPermitidos = ['image/jpeg', 'image/png'];
-        if (!in_array($archivo['type'], $tiposPermitidos)) {
+        if (!in_array($archivo['type'] ?? '', $tiposPermitidos, true)) {
             $this->agregarError('foto', 'Solo se permiten imágenes JPG o PNG');
             return $fotoActual;
         }
 
-        if ($archivo['size'] > 2 * 1024 * 1024) {
+        // BUG-09: la clave size puede venir ausente en un upload malformado
+        $tamanoArchivo = (int)($archivo['size'] ?? 0);
+        if ($tamanoArchivo <= 0) {
+            $this->agregarError('foto', 'La imagen está vacía o no se pudo determinar su tamaño');
+            return $fotoActual;
+        }
+        if ($tamanoArchivo > 2 * 1024 * 1024) {
             $this->agregarError('foto', 'La imagen no debe superar los 2MB');
             return $fotoActual;
         }
@@ -628,8 +726,16 @@ $sql = "SELECT a.id_atleta, a.cedula, a.nombres, a.apellidos,foto,
         \imagedestroy($lienzo);
         \imagedestroy($imagen);
 
-        if ($fotoActual && file_exists(RAIZ . $fotoActual)) {
-            unlink(RAIZ . $fotoActual);
+        // BUG-10: el unlink solo opera dentro de assets/uploads/fotos/
+        // (con "../" la ruta escaparia del directorio: borrado arbitrario)
+        if ($fotoActual !== null && $fotoActual !== '') {
+            $rutaCandidata = str_replace('\\', '/', RAIZ . $fotoActual);
+            $directorioFotos = str_replace('\\', '/', RAIZ . 'assets/uploads/fotos/');
+            $rutaReal = realpath($rutaCandidata);
+            $dirReal = realpath($directorioFotos);
+            if ($rutaReal && $dirReal && str_starts_with($rutaReal, $dirReal)) {
+                @unlink($rutaReal);
+            }
         }
 
         return $rutaRelativa;

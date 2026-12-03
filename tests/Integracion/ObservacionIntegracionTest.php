@@ -93,15 +93,18 @@ class ObservacionIntegracionTest extends IntegrationTestCase
         $this->assertNotEmpty($fila['fecha_registro']);
     }
 
-    // CP-INT-41: sin id_usuario falla a nivel BD — hallazgo OF-1 (columna NOT NULL sin validacion del modelo)
-    public function testRegistrarSinIdUsuarioFallaErrorBD(): void
+    // CP-INT-41: hallazgo OF-1 REMEDIADO — sin id_usuario el modelo ahora
+    // rechaza con un error de validacion explicito del campo (antes fallaba
+    // a nivel BD con el error generico 'bd').
+    public function testRegistrarSinIdUsuarioGeneraValidacionExplicita(): void
     {
         $idAtleta = $this->crearAtletaPrueba();
         $idAspecto = $this->crearAspectoPrueba();
 
         $this->ot->setAtributos($this->datosObservacion($idAtleta, $idAspecto));
-        $this->assertFalse($this->ot->getRegistrarObservacion(), 'Hallazgo OF-1: sin id_usuario debe fallar porque la columna es NOT NULL.');
-        $this->assertArrayHasKey('bd', $this->ot->obtenerErrores(), 'El modelo reporta error BD generico en lugar de una validacion de campo.');
+        $this->assertFalse($this->ot->getRegistrarObservacion(), 'OF-1 remediado: sin id_usuario debe fallar con validacion, no con error BD.');
+        $this->assertArrayHasKey('id_usuario', $this->ot->obtenerErrores(), 'OF-1 remediado: el error debe identificar el campo id_usuario.');
+        $this->assertArrayNotHasKey('bd', $this->ot->obtenerErrores(), 'OF-1 remediado: ya no debe producirse el error generico de BD.');
 
         $total = (int)$this->pdoNatacion->query(
             "SELECT COUNT(*) FROM observaciones_tecnicas WHERE id_atleta = {$idAtleta}"

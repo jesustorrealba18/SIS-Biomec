@@ -91,14 +91,15 @@ class ObservacionValidacionTest extends TestCase
         $this->assertArrayHasKey('calificacion', $this->ot->obtenerErrores());
     }
 
-    // CP-UNI-62b: comportamiento actual documentado — la calificacion 0 se
-    // acepta porque el codigo usa !empty() (falsy en PHP). Hallazgo OF-2.
-    public function testCalificacionCeroSeAceptaComportamientoActual(): void
+    // CP-UNI-62b: hallazgo OF-2 REMEDIADO — la calificacion 0 ya no se acepta:
+    // la validacion compara contra cadena vacia (no contra empty()), por lo que
+    // el '0' falsy ahora alcanza el enEnum y se rechaza.
+    public function testCalificacionCeroSeRechazaHallazgoRemediado(): void
     {
         $datos = $this->datosValidos();
         $datos['calificacion'] = '0';
         $this->validarInternos(false, $datos);
-        $this->assertSame([], $this->ot->obtenerErrores(), 'Hallazgo OF-2: calificacion 0 pasa la validacion actual.');
+        $this->assertArrayHasKey('calificacion', $this->ot->obtenerErrores(), 'OF-2 remediado: la calificacion 0 debe rechazarse.');
     }
 
     // CP-UNI-63: las calificaciones 1 a 5 se aceptan

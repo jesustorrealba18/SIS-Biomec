@@ -29,7 +29,7 @@ class TestFisicoCasosEsquinaQATest extends TestCase
     {
         $this->modelo = new TestFisico();
         $this->pdo = new PDO(
-            'mysql:host=localhost;dbname=sis_natacion;charset=utf8mb4',
+            'mysql:host=localhost;dbname=sis_natacion_test;charset=utf8mb4',
             'root',
             '',
             [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
@@ -94,7 +94,7 @@ class TestFisicoCasosEsquinaQATest extends TestCase
         }
         $this->assertNull(
             $excepcion,
-            'BUG-TF-01: getRegistrarTest() con estado tipo array crashea: [' . get_class($excepcion) . '] ' . $excepcion->getMessage()
+            'BUG-TF-01: getRegistrarTest() con estado tipo array crashea: [' . ($excepcion ? get_class($excepcion) : 'ninguna') . '] ' . ($excepcion ? $excepcion->getMessage() : 'sin mensaje')
         );
         $this->assertArrayHasKey('estado', $this->modelo->obtenerErrores(), 'BUG-TF-01: debio registrarse error de validacion para estado.');
     }
@@ -190,7 +190,7 @@ class TestFisicoCasosEsquinaQATest extends TestCase
         $this->assertTrue(
             $resultado,
             'BUG-TF-05: actualizar el registro existente #' . $idRegistro . ' con los mismos valores retorno false con error "' .
-            ($this->modelo->obtenerErrores()['actualizacion'] ?? 'ninguno') . '" — rowCount()=0 se confunde con inexistencia.'
+            ($this->modelo->obtenerErrores()['actualizacion'] ?? 'ninguno') . '" â€” rowCount()=0 se confunde con inexistencia.'
         );
     }
 
@@ -237,7 +237,7 @@ class TestFisicoCasosEsquinaQATest extends TestCase
         }
         $this->assertNull(
             $excepcion,
-            'BUG-TF-07: crearTipoPredefinido() con nombre_variable tipo array crashea: [' . get_class($excepcion) . '] ' . $excepcion->getMessage()
+            'BUG-TF-07: crearTipoPredefinido() con nombre_variable tipo array crashea: [' . ($excepcion ? get_class($excepcion) : 'ninguna') . '] ' . ($excepcion ? $excepcion->getMessage() : 'sin mensaje')
         );
     }
 
@@ -262,7 +262,7 @@ class TestFisicoCasosEsquinaQATest extends TestCase
         }
         $this->assertNull(
             $excepcion,
-            'BUG-TF-08: crearTestPersonalizado() sin id_usuario_creador revienta con: [' . get_class($excepcion) . '] ' . $excepcion->getMessage()
+            'BUG-TF-08: crearTestPersonalizado() sin id_usuario_creador revienta con: [' . ($excepcion ? get_class($excepcion) : 'ninguna') . '] ' . ($excepcion ? $excepcion->getMessage() : 'sin mensaje')
         );
         $this->assertSame(
             0,

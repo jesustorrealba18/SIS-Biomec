@@ -41,6 +41,14 @@ class Periodizacion extends Conexion {
     public function validarDatosMacrociclo(array $datos): array {
         $this->resetearErrores();
 
+        // BUG-PER-01: rechazar valores de tipo array sin lanzar TypeError
+        foreach (['id_temporada', 'id_grupo', 'nombre', 'fecha_inicio', 'fecha_fin', 'id_evento_objetivo'] as $campo) {
+            if (isset($datos[$campo]) && is_array($datos[$campo])) {
+                $this->agregarError($campo, "El campo {$campo} tiene un formato invalido.");
+                $datos[$campo] = '';
+            }
+        }
+
         $this->requerido($datos['id_temporada'] ?? '', 'id_temporada');
         $this->soloNumeros($datos['id_temporada'] ?? '', 'id_temporada');
 
@@ -65,6 +73,10 @@ class Periodizacion extends Conexion {
             $diffDias = (strtotime($datos['fecha_fin']) - strtotime($datos['fecha_inicio'])) / 86400;
             if ($diffDias < 21) {
                 $this->agregarError('fecha_fin', 'El macrociclo debe tener al menos 3 semanas (21 dias).');
+            }
+            // BUG-PER-02: tope superior de horizonte (rechaza intervalos absurdos)
+            if ($diffDias > 730) {
+                $this->agregarError('fecha_fin', 'El horizonte del macrociclo no puede superar los 2 años (730 dias).');
             }
         }
 
@@ -130,6 +142,11 @@ class Periodizacion extends Conexion {
     // =====================================================================
 
     public function registrarMacrociclo(array $datos): bool {
+        // BUG-PER-03: el registro debe invocar su propia validacion antes del INSERT
+        $errores = $this->validarDatosMacrociclo($datos);
+        if (!empty($errores)) {
+            return false;
+        }
         $conex = $this->pdo;
         try {
             $sql = "INSERT INTO macrociclos (id_temporada, id_grupo, nombre, fecha_inicio, fecha_fin, id_evento_objetivo, estado)
@@ -152,6 +169,14 @@ class Periodizacion extends Conexion {
     public function editarMacrociclo(array $datos): bool {
         $conex = $this->pdo;
         try {
+            // BCK-05: existencia real del macrociclo antes de actualizar
+            $stmtChk = $conex->prepare("SELECT id_macrociclo FROM macrociclos WHERE id_macrociclo = :id");
+            $stmtChk->bindValue(':id', (int)$datos['id_macrociclo'], PDO::PARAM_INT);
+            $stmtChk->execute();
+            if (!$stmtChk->fetch(PDO::FETCH_ASSOC)) {
+                return false;
+            }
+
             $sql = "UPDATE macrociclos SET
                         id_temporada = :id_temporada,
                         id_grupo = :id_grupo,
@@ -183,6 +208,13 @@ class Periodizacion extends Conexion {
         $conex = $this->pdo;
         $cfg = array_merge(self::CONFIG_POR_DEFECTO, $config);
 
+        // BUG-PER-05: la suma de porcentajes de las fases no puede exceder el 100%
+        $sumaPct = (int)$cfg['pct_acumulacion'] + (int)$cfg['pct_transmutacion']
+                 + (int)$cfg['pct_realizacion'] + (int)$cfg['pct_deload'];
+        if ($sumaPct > 100 || min((int)$cfg['pct_acumulacion'], (int)$cfg['pct_transmutacion'], (int)$cfg['pct_realizacion'], (int)$cfg['pct_deload']) < 0) {
+            return ['exito' => false, 'mensaje' => 'Configuracion invalida: la suma de porcentajes de las fases no puede exceder el 100%.'];
+        }
+
         try {
             $conex->beginTransaction();
 
@@ -204,9 +236,10 @@ class Periodizacion extends Conexion {
             $totalDias = (int)($diffSeg / 86400);
             $totalSemanas = (int)ceil($totalDias / 7);
 
-            if ($totalSemanas < 4) {
+            // BUG-PER-06: regla consistente con validarDatosMacrociclo (3 semanas)
+            if ($totalSemanas < 3) {
                 $conex->rollBack();
-                return ['exito' => false, 'mensaje' => 'Minimo 4 semanas requeridas para periodizacion.'];
+                return ['exito' => false, 'mensaje' => 'Minimo 3 semanas requeridas para periodizacion.'];
             }
 
             $sqlDelete = "DELETE FROM fases_periodizacion WHERE id_macrociclo = :id";
@@ -449,6 +482,14 @@ class Periodizacion extends Conexion {
 
     public function registrarMesociclo(array $datos): bool {
         $conex = $this->pdo;
+        // BCK-06: las semanas, cuando se envian, deben ser numericas
+        // (el cast silencioso (int)'abc' = 0 creaba mesociclos corruptos)
+        foreach (['semana_inicio', 'semana_fin'] as $campoSemana) {
+            if (!empty($datos[$campoSemana]) && !ctype_digit((string)$datos[$campoSemana])) {
+                $this->agregarError($campoSemana, "El campo {$campoSemana} debe ser numerico.");
+                return false;
+            }
+        }
         try {
             $sql = "INSERT INTO mesociclos (id_macrociclo, id_fase, nombre, semana_inicio, semana_fin, objetivo, volumen_objetivo_m)
                     VALUES (:id_macro, :id_fase, :nombre, :sem_ini, :sem_fin, :objetivo, :vol)";
@@ -507,6 +548,12 @@ class Periodizacion extends Conexion {
             $stmt = $conex->prepare($sql);
             $stmt->bindValue(':id', $id, PDO::PARAM_INT);
             $stmt->execute();
+
+            // BUG-PER-04: 0 filas eliminadas no es un exito
+            if ($stmt->rowCount() === 0) {
+                $conex->rollBack();
+                return false;
+            }
 
             $conex->commit();
             return true;

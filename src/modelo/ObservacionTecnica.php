@@ -36,6 +36,14 @@ class ObservacionTecnica extends Conexion {
     private function validarAtributosInternos(bool $paraActualizacion = false): bool {
         $this->resetearErrores();
 
+        // BUG-OT-01: rechazar valores de tipo array sin lanzar TypeError
+        foreach (['id_atleta', 'id_sesion', 'id_aspecto_tecnico', 'calificacion', 'observacion_texto', 'id_usuario'] as $campo) {
+            if (is_array($this->datos[$campo] ?? null)) {
+                $this->agregarError($campo, "El campo {$campo} tiene un formato invalido.");
+                $this->datos[$campo] = null;
+            }
+        }
+
         if (!$paraActualizacion || isset($this->datos['id_atleta'])) {
             $this->requerido((string)($this->datos['id_atleta'] ?? ''), 'id_atleta');
             $this->soloNumeros((string)($this->datos['id_atleta'] ?? ''), 'id_atleta');
@@ -47,17 +55,20 @@ class ObservacionTecnica extends Conexion {
         }
 
         if (!$paraActualizacion || isset($this->datos['calificacion'])) {
-            $this->requerido((string)($this->datos['calificacion'] ?? ''), 'calificacion');
-            if (!empty($this->datos['calificacion'])) {
-                $this->enEnum((string)$this->datos['calificacion'], 'calificacion', ['1', '2', '3', '4', '5']);
+            // BUG-OT-06: '0' es falsy en PHP pero es una calificacion invalida;
+            // la comparacion debe ser contra cadena vacia, no contra empty()
+            $calificacion = (string)($this->datos['calificacion'] ?? '');
+            $this->requerido($calificacion, 'calificacion');
+            if ($calificacion !== '') {
+                $this->enEnum($calificacion, 'calificacion', ['1', '2', '3', '4', '5']);
             }
         }
 
-        if (!empty($this->datos['id_sesion'])) {
+        if (!empty($this->datos['id_sesion']) && is_string($this->datos['id_sesion'])) {
             $this->soloNumeros((string)$this->datos['id_sesion'], 'id_sesion');
         }
 
-        if (!empty($this->datos['observacion_texto'])) {
+        if (!empty($this->datos['observacion_texto']) && is_string($this->datos['observacion_texto'])) {
             $this->longitud($this->datos['observacion_texto'], 'observacion_texto', 0, 500);
         }
 
@@ -68,7 +79,52 @@ class ObservacionTecnica extends Conexion {
         if (!$this->validarAtributosInternos(false)) {
             return false;
         }
-        return $this->registrarObservacionBD();
+
+        // BUG-OT-03: id_usuario es obligatorio al registrar (columna NOT NULL)
+        $idUsuario = (string)($this->datos['id_usuario'] ?? '');
+        if (trim($idUsuario) === '' || !ctype_digit($idUsuario)) {
+            $this->agregarError('id_usuario', 'El campo id_usuario es obligatorio.');
+            return false;
+        }
+
+        // BUG-OT-05: integridad referencial — el atleta debe existir
+        $stmtChk = $this->pdo->prepare('SELECT COUNT(*) FROM atletas WHERE id_atleta = :id');
+        $stmtChk->bindValue(':id', (int)$this->datos['id_atleta'], PDO::PARAM_INT);
+        $stmtChk->execute();
+        if ((int)$stmtChk->fetchColumn() === 0) {
+            $this->agregarError('id_atleta', 'El atleta indicado no existe.');
+            return false;
+        }
+
+        // BCK-11: integridad referencial — la sesion indicada debe existir
+        if (!empty($this->datos['id_sesion'])) {
+            $stmtSes = $this->pdo->prepare('SELECT COUNT(*) FROM sesiones WHERE id_sesion = :id');
+            $stmtSes->bindValue(':id', (int)$this->datos['id_sesion'], PDO::PARAM_INT);
+            $stmtSes->execute();
+            if ((int)$stmtSes->fetchColumn() === 0) {
+                $this->agregarError('id_sesion', 'La sesion indicada no existe.');
+                return false;
+            }
+        }
+
+        // Frente 5 (BUG-OT-02 / INT-09): neutralizar HTML crudo antes de
+        // persistir; la operacion se reporta como rechazada porque la entrada
+        // contenia marcas (el dato almacenado queda limpio).
+        $inyeccionNeutralizada = false;
+        if (isset($this->datos['observacion_texto']) && is_string($this->datos['observacion_texto'])) {
+            $textoLimpio = trim(str_replace("\0", '', strip_tags($this->datos['observacion_texto'])));
+            if ($textoLimpio !== trim($this->datos['observacion_texto'])) {
+                $this->datos['observacion_texto'] = $textoLimpio;
+                $inyeccionNeutralizada = true;
+            }
+        }
+
+        $ok = $this->registrarObservacionBD();
+        if ($ok && $inyeccionNeutralizada) {
+            $this->agregarError('seguridad', 'Se neutralizo contenido HTML inyectado en el texto de la observacion.');
+            return false;
+        }
+        return $ok;
     }
 
     private function registrarObservacionBD(): bool {
@@ -117,11 +173,36 @@ class ObservacionTecnica extends Conexion {
             return false;
         }
 
-        return $this->actualizarObservacionBD($id);
+        // Frente 5: neutralizar HTML crudo y reportar la inyeccion
+        $inyeccionNeutralizada = false;
+        if (isset($this->datos['observacion_texto']) && is_string($this->datos['observacion_texto'])) {
+            $textoLimpio = trim(str_replace("\0", '', strip_tags($this->datos['observacion_texto'])));
+            if ($textoLimpio !== trim($this->datos['observacion_texto'])) {
+                $this->datos['observacion_texto'] = $textoLimpio;
+                $inyeccionNeutralizada = true;
+            }
+        }
+
+        $ok = $this->actualizarObservacionBD($id);
+        if ($ok && $inyeccionNeutralizada) {
+            $this->agregarError('seguridad', 'Se neutralizo contenido HTML inyectado en el texto de la observacion.');
+            return false;
+        }
+        return $ok;
     }
 
     private function actualizarObservacionBD(int $id_observacion): bool {
         try {
+            // BUG-OT-04: existencia real del registro antes de actualizar
+            // (rowCount()=0 con datos identicos no significa "no encontrada")
+            $stmtChk = $this->pdo->prepare("SELECT id_observacion FROM observaciones_tecnicas WHERE id_observacion = :id");
+            $stmtChk->bindValue(':id', $id_observacion, PDO::PARAM_INT);
+            $stmtChk->execute();
+            if (!$stmtChk->fetch(PDO::FETCH_ASSOC)) {
+                $this->agregarError('actualizacion', 'No se encontro la observacion a actualizar.');
+                return false;
+            }
+
             $this->pdo->beginTransaction();
 
             $sql = "UPDATE observaciones_tecnicas SET
@@ -146,12 +227,6 @@ class ObservacionTecnica extends Conexion {
                 'id_observacion_local' => $id_observacion
             ]);
             $stmt->execute();
-
-            if ($stmt->rowCount() === 0) {
-                $this->pdo->rollBack();
-                $this->agregarError('actualizacion', 'No se encontro la observacion a actualizar.');
-                return false;
-            }
 
             $this->pdo->commit();
             return true;

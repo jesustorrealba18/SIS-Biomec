@@ -14,6 +14,16 @@ use GrupoProyecto\SisBiomec\seguridad\Autorizacion;
 
 $objAtleta = new Atleta();
 
+// BCK-08: solo GET y POST son metodos soportados por este endpoint
+if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'POST'], true)) {
+    if (ob_get_level()) { ob_end_clean(); }
+    header('Allow: GET, POST');
+    http_response_code(405);
+    header('Content-Type: application/json');
+    echo json_encode(['status' => 'error', 'message' => 'Metodo HTTP no soportado.']);
+    exit;
+}
+
 function jsonSalida($datos) {
     if (ob_get_level()) ob_end_clean();
     header('Content-Type: application/json');
@@ -22,6 +32,14 @@ function jsonSalida($datos) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // BCK-07: un body JSON sobre un endpoint que espera form no se procesa
+    if (str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
+        if (ob_get_level()) { ob_end_clean(); }
+        http_response_code(415);
+        header('Content-Type: application/json');
+        echo json_encode(['status' => 'error', 'message' => 'Content-Type no soportado: este endpoint espera application/x-www-form-urlencoded.']);
+        exit;
+    }
     $accion = $_POST['accion'] ?? $_GET['accion'] ?? '';
 
     if ($accion === 'guardar') {
@@ -153,7 +171,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     }
 
     if ($accion === 'obtener' && isset($_GET['id'])) {
-        jsonSalida($objAtleta->obtenerDetallePorId((int)$_GET['id']));
+        $detalle = $objAtleta->obtenerDetallePorId((int)$_GET['id']);
+        if (!$detalle) {
+            // INT-03: recurso inexistente responde 404, no 200 con null
+            http_response_code(404);
+            jsonSalida(['status' => 'error', 'message' => 'Atleta no encontrado.']);
+        }
+        // BCK-02: el token de asistencia y los datos medicos solo se exponen
+        // a usuarios con permiso de gestion sobre atletas
+        if (!Autorizacion::verificar('atletas', 'gestionar')) {
+            unset(
+                $detalle['token_asistencia'],
+                $detalle['grupo_sanguineo'],
+                $detalle['alergias'],
+                $detalle['condiciones_previas'],
+                $detalle['contacto_emergencia_nombre'],
+                $detalle['contacto_emergencia_telefono'],
+                $detalle['contacto_emergencia_parentesco'],
+                $detalle['seguro_medico'],
+                $detalle['numero_feveda'],
+                $detalle['club_procedencia']
+            );
+        }
+        jsonSalida($detalle);
     }
 
     if ($accion === 'categorias') {

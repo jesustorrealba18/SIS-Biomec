@@ -53,7 +53,7 @@
             <?php if(!empty($error)): ?>
                 <div class="bg-red-500/10 border-l-4 border-red-500 text-red-400 text-sm p-4 rounded-r-xl mb-6 flex items-center">
                     <i class="fas fa-circle-exclamation mr-3 text-lg"></i> 
-                    <span><?php echo $error; ?></span>
+                    <span><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></span>
                 </div>
             <?php endif; ?>
 

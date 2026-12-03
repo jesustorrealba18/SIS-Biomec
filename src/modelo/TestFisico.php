@@ -36,20 +36,28 @@ class TestFisico extends Conexion {
     private function validarAtributosInternos(bool $paraActualizacion = false): bool {
         $this->resetearErrores();
 
+        // BUG-TF-01: rechazar valores de tipo array sin lanzar TypeError
+        foreach (['id_atleta', 'id_tipo_test', 'id_test_pers', 'fecha', 'id_usuario_toma', 'observaciones', 'estado'] as $campo) {
+            if (is_array($this->datos[$campo] ?? null)) {
+                $this->agregarError($campo, "El campo {$campo} tiene un formato invalido.");
+                $this->datos[$campo] = null;
+            }
+        }
+
         if (!$paraActualizacion || isset($this->datos['id_atleta'])) {
             $this->requerido((string)($this->datos['id_atleta'] ?? ''), 'id_atleta');
             $this->soloNumeros((string)($this->datos['id_atleta'] ?? ''), 'id_atleta');
         }
 
-        if (!empty($this->datos['fecha'])) {
+        if (!empty($this->datos['fecha']) && is_string($this->datos['fecha'])) {
             $this->fechaValida($this->datos['fecha'], 'fecha');
         }
 
-        if (!empty($this->datos['observaciones'])) {
+        if (!empty($this->datos['observaciones']) && is_string($this->datos['observaciones'])) {
             $this->longitud($this->datos['observaciones'], 'observaciones', 0, 500);
         }
 
-        if (!empty($this->datos['estado'])) {
+        if (!empty($this->datos['estado']) && is_string($this->datos['estado'])) {
             $this->enEnum($this->datos['estado'], 'estado', ['Completo', 'Parcial', 'Cancelado']);
         }
 
@@ -72,6 +80,39 @@ class TestFisico extends Conexion {
         $valores = $this->datos['valores'] ?? [];
         if (!is_array($valores) || empty($valores)) {
             $this->agregarError('valores', 'Debe ingresar al menos un valor para las variables del test.');
+            return false;
+        }
+
+        // BUG-TF-03 + BCK-03/BCK-04: cada valor exige clave numerica positiva y
+        // magnitud finita dentro del rango de la columna decimal(10,2)
+        foreach ($valores as $idVar => $valor) {
+            if (!ctype_digit((string)$idVar) || (int)$idVar <= 0) {
+                $this->agregarError('valores', "La variable {$idVar} no tiene un identificador valido.");
+                return false;
+            }
+            if (!is_numeric($valor)) {
+                $this->agregarError('valores', "El valor de la variable {$idVar} debe ser numerico.");
+                return false;
+            }
+            $valorFloat = (float)$valor;
+            if (!is_finite($valorFloat) || abs($valorFloat) > 99999999.99) {
+                $this->agregarError('valores', "El valor de la variable {$idVar} esta fuera del rango permitido.");
+                return false;
+            }
+        }
+
+        // BUG-TF-02: la fecha es obligatoria al registrar (columna NOT NULL)
+        if (empty($this->datos['fecha'])) {
+            $this->agregarError('fecha', 'La fecha del test es obligatoria.');
+            return false;
+        }
+
+        // BUG-TF-04: integridad referencial — el atleta debe existir
+        $stmtChk = $this->pdo->prepare('SELECT COUNT(*) FROM atletas WHERE id_atleta = :id');
+        $stmtChk->bindValue(':id', (int)$this->datos['id_atleta'], PDO::PARAM_INT);
+        $stmtChk->execute();
+        if ((int)$stmtChk->fetchColumn() === 0) {
+            $this->agregarError('id_atleta', 'El atleta indicado no existe.');
             return false;
         }
 
@@ -155,7 +196,22 @@ class TestFisico extends Conexion {
 
     private function actualizarTestBD(int $id_registro): bool {
         try {
+            // BUG-TF-05: existencia real del registro antes de actualizar
+            // (rowCount()=0 con datos identicos no significa "no encontrado")
+            $stmtChk = $this->pdo->prepare("SELECT estado FROM registros_test WHERE id_registro_test = :id");
+            $stmtChk->bindValue(':id', $id_registro, PDO::PARAM_INT);
+            $stmtChk->execute();
+            $existente = $stmtChk->fetch(PDO::FETCH_ASSOC);
+            if (!$existente) {
+                $this->agregarError('actualizacion', 'No se encontro el registro a actualizar.');
+                return false;
+            }
+
             $this->pdo->beginTransaction();
+
+            // Hallazgo TF-5 remediado: sin estado explicito se conserva el actual
+            // (nunca escribir NULL/vacio sobre la columna enum)
+            $estadoFinal = !empty($this->datos['estado']) ? $this->datos['estado'] : $existente['estado'];
 
             $sql = "UPDATE registros_test SET
                         id_atleta = :id_atleta,
@@ -178,15 +234,10 @@ class TestFisico extends Conexion {
             ];
 
             $this->autoBind($stmt, $mapa, $this->datos, [
-                'id_registro_local' => $id_registro
+                'id_registro_local' => $id_registro,
+                'estado'            => $estadoFinal
             ]);
             $stmt->execute();
-
-            if ($stmt->rowCount() === 0) {
-                $this->pdo->rollBack();
-                $this->agregarError('actualizacion', 'No se encontro el registro a actualizar.');
-                return false;
-            }
 
             $valores = $this->datos['valores'] ?? [];
             if (is_array($valores) && !empty($valores)) {
@@ -474,17 +525,42 @@ class TestFisico extends Conexion {
             $this->agregarError('variables', 'Debe agregar al menos una variable.');
         } else {
             foreach ($variables as $i => $v) {
-                $nomVar = trim($v['nombre_variable'] ?? '');
+                $nomVarRaw = $v['nombre_variable'] ?? '';
+                // BUG-TF-07: rechazar arrays sin TypeError
+                if (is_array($nomVarRaw)) {
+                    $this->agregarError("variable_{$i}", "El nombre de la variable #" . ($i + 1) . " tiene un formato invalido.");
+                    $nomVarRaw = '';
+                }
+                $nomVar = trim((string)$nomVarRaw);
                 if ($nomVar === '') {
                     $this->agregarError("variable_{$i}", "El nombre de la variable #" . ($i + 1) . " es obligatorio.");
                 } else {
                     $this->longitud($nomVar, "variable_{$i}", 2, 80);
                 }
-                $uniVar = trim($v['unidad'] ?? '');
+                $uniVarRaw = $v['unidad'] ?? '';
+                if (is_array($uniVarRaw)) {
+                    $this->agregarError("unidad_{$i}", "La unidad de la variable #" . ($i + 1) . " tiene un formato invalido.");
+                    $uniVarRaw = '';
+                }
+                $uniVar = trim((string)$uniVarRaw);
                 if ($uniVar !== '') {
                     $this->longitud($uniVar, "unidad_{$i}", 1, 20);
                 }
             }
+        }
+
+        // BUG-TF-06: coherencia logica min <= max
+        $refMin = $datos['valor_referencia_min'] ?? null;
+        $refMax = $datos['valor_referencia_max'] ?? null;
+        if ($refMin !== null && $refMax !== null && $refMin !== '' && $refMax !== ''
+            && is_numeric($refMin) && is_numeric($refMax)
+            && (float)$refMin > (float)$refMax) {
+            $this->agregarError('valor_referencia_max', 'El valor de referencia minimo no puede superar el maximo.');
+        }
+
+        // BUG-TF-09: unicidad del nombre del tipo de test (catalogo)
+        if ($nombre !== '') {
+            $this->unico($this->pdo, $nombre, 'tipos_test_predefinidos', 'nombre', null, 'id_tipo_test');
         }
 
         if (!empty($this->obtenerErrores())) return false;
@@ -563,17 +639,40 @@ class TestFisico extends Conexion {
             $this->agregarError('variables', 'Debe agregar al menos una variable.');
         } else {
             foreach ($variables as $i => $v) {
-                $nomVar = trim($v['nombre_variable'] ?? '');
+                $nomVarRaw = $v['nombre_variable'] ?? '';
+                if (is_array($nomVarRaw)) {
+                    $this->agregarError("variable_{$i}", "El nombre de la variable #" . ($i + 1) . " tiene un formato invalido.");
+                    $nomVarRaw = '';
+                }
+                $nomVar = trim((string)$nomVarRaw);
                 if ($nomVar === '') {
                     $this->agregarError("variable_{$i}", "El nombre de la variable #" . ($i + 1) . " es obligatorio.");
                 } else {
                     $this->longitud($nomVar, "variable_{$i}", 2, 80);
                 }
-                $uniVar = trim($v['unidad'] ?? '');
+                $uniVarRaw = $v['unidad'] ?? '';
+                if (is_array($uniVarRaw)) {
+                    $this->agregarError("unidad_{$i}", "La unidad de la variable #" . ($i + 1) . " tiene un formato invalido.");
+                    $uniVarRaw = '';
+                }
+                $uniVar = trim((string)$uniVarRaw);
                 if ($uniVar !== '') {
                     $this->longitud($uniVar, "unidad_{$i}", 1, 20);
                 }
             }
+        }
+
+        $refMin = $datos['valor_referencia_min'] ?? null;
+        $refMax = $datos['valor_referencia_max'] ?? null;
+        if ($refMin !== null && $refMax !== null && $refMin !== '' && $refMax !== ''
+            && is_numeric($refMin) && is_numeric($refMax)
+            && (float)$refMin > (float)$refMax) {
+            $this->agregarError('valor_referencia_max', 'El valor de referencia minimo no puede superar el maximo.');
+        }
+
+        if ($nombre !== '') {
+            $idExcluir = isset($datos['id_tipo_test']) ? (int)$datos['id_tipo_test'] : $id;
+            $this->unico($this->pdo, $nombre, 'tipos_test_predefinidos', 'nombre', $idExcluir, 'id_tipo_test');
         }
 
         if (!empty($this->obtenerErrores())) return false;
@@ -660,6 +759,12 @@ class TestFisico extends Conexion {
     public function crearTestPersonalizado(array $datos, array $variables): int {
         $this->resetearErrores();
 
+        // BUG-TF-08: el creador es obligatorio (evita insertar id_usuario_creador = 0)
+        if (empty($datos['id_usuario_creador'])) {
+            $this->agregarError('id_usuario_creador', 'Debe indicar el usuario que crea el test personalizado.');
+            return 0;
+        }
+
         $nombre = trim($datos['nombre'] ?? '');
         if ($nombre === '') {
             $this->agregarError('nombre', 'El nombre del test es obligatorio.');
@@ -693,17 +798,32 @@ class TestFisico extends Conexion {
             $this->agregarError('variables', 'Debe agregar al menos una variable.');
         } else {
             foreach ($variables as $i => $v) {
-                $nomVar = trim($v['nombre_variable'] ?? '');
+                $nomVarRaw = $v['nombre_variable'] ?? '';
+                if (is_array($nomVarRaw)) {
+                    $this->agregarError("variable_{$i}", "El nombre de la variable #" . ($i + 1) . " tiene un formato invalido.");
+                    $nomVarRaw = '';
+                }
+                $nomVar = trim((string)$nomVarRaw);
                 if ($nomVar === '') {
                     $this->agregarError("variable_{$i}", "El nombre de la variable #" . ($i + 1) . " es obligatorio.");
                 } else {
                     $this->longitud($nomVar, "variable_{$i}", 2, 80);
                 }
-                $uniVar = trim($v['unidad'] ?? '');
+                $uniVarRaw = $v['unidad'] ?? '';
+                if (is_array($uniVarRaw)) {
+                    $this->agregarError("unidad_{$i}", "La unidad de la variable #" . ($i + 1) . " tiene un formato invalido.");
+                    $uniVarRaw = '';
+                }
+                $uniVar = trim((string)$uniVarRaw);
                 if ($uniVar !== '') {
                     $this->longitud($uniVar, "unidad_{$i}", 1, 20);
                 }
             }
+        }
+
+        // Unicidad del nombre en el catalogo personalizado del creador
+        if ($nombre !== '') {
+            $this->unico($this->pdo, $nombre, 'tests_personalizados', 'nombre', null, 'id_test_pers');
         }
 
         if (!empty($this->obtenerErrores())) return 0;

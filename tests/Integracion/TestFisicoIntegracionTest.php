@@ -272,10 +272,9 @@ class TestFisicoIntegracionTest extends IntegrationTestCase
         $this->assertEqualsWithDelta(9.0, (float)$valores[0]['valor'], 0.001);
     }
 
-    // CP-INT-30: actualizar sin enviar estado corrompe el registro — hallazgo TF-5
-    // MariaDB sin STRICT_TRANS_TABLES convierte NULL en '' (estado fuera del enum)
-    // y '0000-00-00' (fecha invalida) sin reportar ningun error.
-    public function testActualizarSinEstadoCorrompeSilenciosamente(): void
+    // CP-INT-30: hallazgo TF-5 REMEDIADO — actualizar sin estado conserva el
+    // estado existente del registro (ya no se corrompe a '' ni a '0000-00-00').
+    public function testActualizarSinEstadoConservaElEstadoExistente(): void
     {
         $idAtleta = $this->idAtletaPrueba();
         $tipo = $this->crearTipoPrueba();
@@ -289,18 +288,20 @@ class TestFisicoIntegracionTest extends IntegrationTestCase
             'observaciones'    => 'Solo cambio la observacion',
             'valores'          => [$tipo['variables'][0] => '11.0'],
         ]);
-        $this->assertTrue($this->tf->getActualizarTest(), 'Hallazgo TF-5: actualizar sin estado NO falla (MariaDB no estricto acepta NULL en NOT NULL).');
+        $this->assertTrue($this->tf->getActualizarTest(), 'TF-5 remediado: actualizar sin estado debe completarse conservando el estado actual.');
 
         $registro = $this->pdoNatacion->query(
             "SELECT estado, fecha, observaciones FROM registros_test WHERE id_registro_test = {$idRegistro}"
         )->fetch(\PDO::FETCH_ASSOC);
-        $this->assertSame('', $registro['estado'], 'Hallazgo TF-5: el estado queda vacio, fuera del enum Completo/Parcial/Cancelado.');
-        $this->assertSame('2026-01-15', $registro['fecha'], 'La fecha enviada se conserva; solo el estado ausente se corrompe.');
+        $this->assertSame('Completo', $registro['estado'], 'TF-5 remediado: el estado original se conserva (no se corrompe a "").');
+        $this->assertSame('2026-01-15', $registro['fecha'], 'La fecha enviada se actualiza.');
         $this->assertSame('Solo cambio la observacion', $registro['observaciones']);
     }
 
-    // CP-INT-31: actualizar con datos identicos falla por rowCount 0 — hallazgo TF-2b
-    public function testActualizarConMismosDatosFallaPorRowCount(): void
+    // CP-INT-31: hallazgo TF-2b REMEDIADO — una actualizacion con datos
+    // identicos ahora se completa con exito (la existencia se verifica con
+    // SELECT previo, no con rowCount()).
+    public function testActualizarConMismosDatosSeCompletaConExito(): void
     {
         $idAtleta = $this->idAtletaPrueba();
         $tipo = $this->crearTipoPrueba();
@@ -315,13 +316,12 @@ class TestFisicoIntegracionTest extends IntegrationTestCase
             'observaciones'    => 'Registro inicial de prueba',
             'valores'          => [$tipo['variables'][0] => '10.5', $tipo['variables'][1] => '120'],
         ]);
-        $this->assertFalse($this->tf->getActualizarTest(), 'Hallazgo TF-2b: UPDATE con datos identicos retorna rowCount 0 y el modelo lo interpreta como registro no encontrado.');
-        $this->assertArrayHasKey('actualizacion', $this->tf->obtenerErrores());
+        $this->assertTrue($this->tf->getActualizarTest(), 'TF-2b remediado: la actualizacion sin cambios debe retornar true.');
 
         $totalValores = (int)$this->pdoNatacion->query(
             "SELECT COUNT(*) FROM valores_test WHERE id_registro_test = {$idRegistro}"
         )->fetchColumn();
-        $this->assertSame(2, $totalValores, 'Los valores originales deben permanecer intactos.');
+        $this->assertSame(2, $totalValores, 'Los valores deben permanecer intactos tras la re-escritura identica.');
     }
 
     // CP-INT-32: eliminar test borra el registro y sus valores
@@ -404,8 +404,10 @@ class TestFisicoIntegracionTest extends IntegrationTestCase
         $this->assertCount(2, $listado[0]['variables'] ?? [], 'El test listado debe traer sus 2 variables.');
     }
 
-    // CP-INT-37: sin id_usuario_creador valido el modelo inserta 0 — hallazgo TF-3
-    public function testPersonalizadoSinCreadorSeInsertaConCero(): void
+    // CP-INT-37: hallazgo TF-3 REMEDIADO — sin id_usuario_creador valido el
+    // modelo rechaza la creacion (retorna 0, no inserta nada y no deja
+    // referencias a usuarios inexistentes con id 0).
+    public function testPersonalizadoSinCreadorSeRechazaSinInsertar(): void
     {
         $nombre = 'TESTPRUEBA SinCreador ' . uniqid();
 
@@ -413,12 +415,12 @@ class TestFisicoIntegracionTest extends IntegrationTestCase
             ['nombre' => $nombre, 'id_usuario_creador' => null],
             [            ['nombre_variable' => 'Var X', 'unidad' => 'u']]
         );
-        $this->assertGreaterThan(0, $idPers, 'Errores: ' . json_encode($this->tf->obtenerErrores()));
+        $this->assertSame(0, $idPers, 'TF-3 remediado: sin creador no debe crearse ningun test.');
+        $this->assertArrayHasKey('id_usuario_creador', $this->tf->obtenerErrores(), 'TF-3 remediado: debe registrarse un error de validacion del creador.');
 
-        $creador = $this->pdoNatacion->query(
-            "SELECT id_usuario_creador FROM tests_personalizados WHERE id_test_pers = {$idPers}"
-        )->fetchColumn();
-        $this->assertSame('0', (string)$creador, 'Hallazgo TF-3: (int)null produce 0 y la BD lo acepta (referencia a usuario inexistente).');
+        $existe = $this->pdoNatacion->prepare('SELECT COUNT(*) FROM tests_personalizados WHERE nombre = ?');
+        $existe->execute([$nombre]);
+        $this->assertSame(0, (int)$existe->fetchColumn(), 'TF-3 remediado: no debe persistirse ninguna fila.');
     }
 
     // CP-INT-38: el detalle trae valores ordenados y el historial solo considera tests Completos

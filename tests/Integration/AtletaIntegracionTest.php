@@ -117,12 +117,12 @@ class AtletaIntegracionTest extends IntegrationTestCase
         $editor = new Atleta();
         $editor->setDatos($datos);
         $editor->setCampo('id_atleta', $id);
-        $editor->setCampo('telefono', '0416-9998877');
+        $editor->setCampo('telefono', '0416-999887');
 
-        $this->assertTrue($editor->actualizar(), 'actualizar() debe retornar true.');
+        $this->assertTrue($editor->actualizar(), 'Errores: ' . json_encode($editor->obtenerErrores()) . ' — actualizar() debe retornar true.');
 
         $telefono = $this->pdoNatacion->query("SELECT telefono FROM atletas WHERE id_atleta = {$id}")->fetchColumn();
-        $this->assertSame('0416-9998877', $telefono);
+        $this->assertSame('0416-999887', $telefono);
     }
 
     // CP-INT-11: eliminar es un borrado logico (Inactivo)

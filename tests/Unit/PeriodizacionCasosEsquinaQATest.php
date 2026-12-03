@@ -30,7 +30,7 @@ class PeriodizacionCasosEsquinaQATest extends TestCase
     {
         $this->modelo = new Periodizacion();
         $this->pdo = new PDO(
-            'mysql:host=localhost;dbname=sis_natacion;charset=utf8mb4',
+            'mysql:host=localhost;dbname=sis_natacion_test;charset=utf8mb4',
             'root',
             '',
             [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
@@ -81,7 +81,7 @@ class PeriodizacionCasosEsquinaQATest extends TestCase
         }
         $this->assertNull(
             $excepcion,
-            'BUG-PER-01: validarDatosMacrociclo() con id_temporada tipo array crashea: [' . get_class($excepcion) . '] ' . $excepcion->getMessage()
+            'BUG-PER-01: validarDatosMacrociclo() con id_temporada tipo array crashea: [' . ($excepcion ? get_class($excepcion) : 'ninguna') . '] ' . ($excepcion ? $excepcion->getMessage() : 'sin mensaje')
         );
         $this->assertArrayHasKey('id_temporada', $this->modelo->obtenerErrores(), 'BUG-PER-01: debio registrarse error de validacion.');
     }
@@ -130,7 +130,7 @@ class PeriodizacionCasosEsquinaQATest extends TestCase
         }
         $this->assertNull(
             $excepcion,
-            'BUG-PER-03: registrarMacrociclo() con datos incompletos revienta con: [' . get_class($excepcion) . '] ' . $excepcion->getMessage()
+            'BUG-PER-03: registrarMacrociclo() con datos incompletos revienta con: [' . ($excepcion ? get_class($excepcion) : 'ninguna') . '] ' . ($excepcion ? $excepcion->getMessage() : 'sin mensaje')
         );
         $this->assertFalse($resultado, 'BUG-PER-03: con datos incompletos no debe intentar el INSERT.');
         $this->assertNotEmpty($this->modelo->obtenerErrores(), 'BUG-PER-03: el fallo no dejo ningun error de validacion registrado.');
@@ -205,7 +205,7 @@ class PeriodizacionCasosEsquinaQATest extends TestCase
         $this->assertSame(
             true,
             $resultado['exito'] ?? null,
-            'BUG-PER-06: inconsistencia de reglas — validarDatosMacrociclo() acepta 21 dias (3 semanas) pero generarPlanPeriodizacion() lo rechaza: "' . ($resultado['mensaje'] ?? '') . '"'
+            'BUG-PER-06: inconsistencia de reglas â€” validarDatosMacrociclo() acepta 21 dias (3 semanas) pero generarPlanPeriodizacion() lo rechaza: "' . ($resultado['mensaje'] ?? '') . '"'
         );
     }
 

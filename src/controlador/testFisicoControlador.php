@@ -13,6 +13,15 @@ use GrupoProyecto\SisBiomec\modelo\Atleta;
 $objTest = new TestFisico();
 $id_usuario = $_SESSION['id'];
 
+// BCK-08: solo GET y POST son metodos soportados por este endpoint
+if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'POST'], true)) {
+    header('Allow: GET, POST');
+    header('Content-Type: application/json');
+    http_response_code(405);
+    echo json_encode(['status' => 'error', 'message' => 'Metodo HTTP no soportado.']);
+    exit;
+}
+
 // =====================================================================
 // RUTAS GET
 // =====================================================================
@@ -65,6 +74,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             exit;
         }
         $detalle = $objTest->obtenerDetallePorId($id);
+        if (!$detalle) {
+            // INT-06: recurso inexistente responde 404, no 200 con null
+            http_response_code(404);
+            echo json_encode(['status' => 'error', 'message' => 'Registro de test no encontrado.']);
+            exit;
+        }
         echo json_encode($detalle);
         exit;
     }
@@ -122,6 +137,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 // =====================================================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Content-Type: application/json');
+
+    // BCK-07: un body JSON sobre un endpoint que espera form no se procesa
+    if (str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
+        http_response_code(415);
+        echo json_encode(['status' => 'error', 'message' => 'Content-Type no soportado: este endpoint espera application/x-www-form-urlencoded.']);
+        exit;
+    }
+
     $accionPost = $_POST['accion'] ?? '';
 
     ob_start();
@@ -336,6 +359,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     ob_end_clean();
+    // INT-07: accion POST desconocida es un error de cliente (4xx), no 200
+    http_response_code(400);
     echo json_encode(['status' => 'error', 'message' => 'Accion no soportada.']);
     exit;
 }

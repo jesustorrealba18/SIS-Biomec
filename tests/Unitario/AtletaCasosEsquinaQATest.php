@@ -49,7 +49,7 @@ class AtletaCasosEsquinaQATest extends TestCase
         // Limpieza de filas de prueba (el FK a atleta_datos_medicos es CASCADE).
         try {
             $pdo = new PDO(
-                'mysql:host=localhost;dbname=sis_natacion;charset=utf8mb4',
+                'mysql:host=localhost;dbname=sis_natacion_test;charset=utf8mb4',
                 'root',
                 '',
                 [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
@@ -146,10 +146,10 @@ class AtletaCasosEsquinaQATest extends TestCase
         }
         $this->assertNull(
             $excepcion,
-            'BUG-01: guardar() sin setDatos() previo revienta con: [' . get_class($excepcion) . '] ' . $excepcion->getMessage()
+            'BUG-01: guardar() sin setDatos() previo revienta con: [' . ($excepcion ? get_class($excepcion) : 'ninguna') . '] ' . ($excepcion ? $excepcion->getMessage() : 'sin mensaje')
         );
         $this->assertFalse($resultado, 'BUG-01: guardar() sin datos debe retornar false.');
-        $this->assertNotEmpty($this->atleta->obtenerErrores(), 'BUG-01: guardar() sin datos debe registrar un error explícito.');
+        $this->assertNotEmpty($this->atleta->obtenerErrores(), 'BUG-01: guardar() sin datos debe registrar un error explÃ­cito.');
     }
 
     // =========================================================================
@@ -194,7 +194,7 @@ class AtletaCasosEsquinaQATest extends TestCase
             $this->assertStringNotContainsString(
                 '<b>',
                 (string)$fila['telefono'],
-                'BUG-03: XSS ALMACENADO — la BD guarda "' . (string)$fila['telefono'] . '" (HTML crudo inyectado via setCampo()+guardar()).'
+                'BUG-03: XSS ALMACENADO â€” la BD guarda "' . (string)$fila['telefono'] . '" (HTML crudo inyectado via setCampo()+guardar()).'
             );
         }
         $this->assertFalse($guardado, 'BUG-03: guardar() persistio datos inyectados por setCampo sin validacion.');
@@ -218,7 +218,7 @@ class AtletaCasosEsquinaQATest extends TestCase
         }
         $this->assertNull(
             $excepcion,
-            'BUG-04: setDatos() crashea con input de tipo array: [' . get_class($excepcion) . '] ' . $excepcion->getMessage()
+            'BUG-04: setDatos() crashea con input de tipo array: [' . ($excepcion ? get_class($excepcion) : 'ninguna') . '] ' . ($excepcion ? $excepcion->getMessage() : 'sin mensaje')
         );
         $this->assertArrayHasKey('cedula', $this->atleta->obtenerErrores(), 'BUG-04: debio registrarse error de validacion para cedula.');
     }
@@ -298,7 +298,7 @@ class AtletaCasosEsquinaQATest extends TestCase
         }
         $this->assertNull(
             $excepcion,
-            'BUG-08: procesarFoto([]) revienta con: [' . get_class($excepcion) . '] ' . $excepcion->getMessage()
+            'BUG-08: procesarFoto([]) revienta con: [' . ($excepcion ? get_class($excepcion) : 'ninguna') . '] ' . ($excepcion ? $excepcion->getMessage() : 'sin mensaje')
         );
         $this->assertArrayHasKey('foto', $this->atleta->obtenerErrores(), 'BUG-08: debio registrar error de foto controlado.');
     }
@@ -325,7 +325,7 @@ class AtletaCasosEsquinaQATest extends TestCase
         }
         $this->assertNull(
             $excepcion,
-            'BUG-09: procesarFoto() sin clave "size" revienta con: [' . get_class($excepcion) . '] ' . $excepcion->getMessage()
+            'BUG-09: procesarFoto() sin clave "size" revienta con: [' . ($excepcion ? get_class($excepcion) : 'ninguna') . '] ' . ($excepcion ? $excepcion->getMessage() : 'sin mensaje')
         );
     }
 
@@ -424,7 +424,7 @@ class AtletaCasosEsquinaQATest extends TestCase
     }
 
     // =========================================================================
-    // QA-15 | CONTROL (prueba de humo del arnés de QA)
+    // QA-15 | CONTROL (prueba de humo del arnÃ©s de QA)
     // guardar() con datos validos completos debe retornar true y sin errores.
     // Si ESTA prueba falla, el entorno es el problema; si solo fallan las demas,
     // los fallos son defectos reales del codigo.
@@ -444,7 +444,7 @@ class AtletaCasosEsquinaQATest extends TestCase
     {
         try {
             $pdo = new PDO(
-                'mysql:host=localhost;dbname=sis_natacion;charset=utf8mb4',
+                'mysql:host=localhost;dbname=sis_natacion_test;charset=utf8mb4',
                 'root',
                 '',
                 [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]

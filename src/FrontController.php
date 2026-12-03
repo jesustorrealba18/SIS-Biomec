@@ -201,12 +201,26 @@ if (!in_array($pagina, $rutasPublicas, true) && !empty($_SESSION['id'])) {
     }
 }
 
-$archivoControlador = RAIZ . "src/controlador/" . $pagina . "Controlador.php";
+// Defensa en profundidad (CWE-98): el include solo puede resolver a un
+// controlador presente en el directorio oficial (lista blanca del sistema de
+// archivos) y la pagina re-valida con patron estricto antes del lookup.
+$paginaSegura = (string)$pagina;
+if (!preg_match('/^[a-z_]+$/', $paginaSegura)) {
+    mostrarError404();
+    exit;
+}
 
-if (is_file($archivoControlador)) {
+$controladoresDisponibles = [];
+foreach (glob(RAIZ . 'src/controlador/*Controlador.php') as $rutaControlador) {
+    $controladoresDisponibles[basename($rutaControlador, 'Controlador.php')] = $rutaControlador;
+}
+
+$archivoControlador = $controladoresDisponibles[$paginaSegura] ?? null;
+
+if ($archivoControlador !== null && is_file($archivoControlador)) {
     require_once($archivoControlador);
 
-    $claseControlador = "GrupoProyecto\\SisBiomec\\controlador\\" . ucfirst($pagina) . "Controlador";
+    $claseControlador = "GrupoProyecto\\SisBiomec\\controlador\\" . ucfirst($paginaSegura) . "Controlador";
 
     if (class_exists($claseControlador, false)) {
        $dependencias = [

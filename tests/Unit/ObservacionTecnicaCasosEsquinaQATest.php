@@ -26,7 +26,7 @@ class ObservacionTecnicaCasosEsquinaQATest extends TestCase
     {
         $this->modelo = new ObservacionTecnica();
         $this->pdo = new PDO(
-            'mysql:host=localhost;dbname=sis_natacion;charset=utf8mb4',
+            'mysql:host=localhost;dbname=sis_natacion_test;charset=utf8mb4',
             'root',
             '',
             [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
@@ -71,7 +71,7 @@ class ObservacionTecnicaCasosEsquinaQATest extends TestCase
         }
         $this->assertNull(
             $excepcion,
-            'BUG-OT-01: getRegistrarObservacion() con observacion_texto tipo array crashea: [' . get_class($excepcion) . '] ' . $excepcion->getMessage()
+            'BUG-OT-01: getRegistrarObservacion() con observacion_texto tipo array crashea: [' . ($excepcion ? get_class($excepcion) : 'ninguna') . '] ' . ($excepcion ? $excepcion->getMessage() : 'sin mensaje')
         );
         $this->assertArrayHasKey('observacion_texto', $this->modelo->obtenerErrores(), 'BUG-OT-01: debio registrarse error de validacion para el texto.');
     }
@@ -100,7 +100,7 @@ class ObservacionTecnicaCasosEsquinaQATest extends TestCase
         $this->assertStringNotContainsString(
             '<b>',
             (string)$guardado,
-            'BUG-OT-02: XSS ALMACENADO — la BD guarda "' . (string)$guardado . '" (HTML crudo sin saneamiento).'
+            'BUG-OT-02: XSS ALMACENADO â€” la BD guarda "' . (string)$guardado . '" (HTML crudo sin saneamiento).'
         );
     }
 
@@ -145,7 +145,7 @@ class ObservacionTecnicaCasosEsquinaQATest extends TestCase
         $this->assertTrue(
             $resultado,
             'BUG-OT-04: actualizar la observacion existente #' . $idObs . ' con los mismos valores retorno false con error "' .
-            ($this->modelo->obtenerErrores()['actualizacion'] ?? 'ninguno') . '" — rowCount()=0 se confunde con inexistencia.'
+            ($this->modelo->obtenerErrores()['actualizacion'] ?? 'ninguno') . '" â€” rowCount()=0 se confunde con inexistencia.'
         );
     }
 
